@@ -122,7 +122,7 @@ smaboでは、
 
 ※ 動画には、前回までに印刷したパーツも含まれます
 
-![smabo-esp32 組み立て手順](/images/smabo/asm_base_bread_board.gif)
+![smabo-esp32 組み立て手順](/images/smabo/asm_base_bread_board_v2.gif)
 
 :::message
 **組み立ての際のポイント**

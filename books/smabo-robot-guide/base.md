@@ -234,7 +234,7 @@ smaboでは、スマートフォンを固定することができますが、ス
 
 ### 共通
 
-![ベースパーツ 組み立て手順](/images/smabo/asm_base.gif)
+![ベースパーツ 組み立て手順](/images/smabo/asm_base_v2.gif)
 
 :::message
 **組み立ての際のポイント**
@@ -250,7 +250,7 @@ smaboでは、スマートフォンを固定することができますが、ス
 
 #### SBC=ラズパイ（4 or 5）の場合
 
-![ラズパイ 組み立て手順](/images/smabo/asm_smabo_raspi.gif)
+![ラズパイ 組み立て手順](/images/smabo/asm_smabo_raspi_v2.gif)
 
 :::message
 **組み立ての際のポイント**

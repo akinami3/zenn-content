@@ -97,7 +97,10 @@ def convert(page):
         src = m.group(0)
         if "<iframe" in src:                    # the recorded GIF (tools/record_assembly.py)
             alt = re.search(r'title="([^"]*)"', src).group(1)
-            gif = "asm_" + re.search(r'/assembly_movie/([\w-]+)\.html', src).group(1) + ".gif"
+            name = re.search(r'/assembly_movie/([\w-]+)\.html', src).group(1)
+            # _v2: re-recorded with the camera turning to each part. A new name, so Zenn deploys the new GIF.
+            gif = next((g for g in (f"asm_{name}_v2.gif", f"asm_{name}.gif")
+                        if os.path.exists(os.path.join(img_dir, g))), f"asm_{name}.gif")
             if not os.path.exists(os.path.join(img_dir, gif)):
                 raise SystemExit(f"{page}: no GIF {gif}")
             return f"![{alt}](/images/smabo/{gif})"

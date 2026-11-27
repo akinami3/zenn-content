@@ -70,7 +70,7 @@ title: "🤏 ハンド"
 
 ※ 動画には、前回までに印刷したパーツも含まれます
 
-![ハンド 組み立て手順](/images/smabo/asm_hand.gif)
+![ハンド 組み立て手順](/images/smabo/asm_hand_v2.gif)
 
 :::message
 **組み立ての際のポイント**

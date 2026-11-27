@@ -71,7 +71,7 @@ TTモータとどこでもキャスターSを使い、コントローラー・�
 
 ※ 動画には、前回までに印刷したパーツも含まれます
 
-![移動ロボット 組み立て手順](/images/smabo/asm_smabo_tt_motor.gif)
+![移動ロボット 組み立て手順](/images/smabo/asm_smabo_tt_motor_v2.gif)
 
 :::message
 **組み立ての際のポイント**

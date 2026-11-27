@@ -20,7 +20,7 @@ smabo の製作ガイド（[smabo のサイト](https://smabo-smartphone-robot.g
    python3 tools/render.py /path/to/shots
    ```
 
-3. 3D の組み立て動画を録画し、GIF にして `images/smabo/asm_<名前>.gif` に置く
+3. 3D の組み立て動画を録画し、GIF にして `images/smabo/asm_<名前>.gif` に置く（作り直した組み立て動画は `asm_<名前>_v2.gif`。Zenn は .md が変わったときにデプロイするので、名前を変えて章も変える）
 
    ```bash
    python3 tools/record_assembly.py /path/to/rec base smabo_raspi base_bread_board hand hand_joint_range neck neck_joint_range smabo_tt_motor smabo_arm arm_joint_range
@@ -38,7 +38,7 @@ smabo の製作ガイド（[smabo のサイト](https://smabo-smartphone-robot.g
 ### 変換の内容
 
 - サイトの JavaScript で描く図（ロードマップ・構成図）は、サイトで描いた画像にする
-- 3D の組み立て動画は、録画した GIF にする
+- 3D の組み立て動画は、録画した GIF にする。部品ごとに、はめる面が見える向きへカメラを回し、完成したら全体を一周させる（3MB 未満に収まるよう、長いものは幅やフレーム数を下げる）
 - mp4 の動画は GIF にする
 - ガイドどうしのリンクは、本の章への相対リンクにする（本にない準備中のガイドは、サイトのページへのリンク）
 - サイトでポップアップで出す起動手順は、各章の「起動手順」に書き出す

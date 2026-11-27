@@ -88,7 +88,7 @@ title: "🦾 ロボットアーム"
 
 ※ 動画には、前回までに印刷したパーツも含まれます
 
-![ロボットアーム 組み立て手順](/images/smabo/asm_smabo_arm.gif)
+![ロボットアーム 組み立て手順](/images/smabo/asm_smabo_arm_v2.gif)
 
 :::message
 **組み立ての際のポイント**
