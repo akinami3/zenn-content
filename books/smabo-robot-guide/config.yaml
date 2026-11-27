@@ -1,0 +1,22 @@
+title: "smabo 製作ガイド — 手のひらサイズのスマホロボット"
+summary: "smabo（スマボ）は、手のひらサイズのスマホロボット（スマートフォンロボット）です。手持ちのスマホが顔とセンサーになり、工具なしでブロックのように組み立てられます。3Dプリント・組み立て・配線・制御の製作ガイドを、smabo のサイト（https://smabo-smartphone-robot.github.io）と同じ内容でまとめました。"
+topics: ["robot", "ros2", "esp32", "python", "3dprinter"]
+published: false
+price: 0
+chapters:
+  - smabo-brain
+  - smabo-web
+  - smabo-app
+  - smabo-face
+  - smabo-sensors
+  - audioproc
+  - imgproc
+  - base
+  - smabo-esp32
+  - hand
+  - neck
+  - mobile
+  - arm
+  - brainros
+  - plan
+  - startup

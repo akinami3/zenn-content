@@ -1,0 +1,24 @@
+{
+  "name": "smabo-zenn",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akinami3/smabo-zenn.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/akinami3/smabo-zenn/issues"
+  },
+  "homepage": "https://github.com/akinami3/smabo-zenn#readme",
+  "devDependencies": {
+    "zenn-cli": "^0.5.16"
+  }
+}

@@ -1,0 +1,137 @@
+"""Make the Zenn book from the smabo site's Japanese guides.
+
+    python3 tools/convert.py <site astro dir> <rendered diagrams dir>
+
+The site draws its roadmap and system diagrams with JavaScript and shows 3D
+assembly viewers in iframes, which Zenn cannot show. They are replaced by PNGs
+rendered from the site (see tools/render.py) and a link to the site page.
+Videos are replaced by GIFs (images/smabo/<name>.gif, made with ffmpeg).
+"""
+import json
+import os
+import re
+import shutil
+import sys
+import urllib.parse
+
+SITE = "https://smabo-smartphone-robot.github.io"
+BOOK = "smabo-robot-guide"
+# chapter order: the site's sidebar, then the startup procedure the guides refer to
+PAGES = ["smabo-brain", "smabo-web", "smabo-app", "smabo_face", "smabo_sensors", "audioproc", "imgproc",
+         "base", "smabo-esp32", "hand", "neck", "mobile", "arm", "brainros", "plan", "startup"]
+
+astro, shots = sys.argv[1], sys.argv[2]
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+img_dir = os.path.join(root, "images", "smabo")
+book_dir = os.path.join(root, "books", BOOK)
+os.makedirs(img_dir, exist_ok=True)
+os.makedirs(book_dir, exist_ok=True)
+index = json.load(open(os.path.join(shots, "index.json")))
+
+
+def slug(page):
+    return page.replace("_", "-")
+
+
+def copy_image(src_rel, name=None):
+    """copy a file under astro/public into images/smabo and return its Zenn path"""
+    src_rel = urllib.parse.unquote(src_rel)
+    name = (name or os.path.basename(src_rel)).replace(" ", "_")
+    src = os.path.join(astro, "public", src_rel.lstrip("/"))
+    if os.path.getsize(src) > 3_000_000:
+        raise SystemExit(f"over Zenn's 3 MB limit: {src}")
+    shutil.copyfile(src, os.path.join(img_dir, name))
+    return f"/images/smabo/{name}"
+
+
+def convert(page):
+    text = open(os.path.join(astro, "src/content/docs/guides", page + ".md")).read()
+    fm, body = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S).groups()
+    title = re.search(r'^title:\s*"?(.*?)"?$', fm, re.M).group(1)
+    desc = re.search(r'^description:\s*"?(.*?)"?$', fm, re.M)
+    site_url = f"{SITE}/guides/{page}/"
+
+    # JS diagrams and 3D viewers, in page order, become the rendered PNGs
+    shots_left = list(index[page])
+    blocks = re.compile(r'<div class="(?:rmap|sys)-wrap".*?</div>|<p>\s*<iframe.*?</iframe>\s*</p>', re.S)
+
+    def block(m):
+        name = shots_left.pop(0)
+        shutil.copyfile(os.path.join(shots, name), os.path.join(img_dir, name))
+        src = m.group(0)
+        if "<iframe" in src:
+            alt = re.search(r'title="([^"]*)"', src).group(1)
+            return (f"![{alt}](/images/smabo/{name})\n"
+                    f"※ 3D で動かせる組み立て動画は、[サイトのページ]({site_url})で見られます。")
+        alt = re.search(r'aria-label="([^"]*)"', src)
+        size = " =400x" if "-rmap-" in name else ""          # the roadmap is tall: keep it narrow
+        return f"![{alt.group(1) if alt else ''}](/images/smabo/{name}{size})"
+
+    body = blocks.sub(block, body)
+    if shots_left:
+        raise SystemExit(f"{page}: rendered images left over {shots_left}")
+
+    # videos -> GIFs
+    def video(m):
+        name = re.search(r'/video/([^"]+)\.mp4', m.group(0)).group(1)
+        if not os.path.exists(os.path.join(img_dir, name + ".gif")):
+            raise SystemExit(f"{page}: no GIF for {name}")
+        return f"![](/images/smabo/{name}.gif)"
+    body = re.sub(r"<video.*?</video>", video, body, flags=re.S)
+
+    # <img src=... width=N>
+    body = re.sub(r'<img src="(/images/[^"]+)"(?: width="(\d+)")?\s*/?>',
+                  lambda m: f"![]({copy_image(m.group(1))}{' =' + m.group(2) + 'x' if m.group(2) else ''})", body)
+    # startup popup links -> the startup page
+    body = re.sub(r'<a href="/guides/startup/"[^>]*>(.*?)</a>', rf"[\1]({SITE}/guides/startup/)", body)
+    body = re.sub(r'<strong[^>]*>(.*?)</strong>', r"**\1**", body)
+
+    # markdown links and images
+    body = re.sub(r"\]\((/images/(?!smabo/)[^)\s]+)\)", lambda m: f"]({copy_image(m.group(1))})", body)
+    body = re.sub(r"\]\((/fritzing/png/[^)\s]+)\)",
+                  lambda m: f"]({copy_image(m.group(1), 'fritzing_' + os.path.basename(m.group(1)))})", body)
+    body = re.sub(r"\]\((/(?!images/smabo/)[^)\s]*)\)", rf"]({SITE}\1)", body)
+
+    # Starlight asides -> Zenn messages
+    body = re.sub(r"^:::note\[(.*?)\]\s*$", r":::message\n**\1**\n", body, flags=re.M)
+    body = re.sub(r"^:::caution\[(.*?)\]\s*$", r":::message alert\n**\1**\n", body, flags=re.M)
+    body = re.sub(r"^:::note\s*$", ":::message", body, flags=re.M)
+    body = re.sub(r"^:::caution\s*$", ":::message alert", body, flags=re.M)
+
+    # <br>: kept inside table rows, a line break elsewhere
+    lines = []
+    for line in body.split("\n"):
+        if not line.lstrip().startswith("|"):
+            if re.fullmatch(r"\s*<br\s*/?>\s*", line):
+                line = ""
+            else:
+                line = re.sub(r"<br\s*/?>\s*$", "  ", line)
+                line = re.sub(r"<br\s*/?>", "  \n", line)
+        lines.append(line)
+    body = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip() + "\n"
+
+    left = [t for t in re.findall(r"<(?!br\b)[a-zA-Z][^>]*>", body)
+            if not re.search(r"`[^`]*" + re.escape(t), body)]
+    if left:
+        raise SystemExit(f"{page}: HTML left {left[:5]}")
+
+    head = f'---\ntitle: "{title}"\n---\n\n'
+    if desc:
+        head += f"{desc.group(1)}\n\n"
+    head += f"※ この章は、[smabo のサイト]({site_url})と同じ内容です。\n\n"
+    open(os.path.join(book_dir, slug(page) + ".md"), "w").write(head + body)
+
+
+for p in PAGES:
+    convert(p)
+
+chapters = "\n".join(f"  - {slug(p)}" for p in PAGES)
+open(os.path.join(book_dir, "config.yaml"), "w").write(f"""title: "smabo 製作ガイド — 手のひらサイズのスマホロボット"
+summary: "smabo（スマボ）は、手のひらサイズのスマホロボット（スマートフォンロボット）です。手持ちのスマホが顔とセンサーになり、工具なしでブロックのように組み立てられます。3Dプリント・組み立て・配線・制御の製作ガイドを、smabo のサイト（{SITE}）と同じ内容でまとめました。"
+topics: ["robot", "ros2", "esp32", "python", "3dprinter"]
+published: false
+price: 0
+chapters:
+{chapters}
+""")
+print("chapters:", len(PAGES))
