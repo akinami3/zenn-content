@@ -186,6 +186,21 @@ def introduction():
     out.append("![smabo 製作ガイドのロードマップ図](/images/smabo/roadmap-all.png =400x)\n")
     out.append("最初は「[smabo-brain](./smabo-brain)」から始めます。\n")
     out.append(f"※ ロードマップの「エンコーダ付」「ナビゲーション」は、[smabo のサイト]({SITE})で準備中のため、この本にはまだ入っていません。\n")
+    # the descriptions are the Japanese half of each GitHub repository's description
+    org = "https://github.com/smabo-smartphone-robot"
+    repos = [("smabo-brain", "中継・処理サーバ"),
+             ("smabo-web", "操作・可視化 web アプリ"),
+             ("smabo-app", "スマホアプリ（顔・センサー・音声）"),
+             ("smabo-esp32", "ESP32 ファームウェア"),
+             ("smabo-hardware", "3Dモデルと組み立て手順"),
+             ("smabo-brain-ros", "ROS 2 版（ナビゲーション・動作計画）"),
+             ("smabo-sim", "シミュレータ"),
+             ("smabo-protocol", "プロトコル定義（各リポジトリの写しを生成）"),
+             ("smabo-smartphone-robot.github.io", "公式サイト（製作ガイド・設計書）")]
+    out.append("## リポジトリ\n")
+    out.append(f"smabo のソースコードと3Dモデルは、GitHub の [smabo-smartphone-robot]({org}) で公開しています。\n")
+    out.append("| リポジトリ | 内容 |\n|---|---|\n" +
+               "\n".join(f"| [{n}]({org}/{n}) | {d} |" for n, d in repos) + "\n")
     open(os.path.join(book_dir, "introduction.md"), "w").write("\n".join(out))
 
 

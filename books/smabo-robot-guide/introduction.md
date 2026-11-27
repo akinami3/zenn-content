@@ -38,3 +38,19 @@ smabo（スマボ）は、手のひらサイズのスマホロボット（スマ
 最初は「[smabo-brain](./smabo-brain)」から始めます。
 
 ※ ロードマップの「エンコーダ付」「ナビゲーション」は、[smabo のサイト](https://smabo-smartphone-robot.github.io)で準備中のため、この本にはまだ入っていません。
+
+## リポジトリ
+
+smabo のソースコードと3Dモデルは、GitHub の [smabo-smartphone-robot](https://github.com/smabo-smartphone-robot) で公開しています。
+
+| リポジトリ | 内容 |
+|---|---|
+| [smabo-brain](https://github.com/smabo-smartphone-robot/smabo-brain) | 中継・処理サーバ |
+| [smabo-web](https://github.com/smabo-smartphone-robot/smabo-web) | 操作・可視化 web アプリ |
+| [smabo-app](https://github.com/smabo-smartphone-robot/smabo-app) | スマホアプリ（顔・センサー・音声） |
+| [smabo-esp32](https://github.com/smabo-smartphone-robot/smabo-esp32) | ESP32 ファームウェア |
+| [smabo-hardware](https://github.com/smabo-smartphone-robot/smabo-hardware) | 3Dモデルと組み立て手順 |
+| [smabo-brain-ros](https://github.com/smabo-smartphone-robot/smabo-brain-ros) | ROS 2 版（ナビゲーション・動作計画） |
+| [smabo-sim](https://github.com/smabo-smartphone-robot/smabo-sim) | シミュレータ |
+| [smabo-protocol](https://github.com/smabo-smartphone-robot/smabo-protocol) | プロトコル定義（各リポジトリの写しを生成） |
+| [smabo-smartphone-robot.github.io](https://github.com/smabo-smartphone-robot/smabo-smartphone-robot.github.io) | 公式サイト（製作ガイド・設計書） |
