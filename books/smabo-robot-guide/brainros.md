@@ -4,13 +4,11 @@ title: "brain-ros（セットアップ・概要）"
 
 必要な構成：smabo-app + smabo-esp32 + smabo-brain-ros
 
-※ この章は、[smabo のサイト](https://smabo-smartphone-robot.github.io/guides/brainros/)と同じ内容です。
-
 ## ロードマップ
 
 本ページは、以下ロードマップ「smabo-brain-ros」のガイドページです。
 
-また、本ページは「[smabo-brain](https://smabo-smartphone-robot.github.io/guides/smabo-brain/)」のガイドを実施している前提で話を進めます。
+また、本ページは「[smabo-brain](./smabo-brain)」のガイドを実施している前提で話を進めます。
 
 ![smabo 製作ガイドのロードマップ図（brain-ros をハイライト）](/images/smabo/brainros-rmap-0.png =400x)
 
@@ -123,7 +121,7 @@ smabo-brain-rosを更新したときは、もう一度`docker compose build`を�
 
 ### 起動手順
 
-「[こちらの起動手順](https://smabo-smartphone-robot.github.io/guides/startup/)」の内容を実行してください。
+「[こちらの起動手順](./startup)」の内容を実行してください。
 
 各種プログラムの起動、通信が確認できればOKです。
 
@@ -132,7 +130,7 @@ smabo-brain-rosを更新したときは、もう一度`docker compose build`を�
 次回は、以下ロードマップの
 
 - [ナビゲーション](https://smabo-smartphone-robot.github.io/guides/nav/)
-- [動作計画](https://smabo-smartphone-robot.github.io/guides/plan/)
+- [動作計画](./plan)
 
 について解説します。
 

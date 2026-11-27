@@ -4,13 +4,11 @@ title: "動作計画"
 
 必要な構成：smabo-app + smabo-esp32 + smabo-brain-ros
 
-※ この章は、[smabo のサイト](https://smabo-smartphone-robot.github.io/guides/plan/)と同じ内容です。
-
 ## ロードマップ
 
 本ページは、以下ロードマップ「動作計画」のガイドページです。
 
-また、本ページは「[ロボットアーム](https://smabo-smartphone-robot.github.io/guides/arm/)」「[brain-ros](https://smabo-smartphone-robot.github.io/guides/brainros/)」のガイドを実施している前提で話を進めます。
+また、本ページは「[ロボットアーム](./arm)」「[brain-ros](./brainros)」のガイドを実施している前提で話を進めます。
 
 ![smabo 製作ガイドのロードマップ図（動作計画 をハイライト）](/images/smabo/plan-rmap-0.png =400x)
 
@@ -36,18 +34,18 @@ title: "動作計画"
 ## 組み立て手順
 
 今回、新たな組み立てはありません。  
-「[ロボットアーム](https://smabo-smartphone-robot.github.io/guides/arm/)」で組み立てたものをそのまま使います。
+「[ロボットアーム](./arm)」で組み立てたものをそのまま使います。
 
 ## 配線
 
 今回、新たな配線はありません。  
-「[ロボットアーム](https://smabo-smartphone-robot.github.io/guides/arm/)」の配線のまま使います。
+「[ロボットアーム](./arm)」の配線のまま使います。
 
 ## 完成形
 
 今回作成したロボットの完成形は下図のようになります。
 
-※ 新たに配線はしていないため、「[ロボットアーム](https://smabo-smartphone-robot.github.io/guides/arm/)」の時と同じになります。
+※ 新たに配線はしていないため、「[ロボットアーム](./arm)」の時と同じになります。
 
 ![ロボットアームを取り付けたsmaboの完成形](/images/smabo/arm_complete.webp)
 
@@ -57,7 +55,7 @@ title: "動作計画"
 
 ### 起動手順
 
-「[こちらの起動手順](https://smabo-smartphone-robot.github.io/guides/startup/)」の内容を実行してください。
+「[こちらの起動手順](./startup)」の内容を実行してください。
 
 次に、smabo-webの「Motion Plan」タブを開いてください。
 

@@ -4,8 +4,6 @@ title: "smaboの顔"
 
 スマホ画面に表示される smabo の顔をカスタマイズし、表情の変更やコントローラーでの視線操作を行います。
 
-※ この章は、[smabo のサイト](https://smabo-smartphone-robot.github.io/guides/smabo_face/)と同じ内容です。
-
 ## ロードマップ
 
 本ページは、以下ロードマップ「smaboの顔」のガイドページです。
@@ -56,7 +54,7 @@ title: "smaboの顔"
 
 ### 起動手順
 
-「[こちらの起動手順](https://smabo-smartphone-robot.github.io/guides/startup/)」の内容を実行してください。
+「[こちらの起動手順](./startup)」の内容を実行してください。
 
 その後、smabo-webの「Face」タブを開いてください。
 
@@ -90,7 +88,7 @@ smaboの目はデフォルトでは、ランダムに動きますが、モード
 
 次回は、以下ロードマップの
 
-- [ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)
+- [ベースパーツの作成](./base)
 
 について解説します。
 

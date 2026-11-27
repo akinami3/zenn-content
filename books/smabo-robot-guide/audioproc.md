@@ -4,8 +4,6 @@ title: "音声処理"
 
 ウェイクワードで起動して話しかけると smabo-brain が音声認識し、smabo-web から任意の文章を発話させます。
 
-※ この章は、[smabo のサイト](https://smabo-smartphone-robot.github.io/guides/audioproc/)と同じ内容です。
-
 ## ロードマップ
 
 本ページは、以下ロードマップ「音声処理」のガイドページです。
@@ -56,7 +54,7 @@ title: "音声処理"
 
 ### 起動手順
 
-「[こちらの起動手順](https://smabo-smartphone-robot.github.io/guides/startup/)」の内容を実行してください。
+「[こちらの起動手順](./startup)」の内容を実行してください。
 
 その後、smabo-webの「Face」タブを開いてください。
 
@@ -86,7 +84,7 @@ smabo-webの「Face」タブの「Speech / Say」で、任意の文章を入力�
 
 次回は、以下ロードマップの
 
-- [ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)
+- [ベースパーツの作成](./base)
 
 について解説します。
 

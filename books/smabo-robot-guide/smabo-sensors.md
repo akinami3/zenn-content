@@ -4,8 +4,6 @@ title: "スマホのセンサー"
 
 スマホのマイク・カメラ・IMU・GPS を smabo のセンサーとして smabo-web で可視化します。
 
-※ この章は、[smabo のサイト](https://smabo-smartphone-robot.github.io/guides/smabo_sensors/)と同じ内容です。
-
 ## ロードマップ
 
 本ページは、以下ロードマップ「スマホのセンサー」のガイドページです。
@@ -52,7 +50,7 @@ title: "スマホのセンサー"
 
 ### 起動手順
 
-「[こちらの起動手順](https://smabo-smartphone-robot.github.io/guides/startup/)」の内容を実行してください。
+「[こちらの起動手順](./startup)」の内容を実行してください。
 
 その後、smabo-webの「Sensors」タブを開いてください。
 
@@ -70,7 +68,7 @@ smaboの各種センサのON/OFFは左下のボタンで設定できます。
 
 次回は、以下ロードマップの
 
-- [ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)
+- [ベースパーツの作成](./base)
 
 について解説します。
 

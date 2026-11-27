@@ -4,8 +4,6 @@ title: "smabo-brain"
 
 各コンポーネントを中継するハブと、画像処理・AIなどの高度な処理を担う「smabo-brain」をセットアップします。
 
-※ この章は、[smabo のサイト](https://smabo-smartphone-robot.github.io/guides/smabo-brain/)と同じ内容です。
-
 ## ロードマップ
 
 本ページは、以下ロードマップ「smabo-brain」のガイドページです。
@@ -37,7 +35,7 @@ smabo-brain自体のセットアップ手順は同じですが、SBCの場合は
 - SBC取り付け用パーツの印刷
 - SBCのsmaboへの取り付け
 
-が追加で必要になります（なお、SBCに必要なパーツの印刷手順は[ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)にて解説します）
+が追加で必要になります（なお、SBCに必要なパーツの印刷手順は[ベースパーツの作成](./base)にて解説します）
 
 そのため、最初は「外部PCへのセットアップ」をおすすめします。
 
@@ -185,7 +183,7 @@ pip3 install -r requirements.txt
 
 ### 起動手順
 
-「[こちらの起動手順](https://smabo-smartphone-robot.github.io/guides/startup/)」の内容を実行してください。
+「[こちらの起動手順](./startup)」の内容を実行してください。
 
 エラーが発生せずに、起動が完了すればOKです。
 
@@ -193,7 +191,7 @@ pip3 install -r requirements.txt
 
 次回は、以下ロードマップの
 
-- [smabo-web](https://smabo-smartphone-robot.github.io/guides/smabo-web/)
+- [smabo-web](./smabo-web)
 
 について解説します。
 

@@ -4,13 +4,11 @@ title: "smabo-app"
 
 smaboの「顔」とセンサを担う smabo-app をスマホにインストールし、接続・顔設定・センサ可視化・音声認識・発話・視線操作を確認します。
 
-※ この章は、[smabo のサイト](https://smabo-smartphone-robot.github.io/guides/smabo-app/)と同じ内容です。
-
 ## ロードマップ
 
 本ページは、以下ロードマップ「smabo-app」のガイドページです。
 
-また、本ページは「[smabo-web](https://smabo-smartphone-robot.github.io/guides/smabo-web/)」のガイドを実施している前提で話を進めます。
+また、本ページは「[smabo-web](./smabo-web)」のガイドを実施している前提で話を進めます。
 
 ![smabo 製作ガイドのロードマップ図（smabo-app をハイライト）](/images/smabo/smabo-app-rmap-0.png =400x)
 
@@ -73,7 +71,7 @@ smabo-appはsmaboの中で
 
 ### 起動手順
 
-「[こちらの起動手順](https://smabo-smartphone-robot.github.io/guides/startup/)」の内容を実行してください。
+「[こちらの起動手順](./startup)」の内容を実行してください。
 
 各種プログラムの起動、通信が確認できればOKです。
 
@@ -81,11 +79,11 @@ smabo-appはsmaboの中で
 
 次回は、以下ロードマップの
 
-- [smaboの顔](https://smabo-smartphone-robot.github.io/guides/smabo_face/)
-- [スマホのセンサー](https://smabo-smartphone-robot.github.io/guides/smabo_sensors/)
-- [音声処理](https://smabo-smartphone-robot.github.io/guides/audioproc/)
-- [画像処理](https://smabo-smartphone-robot.github.io/guides/imgproc/)
-- [ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)
+- [smaboの顔](./smabo-face)
+- [スマホのセンサー](./smabo-sensors)
+- [音声処理](./audioproc)
+- [画像処理](./imgproc)
+- [ベースパーツの作成](./base)
 
 について解説します。
 

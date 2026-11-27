@@ -4,6 +4,7 @@ topics: ["robot", "ros2", "esp32", "python", "3dprinter"]
 published: false
 price: 0
 chapters:
+  - introduction
   - smabo-brain
   - smabo-web
   - smabo-app

@@ -4,13 +4,11 @@ title: "移動ロボット"
 
 TTモータとどこでもキャスターSを使い、コントローラー・画像処理による移動ロボット機能を実装します。
 
-※ この章は、[smabo のサイト](https://smabo-smartphone-robot.github.io/guides/mobile/)と同じ内容です。
-
 ## ロードマップ
 
 本ページは、以下ロードマップ「移動ロボット」のガイドページです。
 
-また、本ページは「[smabo-esp32](https://smabo-smartphone-robot.github.io/guides/smabo-esp32/)」のガイドを実施している前提で話を進めます。
+また、本ページは「[smabo-esp32](./smabo-esp32)」のガイドを実施している前提で話を進めます。
 
 ![smabo 製作ガイドのロードマップ図（移動ロボットをハイライト）](/images/smabo/mobile-rmap-0.png =400x)
 
@@ -30,7 +28,7 @@ TTモータとどこでもキャスターSを使い、コントローラー・�
 
 ## 必要パーツ
 
-「[smabo-esp32](https://smabo-smartphone-robot.github.io/guides/smabo-esp32/)」のパーツに加えて、以下のパーツが必要です。
+「[smabo-esp32](./smabo-esp32)」のパーツに加えて、以下のパーツが必要です。
 
 | 部品名 | 商品URL | 備考 |
 | --- | --- | --- |
@@ -173,7 +171,7 @@ TB6612FNGのPWMA〜PWMBピンについてですが、「ESP32側で対応する�
 
 ### 起動手順
 
-「[こちらの起動手順](https://smabo-smartphone-robot.github.io/guides/startup/)」の内容を実行してください。
+「[こちらの起動手順](./startup)」の内容を実行してください。
 
 その後、smabo-webの「Config」タブを開いてください。
 

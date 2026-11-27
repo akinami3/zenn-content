@@ -33,6 +33,14 @@ def slug(page):
     return page.replace("_", "-")
 
 
+def link(path):
+    """a site path -> the chapter of this book (relative, so it needs no Zenn user name), else the site page"""
+    m = re.fullmatch(r"/guides/([\w-]+)/?(?:#.*)?", path)
+    if m and m.group(1) in PAGES:
+        return "./" + slug(m.group(1))
+    return SITE + path
+
+
 def copy_image(src_rel, name=None):
     """copy a file under astro/public into images/smabo and return its Zenn path"""
     src_rel = urllib.parse.unquote(src_rel)
@@ -82,15 +90,15 @@ def convert(page):
     # <img src=... width=N>
     body = re.sub(r'<img src="(/images/[^"]+)"(?: width="(\d+)")?\s*/?>',
                   lambda m: f"![]({copy_image(m.group(1))}{' =' + m.group(2) + 'x' if m.group(2) else ''})", body)
-    # startup popup links -> the startup page
-    body = re.sub(r'<a href="/guides/startup/"[^>]*>(.*?)</a>', rf"[\1]({SITE}/guides/startup/)", body)
+    # startup popup links -> the startup chapter
+    body = re.sub(r'<a href="/guides/startup/"[^>]*>(.*?)</a>', r"[\1](/guides/startup/)", body)
     body = re.sub(r'<strong[^>]*>(.*?)</strong>', r"**\1**", body)
 
     # markdown links and images
     body = re.sub(r"\]\((/images/(?!smabo/)[^)\s]+)\)", lambda m: f"]({copy_image(m.group(1))})", body)
     body = re.sub(r"\]\((/fritzing/png/[^)\s]+)\)",
                   lambda m: f"]({copy_image(m.group(1), 'fritzing_' + os.path.basename(m.group(1)))})", body)
-    body = re.sub(r"\]\((/(?!images/smabo/)[^)\s]*)\)", rf"]({SITE}\1)", body)
+    body = re.sub(r"\]\((/(?!images/smabo/)[^)\s]*)\)", lambda m: f"]({link(m.group(1))})", body)
 
     # Starlight asides -> Zenn messages
     body = re.sub(r"^:::note\[(.*?)\]\s*$", r":::message\n**\1**\n", body, flags=re.M)
@@ -118,14 +126,42 @@ def convert(page):
     head = f'---\ntitle: "{title}"\n---\n\n'
     if desc:
         head += f"{desc.group(1)}\n\n"
-    head += f"※ この章は、[smabo のサイト]({site_url})と同じ内容です。\n\n"
     open(os.path.join(book_dir, slug(page) + ".md"), "w").write(head + body)
+
+
+def introduction():
+    """the first chapter: the site's top page (hero image, features) and the whole roadmap"""
+    text = open(os.path.join(astro, "src/content/docs/index.md")).read()
+    hero = re.search(r'src=\\"(/images/[^\\]+)\\" alt=\\"([^\\]+)\\"', text)
+    out = ['---\ntitle: "smabo とは"\n---\n',
+           re.search(r'^description:\s*"(.*)"$', text, re.M).group(1) + "\n",
+           f"![{hero.group(2)}]({copy_image(hero.group(1))})\n"]
+    for sec in re.findall(r"<h2>(.*?)</h2>(.*?)</div>\s*</div>|<h2>(.*?)</h2>\s*(.*?)\s*</div>", text, re.S):
+        h, body, h2, plain = sec
+        out.append(f"## {h or h2}\n")
+        if h:
+            name = re.search(r"/video/([^\"]+)\.mp4", body).group(1)
+            cap = re.search(r"<p>(.*?)</p>", body).group(1)
+            if not os.path.exists(os.path.join(img_dir, name + ".gif")):
+                raise SystemExit(f"introduction: no GIF for {name}")
+            out.append(f"{cap}\n\n![](/images/smabo/{name}.gif)\n")
+        else:
+            out.append(plain.strip() + "\n")
+    shutil.copyfile(os.path.join(shots, "roadmap-all.png"), os.path.join(img_dir, "roadmap-all.png"))
+    out.append("## この本の進め方\n")
+    out.append("この本は、以下のロードマップの順番に、smabo の作り方を解説します。\n"
+               "上から順に進めていき、下の段の機能は、つながっている上の段の章を終えてから進めてください。\n")
+    out.append("![smabo 製作ガイドのロードマップ図](/images/smabo/roadmap-all.png =400x)\n")
+    out.append("最初は「[smabo-brain](./smabo-brain)」から始めます。\n")
+    out.append(f"※ ロードマップの「エンコーダ付」「ナビゲーション」は、[smabo のサイト]({SITE})で準備中のため、この本にはまだ入っていません。\n")
+    open(os.path.join(book_dir, "introduction.md"), "w").write("\n".join(out))
 
 
 for p in PAGES:
     convert(p)
+introduction()
 
-chapters = "\n".join(f"  - {slug(p)}" for p in PAGES)
+chapters = "\n".join(f"  - {slug(p)}" for p in ["introduction"] + PAGES)
 open(os.path.join(book_dir, "config.yaml"), "w").write(f"""title: "smabo 製作ガイド — 手のひらサイズのスマホロボット"
 summary: "smabo（スマボ）は、手のひらサイズのスマホロボット（スマートフォンロボット）です。手持ちのスマホが顔とセンサーになり、工具なしでブロックのように組み立てられます。3Dプリント・組み立て・配線・制御の製作ガイドを、smabo のサイト（{SITE}）と同じ内容でまとめました。"
 topics: ["robot", "ros2", "esp32", "python", "3dprinter"]

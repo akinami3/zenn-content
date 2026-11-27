@@ -4,13 +4,11 @@ title: "ハンド"
 
 ハンドのコントローラー制御とランダム制御を実装します。
 
-※ この章は、[smabo のサイト](https://smabo-smartphone-robot.github.io/guides/hand/)と同じ内容です。
-
 ## ロードマップ
 
 本ページは、以下ロードマップ「ハンド」のガイドページです。
 
-また、本ページは「[smabo-esp32](https://smabo-smartphone-robot.github.io/guides/smabo-esp32/)」のガイドを実施している前提で話を進めます。
+また、本ページは「[smabo-esp32](./smabo-esp32)」のガイドを実施している前提で話を進めます。
 
 ![smabo 製作ガイドのロードマップ図（ハンド をハイライト）](/images/smabo/hand-rmap-0.png =400x)
 
@@ -29,7 +27,7 @@ title: "ハンド"
 
 ## 必要パーツ
 
-「[smabo-esp32](https://smabo-smartphone-robot.github.io/guides/smabo-esp32/)」のパーツに加えて、以下のパーツが必要です。
+「[smabo-esp32](./smabo-esp32)」のパーツに加えて、以下のパーツが必要です。
 
 | 部品名 | 商品URL | 備考 |
 | --- | --- | --- |
@@ -156,7 +154,7 @@ SG90のケーブルは、smabo背面右下の隙間から通す形でPCA9685に�
 
 ### 起動手順
 
-「[こちらの起動手順](https://smabo-smartphone-robot.github.io/guides/startup/)」の内容を実行してください。
+「[こちらの起動手順](./startup)」の内容を実行してください。
 
 その後、smabo-webの「Config」タブを開いてください。
 

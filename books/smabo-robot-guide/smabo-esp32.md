@@ -4,13 +4,11 @@ title: "smabo-esp32"
 
 アクチュエータの制御とセンサ値の取得を担う smabo-esp32 をセットアップし、必要パーツの印刷・配線・動作確認までを行います。
 
-※ この章は、[smabo のサイト](https://smabo-smartphone-robot.github.io/guides/smabo-esp32/)と同じ内容です。
-
 ## ロードマップ
 
 本ページは、以下ロードマップ「smabo-esp32」のガイドページです。
 
-また、本ページは「[ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)」のガイドを実施している前提で話を進めます。
+また、本ページは「[ベースパーツの作成](./base)」のガイドを実施している前提で話を進めます。
 
 ![smabo 製作ガイドのロードマップ図（smabo-esp32 をハイライト）](/images/smabo/smabo-esp32-rmap-0.png =400x)
 
@@ -241,7 +239,7 @@ WiFiの周波数には2.4GHzと、5GHzの2種類がありますが、
 
 ### 起動手順
 
-「[こちらの起動手順](https://smabo-smartphone-robot.github.io/guides/startup/)」の内容を実行してください。
+「[こちらの起動手順](./startup)」の内容を実行してください。
 
 各種プログラムの起動、通信が確認できればOKです。
 
@@ -249,11 +247,11 @@ WiFiの周波数には2.4GHzと、5GHzの2種類がありますが、
 
 次回は、以下ロードマップの
 
-- [ハンド](https://smabo-smartphone-robot.github.io/guides/hand/)
-- [首振り](https://smabo-smartphone-robot.github.io/guides/neck/)
-- [移動ロボット](https://smabo-smartphone-robot.github.io/guides/mobile/)
-- [ロボットアーム](https://smabo-smartphone-robot.github.io/guides/arm/)
-- [smabo-brain-ros](https://smabo-smartphone-robot.github.io/guides/brainros/)
+- [ハンド](./hand)
+- [首振り](./neck)
+- [移動ロボット](./mobile)
+- [ロボットアーム](./arm)
+- [smabo-brain-ros](./brainros)
 
 について解説します。
 

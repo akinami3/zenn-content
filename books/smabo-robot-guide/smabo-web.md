@@ -4,13 +4,11 @@ title: "smabo-web"
 
 設定変更・手動制御・センサ可視化を行うブラウザツール「smabo-web」をセットアップします。
 
-※ この章は、[smabo のサイト](https://smabo-smartphone-robot.github.io/guides/smabo-web/)と同じ内容です。
-
 ## ロードマップ
 
 本ページは、以下ロードマップ「smabo-web」のガイドページです。
 
-また、本ページは「[smabo-brain](https://smabo-smartphone-robot.github.io/guides/smabo-brain/)」のガイドを実施している前提で話を進めます。
+また、本ページは「[smabo-brain](./smabo-brain)」のガイドを実施している前提で話を進めます。
 
 ![smabo 製作ガイドのロードマップ図（smabo-web をハイライト）](/images/smabo/smabo-web-rmap-0.png =400x)
 
@@ -78,7 +76,7 @@ npm install
 
 ### 起動手順
 
-「[こちらの起動手順](https://smabo-smartphone-robot.github.io/guides/startup/)」の内容を実行してください。
+「[こちらの起動手順](./startup)」の内容を実行してください。
 
 各種プログラムの起動、通信が確認できればOKです。
 
@@ -86,7 +84,7 @@ npm install
 
 次回は、以下ロードマップの
 
-- [smabo-app](https://smabo-smartphone-robot.github.io/guides/smabo-app/)
+- [smabo-app](./smabo-app)
 
 について解説します。
 

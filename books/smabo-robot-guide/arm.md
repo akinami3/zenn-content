@@ -4,13 +4,11 @@ title: "ロボットアーム"
 
 必要な構成：smabo-app + smabo-esp32
 
-※ この章は、[smabo のサイト](https://smabo-smartphone-robot.github.io/guides/arm/)と同じ内容です。
-
 ## ロードマップ
 
 本ページは、以下ロードマップ「ロボットアーム」のガイドページです。
 
-また、本ページは「[smabo-esp32](https://smabo-smartphone-robot.github.io/guides/smabo-esp32/)」のガイドを実施している前提で話を進めます。
+また、本ページは「[smabo-esp32](./smabo-esp32)」のガイドを実施している前提で話を進めます。
 
 ![smabo 製作ガイドのロードマップ図（ロボットアーム をハイライト）](/images/smabo/arm-rmap-0.png =400x)
 
@@ -24,7 +22,7 @@ title: "ロボットアーム"
 
 ## 必要パーツ
 
-「[smabo-esp32](https://smabo-smartphone-robot.github.io/guides/smabo-esp32/)」のパーツに加えて、以下のパーツが必要です。
+「[smabo-esp32](./smabo-esp32)」のパーツに加えて、以下のパーツが必要です。
 
 | 部品名 | 商品URL | 備考 |
 | --- | --- | --- |
@@ -203,7 +201,7 @@ ESP32-DevKitC（config.esp32-classic.jsonに記載のデフォルト設定の場
 
 ### 起動手順
 
-「[こちらの起動手順](https://smabo-smartphone-robot.github.io/guides/startup/)」の内容を実行してください。
+「[こちらの起動手順](./startup)」の内容を実行してください。
 
 ### サーボ設定
 
@@ -235,7 +233,7 @@ smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設�
 
 次回は、以下ロードマップの
 
-- [動作計画（準備中）](https://smabo-smartphone-robot.github.io/guides/plan/)
+- [動作計画（準備中）](./plan)
 
 について解説します。
 

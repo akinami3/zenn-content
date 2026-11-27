@@ -4,13 +4,11 @@ title: "画像処理"
 
 スマホのカメラ映像を smabo-brain で画像認識（ARマーカー・色・顔・QR）し、認識結果をもとに smabo の目やサーボ、走行を制御します。
 
-※ この章は、[smabo のサイト](https://smabo-smartphone-robot.github.io/guides/imgproc/)と同じ内容です。
-
 ## ロードマップ
 
 本ページは、以下ロードマップ「画像処理」のガイドページです。
 
-また、本ページは「[smabo-brain](https://smabo-smartphone-robot.github.io/guides/smabo-brain/)」と「[smabo-app](https://smabo-smartphone-robot.github.io/guides/smabo-app/)」のガイドを実施している前提で話を進めます。
+また、本ページは「[smabo-brain](./smabo-brain)」と「[smabo-app](./smabo-app)」のガイドを実施している前提で話を進めます。
 
 ![smabo 製作ガイドのロードマップ図（画像処理 をハイライト）](/images/smabo/imgproc-rmap-0.png =400x)
 
@@ -51,7 +49,7 @@ title: "画像処理"
 
 ### 起動手順
 
-「[こちらの起動手順](https://smabo-smartphone-robot.github.io/guides/startup/)」の内容を実行してください。
+「[こちらの起動手順](./startup)」の内容を実行してください。
 
 その後、smabo-webの「Vision」タブを開いてください。
 
@@ -93,11 +91,11 @@ smabo-webの「Vision」タブにて画像認識に関する設定が可能で�
 - サーボの制御
   - 認識した物体に追従するようにサーボが動作
   - 左右方向、上下方向それぞれにサーボを設定可能
-  - 詳細は「[首振り](https://smabo-smartphone-robot.github.io/guides/neck/)」にて解説
+  - 詳細は「[首振り](./neck)」にて解説
 - 二輪駆動ロボットの制御
   - 認識した物体を追従するようにロボットを制御
   - 物体のサイズが、target sizeに設定されたサイズを維持するように、ロボットが前進、後退
-  - 詳細は、「[移動ロボット](https://smabo-smartphone-robot.github.io/guides/mobile/)」にて解説
+  - 詳細は、「[移動ロボット](./mobile)」にて解説
 
 例えば、「目の制御」の場合、
 - smabo-appの顔のモードを「Follow」に
@@ -114,7 +112,7 @@ smabo-webの「Vision」タブにて画像認識に関する設定が可能で�
 
 次回は、以下ロードマップの
 
-- [ベースパーツの作成](https://smabo-smartphone-robot.github.io/guides/base/)
+- [ベースパーツの作成](./base)
 
 について解説します。
 

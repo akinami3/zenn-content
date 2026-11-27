@@ -4,8 +4,6 @@ title: "起動手順"
 
 各コンポーネント（smabo-brain / smabo-web / smabo-app / esp32）の起動・接続手順をまとめた共通ページです。各ガイドの「動作手順」から参照されます。
 
-※ この章は、[smabo のサイト](https://smabo-smartphone-robot.github.io/guides/startup/)と同じ内容です。
-
 **スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
 
 ## smabo-brainの起動

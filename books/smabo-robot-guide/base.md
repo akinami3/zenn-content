@@ -4,13 +4,11 @@ title: "ベースパーツの作成"
 
 自分のスマホに合わせて固定用パーツを調整し、ベースパーツを3Dプリントして組み立てます。
 
-※ この章は、[smabo のサイト](https://smabo-smartphone-robot.github.io/guides/base/)と同じ内容です。
-
 ## ロードマップ
 
 本ページは、以下ロードマップ「ベースパーツの作成」のガイドページです。
 
-また、本ページは「[smabo-app](https://smabo-smartphone-robot.github.io/guides/smabo-app/)」のガイドを実施している前提で話を進めます。
+また、本ページは「[smabo-app](./smabo-app)」のガイドを実施している前提で話を進めます。
 
 ![smabo 製作ガイドのロードマップ図（ベースパーツの作成をハイライト）](/images/smabo/base-rmap-0.png =400x)
 
@@ -284,7 +282,7 @@ smaboでは、スマートフォンを固定することができますが、ス
 
 次回は、以下ロードマップの
 
-- [smabo-esp32](https://smabo-smartphone-robot.github.io/guides/smabo-esp32/)
+- [smabo-esp32](./smabo-esp32)
 
 について解説します。
 
