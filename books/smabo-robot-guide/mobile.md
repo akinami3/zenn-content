@@ -71,8 +71,7 @@ TTモータとどこでもキャスターSを使い、コントローラー・�
 
 ※ 動画には、前回までに印刷したパーツも含まれます
 
-![移動ロボット 組み立て手順](/images/smabo/mobile-asm-2.png)
-※ 3D で動かせる組み立て動画は、[サイトのページ](https://smabo-smartphone-robot.github.io/guides/mobile/)で見られます。
+![移動ロボット 組み立て手順](/images/smabo/asm_smabo_tt_motor.gif)
 
 :::message
 **組み立ての際のポイント**

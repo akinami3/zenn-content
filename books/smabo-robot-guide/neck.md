@@ -70,8 +70,7 @@ MG996Rサーボを使った首振り機能。コントローラー・ランダ�
 
 ※ 動画には、前回までに印刷したパーツも含まれます
 
-![首振り 組み立て動画](/images/smabo/neck-asm-2.png)
-※ 3D で動かせる組み立て動画は、[サイトのページ](https://smabo-smartphone-robot.github.io/guides/neck/)で見られます。
+![首振り 組み立て動画](/images/smabo/asm_neck.gif)
 
 :::message
 **組み立ての際のポイント**
@@ -79,8 +78,7 @@ MG996Rサーボを使った首振り機能。コントローラー・ランダ�
 組み立て動画では、MG996Rの取り付け手順は分からないため、以下に記載します。
 
 なお、首振りの可動範囲は下動画のようになるため、参考にしながら組み立ててください。
-![首振り 可動範囲](/images/smabo/neck-asm-3.png)
-※ 3D で動かせる組み立て動画は、[サイトのページ](https://smabo-smartphone-robot.github.io/guides/neck/)で見られます。
+![首振り 可動範囲](/images/smabo/asm_neck_joint_range.gif)
 
 最初に、下図のように「pan_stand_left」と「pan_stand_right」でMG996Rを固定します。
 ![pan_stand_leftとpan_stand_rightで首振り用サーボを固定](/images/smabo/neck_create_1.jpg)

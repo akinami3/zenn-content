@@ -70,8 +70,7 @@ title: "🤏 ハンド"
 
 ※ 動画には、前回までに印刷したパーツも含まれます
 
-![ハンド 組み立て手順](/images/smabo/hand-asm-2.png)
-※ 3D で動かせる組み立て動画は、[サイトのページ](https://smabo-smartphone-robot.github.io/guides/hand/)で見られます。
+![ハンド 組み立て手順](/images/smabo/asm_hand.gif)
 
 :::message
 **組み立ての際のポイント**
@@ -79,8 +78,7 @@ title: "🤏 ハンド"
 組み立て動画では、SG90の取り付け手順は分からないため、以下に記載します。
 
 なお、各ハンドの可動範囲は下動画のようになるため、参考にしながら組み立ててください。
-![ハンド 可動範囲](/images/smabo/hand-asm-3.png)
-※ 3D で動かせる組み立て動画は、[サイトのページ](https://smabo-smartphone-robot.github.io/guides/hand/)で見られます。
+![ハンド 可動範囲](/images/smabo/asm_hand_joint_range.gif)
 
 最初に、下図のように「sg90_plate_1」と「sg90_plate_2」でsg90を固定し、ボディに取り付けます。
 ![sg90_plateでSG90サーボを固定する手順](/images/smabo/hand_create_1.jpg)

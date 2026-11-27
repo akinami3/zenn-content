@@ -3,8 +3,9 @@
     python3 tools/convert.py <site astro dir> <rendered diagrams dir>
 
 The site draws its roadmap and system diagrams with JavaScript and shows 3D
-assembly viewers in iframes, which Zenn cannot show. They are replaced by PNGs
-rendered from the site (see tools/render.py) and a link to the site page.
+assembly viewers in iframes, which Zenn cannot show. The diagrams are replaced by
+PNGs rendered from the site (tools/render.py), the viewers by GIFs recorded from
+them (tools/record_assembly.py, images/smabo/asm_<name>.gif).
 Videos are replaced by GIFs (images/smabo/<name>.gif, made with ffmpeg).
 """
 import json
@@ -93,12 +94,14 @@ def convert(page):
 
     def block(m):
         name = shots_left.pop(0)
-        shutil.copyfile(os.path.join(shots, name), os.path.join(img_dir, name))
         src = m.group(0)
-        if "<iframe" in src:
+        if "<iframe" in src:                    # the recorded GIF (tools/record_assembly.py)
             alt = re.search(r'title="([^"]*)"', src).group(1)
-            return (f"![{alt}](/images/smabo/{name})\n"
-                    f"※ 3D で動かせる組み立て動画は、[サイトのページ]({site_url})で見られます。")
+            gif = "asm_" + re.search(r'/assembly_movie/([\w-]+)\.html', src).group(1) + ".gif"
+            if not os.path.exists(os.path.join(img_dir, gif)):
+                raise SystemExit(f"{page}: no GIF {gif}")
+            return f"![{alt}](/images/smabo/{gif})"
+        shutil.copyfile(os.path.join(shots, name), os.path.join(img_dir, name))
         alt = re.search(r'aria-label="([^"]*)"', src)
         size = " =400x" if "-rmap-" in name else ""          # the roadmap is tall: keep it narrow
         return f"![{alt.group(1) if alt else ''}](/images/smabo/{name}{size})"

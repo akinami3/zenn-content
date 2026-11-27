@@ -88,8 +88,7 @@ title: "🦾 ロボットアーム"
 
 ※ 動画には、前回までに印刷したパーツも含まれます
 
-![ロボットアーム 組み立て手順](/images/smabo/arm-asm-1.png)
-※ 3D で動かせる組み立て動画は、[サイトのページ](https://smabo-smartphone-robot.github.io/guides/arm/)で見られます。
+![ロボットアーム 組み立て手順](/images/smabo/asm_smabo_arm.gif)
 
 :::message
 **組み立ての際のポイント**
@@ -97,8 +96,7 @@ title: "🦾 ロボットアーム"
 組み立て動画では、SG90、pca9685の取り付け手順は分からないため、以下に記載します。
 
 なお、各関節の可動範囲は下動画のようになるため、参考にしながら組み立ててください。
-![ロボットアーム 可動範囲](/images/smabo/arm-asm-2.png)
-※ 3D で動かせる組み立て動画は、[サイトのページ](https://smabo-smartphone-robot.github.io/guides/arm/)で見られます。
+![ロボットアーム 可動範囲](/images/smabo/asm_arm_joint_range.gif)
 
 下図のように「sg90_1_L」と「sg90_1_R」でsg90を固定し、ボディに取り付けます。
 （凹んでいる部分に、ケーブルが通るように取り付けてください）
