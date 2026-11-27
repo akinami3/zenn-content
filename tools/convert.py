@@ -16,9 +16,9 @@ import urllib.parse
 
 SITE = "https://smabo-smartphone-robot.github.io"
 BOOK = "smabo-robot-guide"
-# chapter order: the site's sidebar, then the startup procedure the guides refer to
+# chapter order: the site's sidebar. The startup procedure, a popup on the site, is written out in each chapter.
 PAGES = ["smabo-brain", "smabo-web", "smabo-app", "smabo_face", "smabo_sensors", "audioproc", "imgproc",
-         "base", "smabo-esp32", "hand", "neck", "mobile", "arm", "brainros", "plan", "startup"]
+         "base", "smabo-esp32", "hand", "neck", "mobile", "arm", "brainros", "plan"]
 
 astro, shots = sys.argv[1], sys.argv[2]
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,6 +44,27 @@ def link(path):
     return SITE + path
 
 
+def heading_id(text):
+    """the h2 id Starlight gives a heading (github-slugger)"""
+    return re.sub(r"[^\w\- ]", "", text.lower()).replace(" ", "-")
+
+
+def startup_steps(ids):
+    """the startup page's lead line and the sections listed in a data-steps attribute, one level down (####)"""
+    text = open(os.path.join(astro, "src/content/docs/guides/startup.md")).read()
+    body = re.match(r"---\n.*?\n---\n(.*)", text, re.S).group(1)
+    parts = re.split(r"^## (.+)$", body, flags=re.M)
+    lead, sections = parts[0].strip(), dict(zip(parts[1::2], parts[2::2]))
+    by_id = {heading_id(h): (h, b) for h, b in sections.items()}
+    out = [lead]
+    for i in ids.split(","):
+        if i not in by_id:
+            raise SystemExit(f"startup: no section {i}")
+        h, b = by_id[i]
+        out.append(f"#### {h}\n\n{b.strip()}")
+    return "\n\n".join(out)
+
+
 def copy_image(src_rel, name=None):
     """copy a file under astro/public into images/smabo and return its Zenn path"""
     src_rel = urllib.parse.unquote(src_rel)
@@ -61,6 +82,10 @@ def convert(page):
     title = re.search(r'^title:\s*"?(.*?)"?$', fm, re.M).group(1)
     desc = re.search(r'^description:\s*"?(.*?)"?$', fm, re.M)
     site_url = f"{SITE}/guides/{page}/"
+
+    # the startup popup link -> the listed startup steps, written out under the chapter's 起動手順 heading
+    body = re.sub(r'「<a href="/guides/startup/" data-steps="([^"]*)">[^<]*</a>」の内容を実行してください。',
+                  lambda m: startup_steps(m.group(1)), body)
 
     # JS diagrams and 3D viewers, in page order, become the rendered PNGs
     shots_left = list(index[page])

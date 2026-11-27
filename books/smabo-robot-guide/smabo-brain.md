@@ -183,7 +183,19 @@ pip3 install -r requirements.txt
 
 ### 起動手順
 
-「[こちらの起動手順](./startup)」の内容を実行してください。
+**スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+
+#### smabo-brainの起動
+
+最初に、PC/SBCからsmabo-brainを起動します。
+
+```bash
+cd ~/smabo-brain
+```
+
+```bash
+python3 -m brain
+```
 
 エラーが発生せずに、起動が完了すればOKです。
 

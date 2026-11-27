@@ -76,7 +76,38 @@ npm install
 
 ### 起動手順
 
-「[こちらの起動手順](./startup)」の内容を実行してください。
+**スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+
+#### smabo-brainの起動
+
+最初に、PC/SBCからsmabo-brainを起動します。
+
+```bash
+cd ~/smabo-brain
+```
+
+```bash
+python3 -m brain
+```
+
+#### smabo-webの起動
+
+次に、PCからsmabo-webを起動します。
+
+```bash
+cd ~/smabo-web
+```
+```bash
+npm run dev
+```
+
+この状態で、ブラウザから`http://localhost:5173`にアクセスしてください。
+
+#### smabo-brain <-> smabo-webの接続
+
+smabo-webアクセス時に、右下に「Brain connected」と表示されればOKです。
+
+![smabo-web右下の「Brain connected」表示](/images/smabo/web_brain_connected.png)
 
 各種プログラムの起動、通信が確認できればOKです。
 

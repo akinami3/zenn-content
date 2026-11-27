@@ -121,7 +121,38 @@ smabo-brain-rosを更新したときは、もう一度`docker compose build`を�
 
 ### 起動手順
 
-「[こちらの起動手順](./startup)」の内容を実行してください。
+**スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+
+#### smabo-brain-rosの起動
+
+最初に、PC/SBCからsmabo-brain-rosを起動します。
+
+```bash
+cd ~/smabo-brain-ros
+```
+
+```bash
+docker compose up
+```
+
+#### smabo-webの起動
+
+次に、PCからsmabo-webを起動します。
+
+```bash
+cd ~/smabo-web
+```
+```bash
+npm run dev
+```
+
+この状態で、ブラウザから`http://localhost:5173`にアクセスしてください。
+
+#### smabo-brain-ros <-> smabo-webの接続
+
+smabo-webは、Navigationタブの「Start SLAM」「Start Navigation」や、Motion Planタブの「Start Motion Plan」を押したときに、smabo-brain-rosへ自動で接続します。接続後、インジケーターが緑色になればOKです。
+
+![smabo-webのNavigationタブで、smabo-brain-rosに接続した後の緑色のインジケーター](/images/smabo/web_ros_connected.png)
 
 各種プログラムの起動、通信が確認できればOKです。
 
