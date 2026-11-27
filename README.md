@@ -12,6 +12,7 @@ smabo の製作ガイド（[smabo のサイト](https://smabo-smartphone-robot.g
 ### 作り直し方
 
 サイトのガイドを更新したら、以下で本を作り直します。
+サイトと本の差分、変更の種類ごとにやること、別の PC での準備は [SMABO_SYNC.md](SMABO_SYNC.md) にまとめています。
 
 1. サイト（`smabo-smartphone-robot.github.io/astro`）の開発サーバーを起動する（`npm run dev`、http://localhost:4321）
 2. ロードマップ・構成図を画像にする（Playwright）
@@ -27,6 +28,13 @@ smabo の製作ガイド（[smabo のサイト](https://smabo-smartphone-robot.g
    ```
 
 4. 動画（`astro/public/video/*.mp4`）を GIF にして `images/smabo/` に置く（Zenn の上限 3MB 未満）
+
+   ```bash
+   python3 tools/to_gif.py /path/to/astro/public/video/<名前>.mp4 images/smabo/<名前>.gif
+   ```
+
+   録画した組み立て動画も、`--start` と `--end` を付けて `to_gif.py` で GIF にします。
+
 5. ガイドを Zenn の形に変換する
 
    ```bash

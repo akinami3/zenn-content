@@ -1,0 +1,174 @@
+# smabo のサイトと Zenn の本の差分メモ
+
+smabo のサイト（以下「サイト」）のガイドを変えたときに、Zenn の本（`books/smabo-robot-guide`）へ同じ変更を入れるためのメモです。
+別の PC でも、このメモとこのリポジトリのツールだけで作り直せるように書いています。
+
+## 1. 元と先
+
+| | 場所 |
+|---|---|
+| 元（サイト） | GitHub `smabo-smartphone-robot/smabo-smartphone-robot.github.io` の `astro/`（Astro + Starlight） |
+| 元の文章 | `astro/src/content/docs/guides/*.md`（日本語のガイド）、`astro/src/content/docs/index.md`（トップページ） |
+| 元の画像・動画 | `astro/public/images/`、`astro/public/fritzing/png/`、`astro/public/video/*.mp4`、`astro/public/assembly_movie/*.html`（3D の組み立てビューア） |
+| 先（本） | このリポジトリの `books/smabo-robot-guide/`（章の .md と `config.yaml`、`cover.png`） |
+| 先の画像 | このリポジトリの `images/smabo/` |
+
+- 英語のガイド（`astro/src/content/docs/en/`）は本に入れていません。
+- 今の本は、サイトのコミット `bbce452`（サイトの PR #8 の最後のコミット。2026-11-26 にマージ済み）から作りました。
+  サイトの変更を調べるときは、次のコマンドで、本を作ってから何が変わったかを見られます。
+
+  ```bash
+  git -C <サイトのリポジトリ> diff bbce452 origin/main -- astro/src/content/docs/guides astro/src/content/docs/index.md astro/public astro/astro.config.mjs
+  ```
+
+  本を作り直したら、この節のコミット番号を新しいものに書き換えてください。
+
+## 2. 章の対応
+
+章の順番は、サイトのサイドバー（`astro/astro.config.mjs`）の順番です。
+
+| 本の章（`books/smabo-robot-guide/`） | サイトのページ | 違い |
+|---|---|---|
+| `introduction.md`（smabo とは） | `index.md`（トップページ） | 本だけの節を足している（4 章） |
+| `smabo-brain.md` | `guides/smabo-brain.md` | |
+| `smabo-web.md` | `guides/smabo-web.md` | |
+| `smabo-app.md` | `guides/smabo-app.md` | |
+| `smabo-face.md` | `guides/smabo_face.md` | ファイル名の `_` を `-` にする（`convert.py` の `slug()`） |
+| `smabo-sensors.md` | `guides/smabo_sensors.md` | 同上 |
+| `audioproc.md` | `guides/audioproc.md` | |
+| `imgproc.md` | `guides/imgproc.md` | |
+| `base.md` | `guides/base.md` | |
+| `smabo-esp32.md` | `guides/smabo-esp32.md` | |
+| `hand.md` | `guides/hand.md` | |
+| `neck.md` | `guides/neck.md` | |
+| `mobile.md` | `guides/mobile.md` | |
+| `arm.md` | `guides/arm.md` | |
+| `brainros.md` | `guides/brainros.md` | |
+| `plan.md` | `guides/plan.md` | |
+
+本に入れていないページ:
+
+- `guides/startup.md`（起動手順）：サイトではポップアップで出すページです。本では章にせず、各章の中に書き出しています（3 章）。
+- `guides/encmobile.md`（エンコーダ付）、`guides/nav.md`（ナビゲーション）：サイトで準備中のため、まだ入れていません。
+  「smabo とは」の章に、準備中で入っていないことを書いています。
+
+## 3. 自動で変わる差分（`tools/convert.py`）
+
+`convert.py` が、サイトの .md を次のように書き換えて、本の章を作ります。章の .md は手で直さず、`convert.py` を直して作り直してください。
+
+| サイト | 本 | 理由 |
+|---|---|---|
+| frontmatter の `title` | 先頭に、サイドバーと同じ絵文字を付ける（`astro.config.mjs` の `label` から読む） | |
+| frontmatter の `description` | 本文の最初の段落にする | Zenn の章に description がないため |
+| `「<a href="/guides/startup/" data-steps="…">こちらの起動手順</a>」の内容を実行してください。` | `startup.md` の最初の文と、`data-steps` に並んだ節を `####` の見出しで書き出す | Zenn にポップアップがないため |
+| ロードマップ（`<div class="rmap-wrap">`）、構成図（`<div class="sys-wrap">`） | サイトで描いた PNG（`<ページ>-rmap-<番号>.png`、`<ページ>-sys-<番号>.png`）。ロードマップは `=400x` で幅を絞る | JavaScript で描く図は Zenn で動かないため |
+| 3D の組み立てビューア（`<iframe … assembly_movie/<名前>.html>`） | 録画した GIF（`asm_<名前>_v2.gif`、なければ `asm_<名前>.gif`） | iframe が使えないため |
+| `<video … /video/<名前>.mp4>` | `<名前>.gif` | 動画が埋め込めないため |
+| `<img src="…" width="N">` | `![](/images/smabo/<ファイル名> =Nx)` | |
+| `/images/…` の画像 | `images/smabo/` にコピー（ファイル名の空白は `_`、`%20` などは元に戻す） | Zenn の画像は `/images` の下に置くため |
+| `/fritzing/png/…` の画像 | `images/smabo/fritzing_<ファイル名>` にコピー | |
+| 本にあるガイドへのリンク（`/guides/<ページ>/`） | 章への相対リンク（`./<章>`） | Zenn のユーザー名がわからなくても使えるため |
+| 本にないページへのリンク | サイトの URL（`https://smabo-smartphone-robot.github.io/…`） | |
+| `:::note[題]` / `:::caution[題]` | `:::message` / `:::message alert` と、太字の題 | Zenn の書き方 |
+| `<strong>` | `**…**` | |
+| `<br>` | 表の中はそのまま、それ以外は改行 | |
+
+- 変換のあとに HTML のタグが残っていると、`convert.py` は止まります（`HTML left`）。サイトに新しい書き方が増えたら、`convert.py` に変換を足してください。
+- GIF や画像が見つからないときも止まります（`no GIF for …`、`no GIF asm_…`）。
+- 3MB を超える画像をコピーしようとすると止まります（Zenn の上限）。
+
+## 4. 本だけにあるもの（サイトにはない）
+
+| もの | 場所 | 作り方 |
+|---|---|---|
+| 本のタイトル・概要・トピック・`published: false`・`price: 0` | `config.yaml` | `convert.py` の最後に直接書いている。変えるときは `convert.py` を直す |
+| 表紙 | `books/smabo-robot-guide/cover.png` | ユーザーの画像を手で置いた。`convert.py` は触らない |
+| 「smabo とは」の「この本の進め方」の節（ロードマップ全体の図 `roadmap-all.png` を含む） | `introduction.md` | `convert.py` の `introduction()` に文章を書いている |
+| 「smabo とは」の「リポジトリ」の節 | `introduction.md` | 同上。説明は、GitHub の各リポジトリの説明（日本語の部分）から写した。リポジトリが増えたら `introduction()` の一覧に足す |
+| 「エンコーダ付」「ナビゲーション」が準備中という一文 | `introduction.md` | 同上。公開したら直す |
+
+「smabo とは」の章のうち、トップページから取るのは、最初の文（`description`）、最初の画像、各 `<h2>` の節（動画は GIF、説明文）です。
+
+## 5. 画像と GIF の作り方
+
+| ファイル（`images/smabo/`） | 元 | 作り方 |
+|---|---|---|
+| `<ページ>-rmap-<番号>.png`、`<ページ>-sys-<番号>.png` | サイトの各ガイドの図 | `tools/render.py`（ライトテーマ、2 倍の解像度）。`convert.py` がコピーする |
+| `roadmap-all.png` | ロードマップ全体（どの項目も強調しない） | `tools/render_roadmap.py`。`convert.py` がコピーする |
+| `asm_<名前>_v2.gif`（base, smabo_raspi, base_bread_board, hand, neck, smabo_tt_motor, smabo_arm） | `assembly_movie/<名前>.html` | `tools/record_assembly.py` で録画し、`tools/to_gif.py` で GIF にする。部品ごとに、はめる面が見える向きへカメラを回し、完成したら一周する |
+| `asm_<名前>_joint_range.gif`（hand, neck, arm） | `assembly_movie/<名前>_joint_range.html` | `tools/record_assembly.py`（スライダーを動かす）。今のファイルは 560px・10fps |
+| `<名前>.gif`（動画） | `astro/public/video/<名前>.mp4` | `tools/to_gif.py`。`plan_web` は `--width 800`、`img_proc_smabo_web` と `smabo-web-sensor` は `--width 420` で作った |
+| そのほかの画像 | `astro/public/images/`、`astro/public/fritzing/png/` | `convert.py` がコピーする |
+
+- `render.py` は 3D ビューアも `<ページ>-asm-<番号>.png` として撮ります。`convert.py` は順番を数えるためだけに使い、本には GIF を入れます（PNG はコピーしません）。
+- **同じ名前で画像を差し替えないでください。** Zenn は .md が変わったときにデプロイするので、画像だけを変えても反映されないおそれがあります。
+  差し替えるときは名前を変えて（例: `_v2` → `_v3`）、`convert.py` がその名前を使うようにし、章の .md も変わるようにします。
+
+## 6. サイトを変えたときにやること
+
+| サイトの変更 | やること |
+|---|---|
+| ガイドの文章だけ | 7 章の 4〜7 |
+| 起動手順（`startup.md`） | 同上（各章に書き出し直される） |
+| ロードマップ・構成図 | 7 章の 2 から |
+| 動画を足した・変えた | `tools/to_gif.py` で GIF を作る（変えたときは名前を変える）→ 7 章の 4 から |
+| 3D の組み立てページを足した・変えた | 7 章の 3（変えたときは名前を変える）→ 7 章の 4 から |
+| 新しいガイドを足した | `convert.py` と `render.py` の `PAGES` に、サイドバーと同じ順番で足す → 7 章の 2 から |
+| 準備中のガイド（encmobile, nav）を公開した | 上と同じ。加えて、`introduction()` の「準備中」の一文を直す |
+| トップページ（`index.md`） | 7 章の 4〜7（「smabo とは」が変わる） |
+| サイドバーの絵文字・順番 | 7 章の 4〜7（順番が変わったら `PAGES` も直す） |
+
+## 7. 作り直す手順
+
+### 準備（別の PC で初めてやるとき）
+
+- 両方のリポジトリを clone する。
+- サイト: `astro/` で `npm install`。
+- Python 3、Playwright（`pip install playwright`。ツールは `channel="chrome"` を使うので、Google Chrome が入っていること）、ffmpeg。
+  `convert.py` は Python の標準ライブラリだけで動きます。
+- このリポジトリで `npm install`（zenn-cli）。
+
+### 手順
+
+`<shots>` と `<rec>` は作業用のフォルダです（リポジトリには入れません）。
+
+1. サイトの開発サーバーを起動する（`astro/` で `npm run dev`。http://localhost:4321 を使います）。
+2. 図を画像にする。
+
+   ```bash
+   python3 tools/render.py <shots>
+   python3 tools/render_roadmap.py <shots>/roadmap-all.png
+   ```
+
+   `<shots>/index.json`（ページごとの図の一覧）もできます。`convert.py` が使います。
+3. 3D の組み立てページを録画して GIF にする（変えたページだけ）。
+
+   ```bash
+   python3 tools/record_assembly.py <rec> <名前> …
+   python3 tools/to_gif.py <rec>/<名前>/<録画>.webm images/smabo/asm_<名前>_v2.gif --start <開始> --end <終了>
+   ```
+
+   `record_assembly.py` が、名前ごとに「開始秒・終了秒・録画ファイル」を出すので、それを `to_gif.py` に渡します。
+4. 本を作る。
+
+   ```bash
+   python3 tools/convert.py <サイトのリポジトリ>/astro <shots>
+   ```
+
+5. `git diff` で、変わった章がサイトの変更と合っているか見る。
+6. プレビューで確かめる。
+
+   ```bash
+   npx zenn preview --port 8124
+   ```
+
+   - 章の URL は `http://localhost:8124/books/smabo-robot-guide/<章>%252Emd` です（`.md` を 2 回エンコードした形）。
+   - `http://localhost:8124/api/books/smabo-robot-guide/chapters/<章>.md` の `bodyHtml` で、画像のリンク切れやタグの残りを確かめられます。
+7. コミットして main にプッシュする。Zenn と GitHub 連携しているので、プッシュで Zenn に反映されます。
+   そのあと、1 章のコミット番号を書き換えます。
+
+## 8. 気をつけること
+
+- 本は `published: false`（下書き）です。公開するかどうかはユーザーが決めます。
+- Zenn のユーザー名はわかっていません（`zenn.dev/akinami3` は 404 でした）。そのため、章どうしのリンクは相対リンク（`./<章>`）にしています。zenn.dev の上で相対リンクが動くかは、まだ確かめていません。
+- Zenn の画像は 1 つ 3MB までです。`to_gif.py` は 2.9MB 未満になるまで、幅・フレーム数・色数を下げます。
