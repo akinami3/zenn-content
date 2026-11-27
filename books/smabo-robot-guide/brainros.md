@@ -1,5 +1,5 @@
 ---
-title: "brain-ros（セットアップ・概要）"
+title: "🤖 brain-ros（セットアップ・概要）"
 ---
 
 必要な構成：smabo-app + smabo-esp32 + smabo-brain-ros

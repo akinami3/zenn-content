@@ -1,5 +1,5 @@
 ---
-title: "動作計画"
+title: "📐 動作計画"
 ---
 
 必要な構成：smabo-app + smabo-esp32 + smabo-brain-ros

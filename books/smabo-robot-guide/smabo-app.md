@@ -1,5 +1,5 @@
 ---
-title: "smabo-app"
+title: "📱 smabo-app"
 ---
 
 smaboの「顔」とセンサを担う smabo-app をスマホにインストールし、接続・顔設定・センサ可視化・音声認識・発話・視線操作を確認します。

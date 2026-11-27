@@ -1,5 +1,5 @@
 ---
-title: "smabo-brain"
+title: "🧠 smabo-brain"
 ---
 
 各コンポーネントを中継するハブと、画像処理・AIなどの高度な処理を担う「smabo-brain」をセットアップします。

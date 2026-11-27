@@ -27,6 +27,9 @@ book_dir = os.path.join(root, "books", BOOK)
 os.makedirs(img_dir, exist_ok=True)
 os.makedirs(book_dir, exist_ok=True)
 index = json.load(open(os.path.join(shots, "index.json")))
+# the emoji of each guide in the site's sidebar (astro.config.mjs)
+EMOJI = {m.group(2): m.group(1) for m in re.finditer(
+    r"label: '(\S+)\s[^']*'.*?slug: 'guides/([\w-]+)'", open(os.path.join(astro, "astro.config.mjs")).read())}
 
 
 def slug(page):
@@ -123,7 +126,8 @@ def convert(page):
     if left:
         raise SystemExit(f"{page}: HTML left {left[:5]}")
 
-    head = f'---\ntitle: "{title}"\n---\n\n'
+    emoji = EMOJI.get(page)
+    head = f'---\ntitle: "{emoji + " " if emoji else ""}{title}"\n---\n\n'
     if desc:
         head += f"{desc.group(1)}\n\n"
     open(os.path.join(book_dir, slug(page) + ".md"), "w").write(head + body)
@@ -162,12 +166,20 @@ for p in PAGES:
 introduction()
 
 chapters = "\n".join(f"  - {slug(p)}" for p in ["introduction"] + PAGES)
-open(os.path.join(book_dir, "config.yaml"), "w").write(f"""title: "smabo 製作ガイド — 手のひらサイズのスマホロボット"
-summary: "smabo（スマボ）は、手のひらサイズのスマホロボット（スマートフォンロボット）です。手持ちのスマホが顔とセンサーになり、工具なしでブロックのように組み立てられます。3Dプリント・組み立て・配線・制御の製作ガイドを、smabo のサイト（{SITE}）と同じ内容でまとめました。"
+open(os.path.join(book_dir, "config.yaml"), "w").write(f"""title: "🤖📱 smabo（スマボ）：手のひらサイズのスマホロボット"
+summary: |
+  本bookは、手のひらサイズのスマホロボット「smabo」の作り方について解説しています。
+
+  smaboには、以下のような特徴があります。
+  - 🧩 各パーツをブロックのように、完全工具不要でつけ外し可能
+  - 📱 お手持ちのスマホをロボットのセンサとして使用可能
+
+  工具不要で組み立て可能なので、初学者の方にもピッタリなロボットです！✨
 topics: ["robot", "ros2", "esp32", "python", "3dprinter"]
 published: false
 price: 0
 chapters:
 {chapters}
 """)
+
 print("chapters:", len(PAGES))

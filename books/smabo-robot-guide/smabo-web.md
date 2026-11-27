@@ -1,5 +1,5 @@
 ---
-title: "smabo-web"
+title: "🖥️ smabo-web"
 ---
 
 設定変更・手動制御・センサ可視化を行うブラウザツール「smabo-web」をセットアップします。

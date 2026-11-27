@@ -1,5 +1,5 @@
 ---
-title: "ロボットアーム"
+title: "🦾 ロボットアーム"
 ---
 
 必要な構成：smabo-app + smabo-esp32
