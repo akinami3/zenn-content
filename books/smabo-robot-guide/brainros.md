@@ -160,7 +160,7 @@ smabo-webは、Navigationタブの「Start SLAM」「Start Navigation」や、Mo
 
 次回は、以下ロードマップの
 
-- [ナビゲーション](https://smabo-smartphone-robot.github.io/guides/nav/)
+- [ナビゲーション](./nav)
 - [動作計画](./plan)
 
 について解説します。

@@ -14,11 +14,11 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | 先の画像 | このリポジトリの `images/smabo/` |
 
 - 英語のガイド（`astro/src/content/docs/en/`）は本に入れていません。
-- 今の本は、サイトのコミット `bbce452`（サイトの PR #8 の最後のコミット。2026-11-26 にマージ済み）から作りました。
+- 今の本は、サイトのコミット `13a24cb`（2026-11-30 に main へプッシュ済み。エンコーダ付・ナビゲーションの公開、配線の 3.3V 化を含む）から作りました。
   サイトの変更を調べるときは、次のコマンドで、本を作ってから何が変わったかを見られます。
 
   ```bash
-  git -C <サイトのリポジトリ> diff bbce452 origin/main -- astro/src/content/docs/guides astro/src/content/docs/index.md astro/public astro/astro.config.mjs
+  git -C <サイトのリポジトリ> diff 13a24cb origin/main -- astro/src/content/docs/guides astro/src/content/docs/index.md astro/public astro/astro.config.mjs
   ```
 
   本を作り直したら、この節のコミット番号を新しいものに書き換えてください。
@@ -43,14 +43,14 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | `neck.md` | `guides/neck.md` | |
 | `mobile.md` | `guides/mobile.md` | |
 | `arm.md` | `guides/arm.md` | |
+| `encmobile.md` | `guides/encmobile.md` | |
 | `brainros.md` | `guides/brainros.md` | |
+| `nav.md` | `guides/nav.md` | |
 | `plan.md` | `guides/plan.md` | |
 
 本に入れていないページ:
 
 - `guides/startup.md`（起動手順）：サイトではポップアップで出すページです。本では章にせず、各章の中に書き出しています（3 章）。
-- `guides/encmobile.md`（エンコーダ付）、`guides/nav.md`（ナビゲーション）：サイトで準備中のため、まだ入れていません。
-  「smabo とは」の章に、準備中で入っていないことを書いています。
 
 ## 3. 自動で変わる差分（`tools/convert.py`）
 
@@ -85,7 +85,6 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | 表紙 | `books/smabo-robot-guide/cover.png` | ユーザーの画像を手で置いた。`convert.py` は触らない |
 | 「smabo とは」の「この本の進め方」の節（ロードマップ全体の図 `roadmap-all.png` を含む） | `introduction.md` | `convert.py` の `introduction()` に文章を書いている |
 | 「smabo とは」の「リポジトリ」の節 | `introduction.md` | 同上。説明は、GitHub の各リポジトリの説明（日本語の部分）から写した。リポジトリが増えたら `introduction()` の一覧に足す |
-| 「エンコーダ付」「ナビゲーション」が準備中という一文 | `introduction.md` | 同上。公開したら直す |
 
 「smabo とは」の章のうち、トップページから取るのは、最初の文（`description`）、最初の画像、各 `<h2>` の節（動画は GIF、説明文）です。
 
@@ -95,14 +94,15 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 |---|---|---|
 | `<ページ>-rmap-<番号>.png`、`<ページ>-sys-<番号>.png` | サイトの各ガイドの図 | `tools/render.py`（ライトテーマ、2 倍の解像度）。`convert.py` がコピーする |
 | `roadmap-all.png` | ロードマップ全体（どの項目も強調しない） | `tools/render_roadmap.py`。`convert.py` がコピーする |
-| `asm_<名前>_v2.gif`（base, smabo_raspi, base_bread_board, hand, neck, smabo_tt_motor, smabo_arm） | `assembly_movie/<名前>.html` | `tools/record_assembly.py` で録画し、`tools/to_gif.py` で GIF にする。部品ごとに、はめる面が見える向きへカメラを回し、完成したら一周する |
+| `asm_<名前>_v2.gif`（base, smabo_raspi, base_bread_board, hand, neck, smabo_tt_motor, smabo_arm）、`asm_<名前>.gif`（smabo_DG01D-E, smabo_DG01D-E_ld19） | `assembly_movie/<名前>.html` | `tools/record_assembly.py` で録画し、`tools/to_gif.py` で GIF にする。部品ごとに、はめる面が見える向きへカメラを回し、完成したら一周する |
 | `asm_<名前>_joint_range.gif`（hand, neck, arm） | `assembly_movie/<名前>_joint_range.html` | `tools/record_assembly.py`（スライダーを動かす）。今のファイルは 560px・10fps |
-| `<名前>.gif`（動画） | `astro/public/video/<名前>.mp4` | `tools/to_gif.py`。`plan_web` は `--width 800`、`img_proc_smabo_web` と `smabo-web-sensor` は `--width 420` で作った |
+| `<名前>.gif`（動画） | `astro/public/video/<名前>.mp4` | `tools/to_gif.py`。`plan_web`・`nav_goal_web`・`nav_pose_estimate_web` は `--width 800`、`img_proc_smabo_web` と `smabo-web-sensor` は `--width 420` で作った |
 | そのほかの画像 | `astro/public/images/`、`astro/public/fritzing/png/` | `convert.py` がコピーする |
 
 - `render.py` は 3D ビューアも `<ページ>-asm-<番号>.png` として撮ります。`convert.py` は順番を数えるためだけに使い、本には GIF を入れます（PNG はコピーしません）。
 - **同じ名前で画像を差し替えないでください。** Zenn は .md が変わったときにデプロイするので、画像だけを変えても反映されないおそれがあります。
   差し替えるときは名前を変えて（例: `_v2` → `_v3`）、`convert.py` がその名前を使うようにし、章の .md も変わるようにします。
+- サイトが同じ名前のまま画像（Fritzing の配線図など）を変えたときは、`convert.py` の `REVISED` に、サイトのパスと付ける接尾辞（`_v2` など）を足します。本では接尾辞の付いた名前でコピーされます。古い名前の画像は消してください。
 
 ## 6. サイトを変えたときにやること
 
@@ -114,7 +114,6 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | 動画を足した・変えた | `tools/to_gif.py` で GIF を作る（変えたときは名前を変える）→ 7 章の 4 から |
 | 3D の組み立てページを足した・変えた | 7 章の 3（変えたときは名前を変える）→ 7 章の 4 から |
 | 新しいガイドを足した | `convert.py` と `render.py` の `PAGES` に、サイドバーと同じ順番で足す → 7 章の 2 から |
-| 準備中のガイド（encmobile, nav）を公開した | 上と同じ。加えて、`introduction()` の「準備中」の一文を直す |
 | トップページ（`index.md`） | 7 章の 4〜7（「smabo とは」が変わる） |
 | サイドバーの絵文字・順番 | 7 章の 4〜7（順番が変わったら `PAGES` も直す） |
 

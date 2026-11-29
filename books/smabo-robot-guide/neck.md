@@ -104,7 +104,7 @@ MG996Rサーボを使った首振り機能。コントローラー・ランダ�
 
 | 接続先1 | 接続先2 | 補足 |
 | --- | --- | --- |
-| ESP32の5V | ブレッドボードの+極の**左側** | 以降、左側を5V電圧として扱うため注意 |
+| ESP32の3.3V | ブレッドボードの+極の**左側** | 以降、左側を3.3V電圧として扱うため注意 |
 | ESP32のGND | ブレッドボードの-極 | - |
 
 ### PCA9685
@@ -112,12 +112,12 @@ MG996Rサーボを使った首振り機能。コントローラー・ランダ�
 | 接続先1 | 接続先2 | 補足 |
 | --- | --- | --- |
 | PCA9685のV+ | ブレッドボードの+極の**右側** | サーボの電源（6V） |
-| PCA9685のVCC | ブレッドボードの+極の**左側** | - |
+| PCA9685のVCC | ブレッドボードの+極の**左側** | ロジックの電源（3.3V）。SDA・SCLの信号もこの電圧になる |
 | PCA9685のSDA | config.jsonの`i2c/sda`に設定したESP32のピン | それぞれのデフォルトピンは以下<br>- config.esp32-classic.json：GPIO 18<br>- config.esp32s3-devkitc1.json：GPIO 11 |
 | PCA9685のSCL | config.jsonの`i2c/scl`に設定したESP32のピン | それぞれのデフォルトピンは以下<br>- config.esp32-classic.json：GPIO 5<br>- config.esp32s3-devkitc1.json：GPIO 10 |
 | PCA9685のGND | ブレッドボードの-極 | - |
 
-### MG996R（首）
+### MG996R
 
 | 接続先1 | 接続先2 | 補足 |
 | --- | --- | --- |
@@ -127,7 +127,7 @@ ESP32-DevKitC（config.esp32-classic.jsonに記載のデフォルト設定の場
 
 ※ デフォルト設定の場合、首のサーボをchannel=2に接続してください。
 
-![首振り用サーボとPCA9685・ESP32の配線図](/images/smabo/fritzing_neck.png)
+![首振り用サーボとPCA9685・ESP32の配線図](/images/smabo/fritzing_neck_v2.png)
 
 ## 完成形
 

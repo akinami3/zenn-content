@@ -105,7 +105,7 @@ title: "🤏 ハンド"
 
 | 接続先1 | 接続先2 | 補足 |
 | --- | --- | --- |
-| ESP32の5V | ブレッドボードの+極の**左側** | 以降、左側を5V電圧として扱うため注意 |
+| ESP32の3.3V | ブレッドボードの+極の**左側** | 以降、左側を3.3V電圧として扱うため注意 |
 | ESP32のGND | ブレッドボードの-極 | - |
 
 ### PCA9685
@@ -113,28 +113,23 @@ title: "🤏 ハンド"
 | 接続先1 | 接続先2 | 補足 |
 | --- | --- | --- |
 | PCA9685のV+ | ブレッドボードの+極の**右側** | サーボの電源（6V） |
-| PCA9685のVCC | ブレッドボードの+極の**左側** | - |
+| PCA9685のVCC | ブレッドボードの+極の**左側** | ロジックの電源（3.3V）。SDA・SCLの信号もこの電圧になる |
 | PCA9685のSDA | config.jsonの`i2c/sda`に設定したESP32のピン | それぞれのデフォルトピンは以下<br>- config.esp32-classic.json：GPIO 18<br>- config.esp32s3-devkitc1.json：GPIO 11 |
 | PCA9685のSCL | config.jsonの`i2c/scl`に設定したESP32のピン | それぞれのデフォルトピンは以下<br>- config.esp32-classic.json：GPIO 5<br>- config.esp32s3-devkitc1.json：GPIO 10 |
 | PCA9685のGND | ブレッドボードの-極 | - |
 
-### SG90（左手）
+### SG90
 
 | 接続先1 | 接続先2 | 補足 |
 | --- | --- | --- |
 | SG90（左手）のコネクタ | PCA9685のchannel 0 | - |
-
-### SG90（右手）
-
-| 接続先1 | 接続先2 | 補足 |
-| --- | --- | --- |
 | SG90（右手）のコネクタ | PCA9685のchannel 1 | - |
 
 ESP32-DevKitC（config.esp32-classic.jsonに記載のデフォルト設定の場合）の配線図は、以下になります。
 
 ※ デフォルト設定の場合、左腕のサーボをchannel=0, 右腕のサーボをchannel=1に接続してください。
 
-![ハンド用サーボ2個とPCA9685・ESP32の配線図](/images/smabo/fritzing_hand.png)
+![ハンド用サーボ2個とPCA9685・ESP32の配線図](/images/smabo/fritzing_hand_v2.png)
 
 :::message
 **配線の際のポイント**

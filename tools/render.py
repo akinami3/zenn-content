@@ -2,7 +2,7 @@
 import sys, json
 from playwright.sync_api import sync_playwright
 OUT = sys.argv[1]
-PAGES = "smabo-brain smabo-web smabo-app smabo_face smabo_sensors audioproc imgproc base smabo-esp32 hand neck mobile arm brainros plan startup".split()
+PAGES = "smabo-brain smabo-web smabo-app smabo_face smabo_sensors audioproc imgproc base smabo-esp32 hand neck mobile arm encmobile brainros nav plan startup".split()
 res = {}
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome", headless=True)

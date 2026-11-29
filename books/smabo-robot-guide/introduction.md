@@ -28,6 +28,8 @@ smabo（スマボ）は、手のひらサイズのスマホロボット（スマ
 
 ナビゲーションやモーションプランなどの高度な制御も（ROS対応）
 
+![](/images/smabo/ros_nav_plan.gif)
+
 ## この本の進め方
 
 この本は、以下のロードマップの順番に、smabo の作り方を解説します。
@@ -36,8 +38,6 @@ smabo（スマボ）は、手のひらサイズのスマホロボット（スマ
 ![smabo 製作ガイドのロードマップ図](/images/smabo/roadmap-all.png =400x)
 
 最初は「[smabo-brain](./smabo-brain)」から始めます。
-
-※ ロードマップの「エンコーダ付」「ナビゲーション」は、[smabo のサイト](https://smabo-smartphone-robot.github.io)で準備中のため、この本にはまだ入っていません。
 
 ## リポジトリ
 

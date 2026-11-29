@@ -1,4 +1,4 @@
-title: "🤖📱 smabo（スマボ）：手のひらサイズのスマホロボット"
+title: "【あなたのスマホがロボットに！？】smabo【手のひらサイズのスマホロボット】"
 summary: |
   本bookは、手のひらサイズのスマホロボット「smabo」の作り方について解説しています。
 
@@ -25,5 +25,7 @@ chapters:
   - neck
   - mobile
   - arm
+  - encmobile
   - brainros
+  - nav
   - plan

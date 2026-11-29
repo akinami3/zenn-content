@@ -19,7 +19,7 @@ SITE = "https://smabo-smartphone-robot.github.io"
 BOOK = "smabo-robot-guide"
 # chapter order: the site's sidebar. The startup procedure, a popup on the site, is written out in each chapter.
 PAGES = ["smabo-brain", "smabo-web", "smabo-app", "smabo_face", "smabo_sensors", "audioproc", "imgproc",
-         "base", "smabo-esp32", "hand", "neck", "mobile", "arm", "brainros", "plan"]
+         "base", "smabo-esp32", "hand", "neck", "mobile", "arm", "encmobile", "brainros", "nav", "plan"]
 
 astro, shots = sys.argv[1], sys.argv[2]
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -66,10 +66,20 @@ def startup_steps(ids):
     return "\n\n".join(out)
 
 
+# images the site changed under the same name: the book copy gets a new name, since Zenn may keep
+# serving the old image (see SMABO_SYNC.md 5). Bump the suffix when the site changes one again.
+REVISED = {"/fritzing/png/arm.png": "_v2", "/fritzing/png/esp32_battery_box.png": "_v2",
+           "/fritzing/png/hand.png": "_v2", "/fritzing/png/neck.png": "_v2",
+           "/fritzing/png/tt_motor.png": "_v2", "/images/esp32_breadboard_power_rails.png": "_v2"}
+
+
 def copy_image(src_rel, name=None):
     """copy a file under astro/public into images/smabo and return its Zenn path"""
     src_rel = urllib.parse.unquote(src_rel)
     name = (name or os.path.basename(src_rel)).replace(" ", "_")
+    if src_rel in REVISED:
+        stem, ext = os.path.splitext(name)
+        name = stem + REVISED[src_rel] + ext
     src = os.path.join(astro, "public", src_rel.lstrip("/"))
     if os.path.getsize(src) > 3_000_000:
         raise SystemExit(f"over Zenn's 3 MB limit: {src}")
@@ -188,7 +198,6 @@ def introduction():
                "上から順に進めていき、下の段の機能は、つながっている上の段の章を終えてから進めてください。\n")
     out.append("![smabo 製作ガイドのロードマップ図](/images/smabo/roadmap-all.png =400x)\n")
     out.append("最初は「[smabo-brain](./smabo-brain)」から始めます。\n")
-    out.append(f"※ ロードマップの「エンコーダ付」「ナビゲーション」は、[smabo のサイト]({SITE})で準備中のため、この本にはまだ入っていません。\n")
     # the descriptions are the Japanese half of each GitHub repository's description
     org = "https://github.com/smabo-smartphone-robot"
     repos = [("smabo-brain", "中継・処理サーバ"),
@@ -212,7 +221,7 @@ for p in PAGES:
 introduction()
 
 chapters = "\n".join(f"  - {slug(p)}" for p in ["introduction"] + PAGES)
-open(os.path.join(book_dir, "config.yaml"), "w").write(f"""title: "🤖📱 smabo（スマボ）：手のひらサイズのスマホロボット"
+open(os.path.join(book_dir, "config.yaml"), "w").write(f"""title: "【あなたのスマホがロボットに！？】smabo【手のひらサイズのスマホロボット】"
 summary: |
   本bookは、手のひらサイズのスマホロボット「smabo」の作り方について解説しています。
 
