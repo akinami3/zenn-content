@@ -179,7 +179,8 @@ def introduction():
     text = open(os.path.join(astro, "src/content/docs/index.md")).read()
     hero = re.search(r'src=\\"(/images/[^\\]+)\\" alt=\\"([^\\]+)\\"', text)
     out = ['---\ntitle: "smabo とは"\n---\n',
-           re.search(r'^description:\s*"(.*)"$', text, re.M).group(1) + "\n",
+           # the book does not include the site's design documents, so they are left out of the first sentence
+           re.search(r'^description:\s*"(.*)"$', text, re.M).group(1).replace("製作ガイドと設計書", "製作ガイド") + "\n",
            f"![{hero.group(2)}]({copy_image(hero.group(1))})\n"]
     for sec in re.findall(r"<h2>(.*?)</h2>(.*?)</div>\s*</div>|<h2>(.*?)</h2>\s*(.*?)\s*</div>", text, re.S):
         h, body, h2, plain = sec
