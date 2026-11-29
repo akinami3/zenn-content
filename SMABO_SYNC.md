@@ -14,11 +14,11 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | 先の画像 | このリポジトリの `images/smabo/` |
 
 - 英語のガイド（`astro/src/content/docs/en/`）は本に入れていません。
-- 今の本は、サイトのコミット `13a24cb`（2026-11-30 に main へプッシュ済み。エンコーダ付・ナビゲーションの公開、配線の 3.3V 化を含む）から作りました。
+- 今の本は、サイトのコミット `5f178f5`（2026-11-30 に main へプッシュ済み。エンコーダ付・ナビゲーションの公開、配線の 3.3V 化を含む）から作りました。
   サイトの変更を調べるときは、次のコマンドで、本を作ってから何が変わったかを見られます。
 
   ```bash
-  git -C <サイトのリポジトリ> diff 13a24cb origin/main -- astro/src/content/docs/guides astro/src/content/docs/index.md astro/public astro/astro.config.mjs
+  git -C <サイトのリポジトリ> diff 5f178f5 origin/main -- astro/src/content/docs/guides astro/src/content/docs/index.md astro/public astro/astro.config.mjs
   ```
 
   本を作り直したら、この節のコミット番号を新しいものに書き換えてください。
