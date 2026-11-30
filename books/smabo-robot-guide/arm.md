@@ -2,17 +2,11 @@
 title: "🦾 ロボットアーム"
 ---
 
-必要な構成：smabo-app + smabo-esp32
-
-## ロードマップ
-
-本ページは、以下ロードマップ「ロボットアーム」のガイドページです。
-
-また、本ページは「[smabo-esp32](./smabo-esp32)」のガイドを実施している前提で話を進めます。
-
-![smabo 製作ガイドのロードマップ図（ロボットアーム をハイライト）](/images/smabo/arm-rmap-0.png =400x)
-
 ## 概要
+
+:::message
+本ページは「[smabo-esp32](./smabo-esp32)」のガイドを実施している前提で話を進めます。
+:::
 
 本ページでは「ロボットアーム機能」について解説します。
 
@@ -184,7 +178,9 @@ ESP32-DevKitC（config.esp32-classic.jsonに記載のデフォルト設定の場
 
 ### 起動手順
 
+:::message
 **スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+:::
 
 #### smabo-brainの起動
 
@@ -263,10 +259,6 @@ smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設�
 
 ## 次回
 
-次回は、以下ロードマップの
+次回は「[⚙️ エンコーダ付移動ロボット](./encmobile)」について解説します。
 
-- [動作計画](./plan)
-
-について解説します。
-
-![smabo 製作ガイドのロードマップ図（次回：動作計画 をハイライト）](/images/smabo/arm-rmap-3.png =400x)
+![](/images/smabo/encmobile_drive_real.gif)

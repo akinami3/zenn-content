@@ -2,17 +2,11 @@
 title: "🤏 ハンド"
 ---
 
-ハンドのコントローラー制御とランダム制御を実装します。
-
-## ロードマップ
-
-本ページは、以下ロードマップ「ハンド」のガイドページです。
-
-また、本ページは「[smabo-esp32](./smabo-esp32)」のガイドを実施している前提で話を進めます。
-
-![smabo 製作ガイドのロードマップ図（ハンド をハイライト）](/images/smabo/hand-rmap-0.png =400x)
-
 ## 概要
+
+:::message
+本ページは「[smabo-esp32](./smabo-esp32)」のガイドを実施している前提で話を進めます。
+:::
 
 本ページでは「ハンド機能」について解説します。
 
@@ -22,8 +16,6 @@ title: "🤏 ハンド"
 
 - ハンドのランダム制御
 ![](/images/smabo/smabo_hand_random.gif)
-
-![smabo システム構成図（smabo-web・smabo-brain・smabo-esp32 をハイライト）](/images/smabo/hand-sys-1.png)
 
 ## 必要パーツ
 
@@ -147,7 +139,9 @@ SG90のケーブルは、smabo背面右下の隙間から通す形でPCA9685に�
 
 ### 起動手順
 
+:::message
 **スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+:::
 
 #### smabo-brainの起動
 
@@ -265,10 +259,6 @@ smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設�
 
 ## 次回
 
-本ページは、ロードマップの終端の1つです。
+次回は「[🔄 首振り](./neck)」について解説します。
 
-smaboには、他にも様々な機能があります。
-
-他にも試したい機能がある場合は、ロードマップからお好きなページをご覧ください。
-
-![smabo 製作ガイドのロードマップ図（次回）](/images/smabo/hand-rmap-4.png =400x)
+![](/images/smabo/smabo_neck_manual.gif)

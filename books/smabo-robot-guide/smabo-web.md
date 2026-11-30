@@ -2,17 +2,11 @@
 title: "🖥️ smabo-web"
 ---
 
-設定変更・手動制御・センサ可視化を行うブラウザツール「smabo-web」をセットアップします。
-
-## ロードマップ
-
-本ページは、以下ロードマップ「smabo-web」のガイドページです。
-
-また、本ページは「[smabo-brain](./smabo-brain)」のガイドを実施している前提で話を進めます。
-
-![smabo 製作ガイドのロードマップ図（smabo-web をハイライト）](/images/smabo/smabo-web-rmap-0.png =400x)
-
 ## 概要
+
+:::message
+本ページは「[smabo-brain](./smabo-brain)」のガイドを実施している前提で話を進めます。
+:::
 
 本ページでは「smabo-web」のセットアップ手順について解説します。
 
@@ -76,7 +70,9 @@ npm install
 
 ### 起動手順
 
+:::message
 **スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+:::
 
 #### smabo-brainの起動
 
@@ -113,10 +109,4 @@ smabo-webアクセス時に、右下に「Brain connected」と表示されれ�
 
 ## 次回
 
-次回は、以下ロードマップの
-
-- [smabo-app](./smabo-app)
-
-について解説します。
-
-![smabo 製作ガイドのロードマップ図（次回：smabo-app をハイライト）](/images/smabo/smabo-web-rmap-2.png =400x)
+次回は「[📱 smabo-app](./smabo-app)」について解説します。

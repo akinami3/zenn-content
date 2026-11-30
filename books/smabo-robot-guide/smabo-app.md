@@ -2,17 +2,11 @@
 title: "📱 smabo-app"
 ---
 
-smaboの「顔」とセンサを担う smabo-app をスマホにインストールし、接続・顔設定・センサ可視化・音声認識・発話・視線操作を確認します。
-
-## ロードマップ
-
-本ページは、以下ロードマップ「smabo-app」のガイドページです。
-
-また、本ページは「[smabo-web](./smabo-web)」のガイドを実施している前提で話を進めます。
-
-![smabo 製作ガイドのロードマップ図（smabo-app をハイライト）](/images/smabo/smabo-app-rmap-0.png =400x)
-
 ## 概要
+
+:::message
+本ページは「[smabo-web](./smabo-web)」のガイドを実施している前提で話を進めます。
+:::
 
 本ページでは「smabo-app」のセットアップ手順について解説します。
 
@@ -71,7 +65,9 @@ smabo-appはsmaboの中で
 
 ### 起動手順
 
+:::message
 **スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+:::
 
 #### smabo-brainの起動
 
@@ -114,14 +110,6 @@ smabo-appを起動し、しばらくして「Brain connected」と表示され�
 
 ## 次回
 
-次回は、以下ロードマップの
+次回は「[😊 smaboの顔](./smabo-face)」について解説します。
 
-- [smaboの顔](./smabo-face)
-- [スマホのセンサー](./smabo-sensors)
-- [音声処理](./audioproc)
-- [画像処理](./imgproc)
-- [ベースパーツの作成](./base)
-
-について解説します。
-
-![smabo 製作ガイドのロードマップ図（次回：顔・スマホセンサ・音声処理・画像処理・ベースパーツの作成 を順番にハイライト）](/images/smabo/smabo-app-rmap-2.png =400x)
+![](/images/smabo/eye_change.gif)

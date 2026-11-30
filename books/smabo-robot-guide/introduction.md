@@ -37,8 +37,6 @@ smabo（スマボ）は、手のひらサイズのスマホロボット（スマ
 
 ![smabo 製作ガイドのロードマップ図](/images/smabo/roadmap-all.png =400x)
 
-最初は「[smabo-brain](./smabo-brain)」から始めます。
-
 ## リポジトリ
 
 smabo のソースコードと3Dモデルは、GitHub の [smabo-smartphone-robot](https://github.com/smabo-smartphone-robot) で公開しています。
@@ -54,3 +52,7 @@ smabo のソースコードと3Dモデルは、GitHub の [smabo-smartphone-robo
 | [smabo-sim](https://github.com/smabo-smartphone-robot/smabo-sim) | シミュレータ |
 | [smabo-protocol](https://github.com/smabo-smartphone-robot/smabo-protocol) | プロトコル定義（各リポジトリの写しを生成） |
 | [smabo-smartphone-robot.github.io](https://github.com/smabo-smartphone-robot/smabo-smartphone-robot.github.io) | 公式サイト（製作ガイド・設計書） |
+
+## 次回
+
+次回は「[🧠 smabo-brain](./smabo-brain)」について解説します。

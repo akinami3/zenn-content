@@ -2,14 +2,6 @@
 title: "🧠 smabo-brain"
 ---
 
-各コンポーネントを中継するハブと、画像処理・AIなどの高度な処理を担う「smabo-brain」をセットアップします。
-
-## ロードマップ
-
-本ページは、以下ロードマップ「smabo-brain」のガイドページです。
-
-![smabo 製作ガイドのロードマップ図（smabo-brain をハイライト）](/images/smabo/smabo-brain-rmap-0.png =400x)
-
 ## 概要
 
 本ページでは「smabo-brain」のセットアップ手順について解説します。
@@ -183,7 +175,9 @@ pip3 install -r requirements.txt
 
 ### 起動手順
 
+:::message
 **スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+:::
 
 #### smabo-brainの起動
 
@@ -201,10 +195,4 @@ python3 -m brain
 
 ## 次回
 
-次回は、以下ロードマップの
-
-- [smabo-web](./smabo-web)
-
-について解説します。
-
-![smabo 製作ガイドのロードマップ図（次回：smabo-web をハイライト）](/images/smabo/smabo-brain-rmap-2.png =400x)
+次回は「[🖥️ smabo-web](./smabo-web)」について解説します。

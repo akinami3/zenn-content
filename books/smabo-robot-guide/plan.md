@@ -2,17 +2,11 @@
 title: "📐 動作計画"
 ---
 
-必要な構成：smabo-app + smabo-esp32 + smabo-brain-ros
-
-## ロードマップ
-
-本ページは、以下ロードマップ「動作計画」のガイドページです。
-
-また、本ページは「[ロボットアーム](./arm)」「[brain-ros](./brainros)」のガイドを実施している前提で話を進めます。
-
-![smabo 製作ガイドのロードマップ図（動作計画 をハイライト）](/images/smabo/plan-rmap-0.png =400x)
-
 ## 概要
+
+:::message
+本ページは「[ロボットアーム](./arm)」「[brain-ros](./brainros)」のガイドを実施している前提で話を進めます。
+:::
 
 本ページでは「動作計画」機能の実装について解説します。
 
@@ -20,8 +14,6 @@ title: "📐 動作計画"
 
 - 動作計画の実施
   ![](/images/smabo/plan_real.gif)
-
-![smabo システム構成図（smabo-brain-ros・smabo-esp32 をハイライト）](/images/smabo/plan-sys-1.png)
 
 ## 必要パーツ
 
@@ -55,7 +47,9 @@ title: "📐 動作計画"
 
 ### 起動手順
 
+:::message
 **スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+:::
 
 #### smabo-brain-rosの起動
 
@@ -160,9 +154,3 @@ arm_joint_1〜3を任意の角度に設定してください。
 ※ 下動画では、「Plan & Execute」ボタンにより、計画と動作を同時に実施しています。
 
 ![](/images/smabo/plan_real.gif)
-
-## 次回
-
-本ページは、ロードマップ上の終着点のひとつです。
-
-![smabo 製作ガイドのロードマップ図（動作計画 をハイライト）](/images/smabo/plan-rmap-2.png =400x)

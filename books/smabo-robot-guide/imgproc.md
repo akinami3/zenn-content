@@ -2,17 +2,11 @@
 title: "👁️ 画像処理"
 ---
 
-スマホのカメラ映像を smabo-brain で画像認識（ARマーカー・色・顔・QR）し、認識結果をもとに smabo の目やサーボ、走行を制御します。
-
-## ロードマップ
-
-本ページは、以下ロードマップ「画像処理」のガイドページです。
-
-また、本ページは「[smabo-brain](./smabo-brain)」と「[smabo-app](./smabo-app)」のガイドを実施している前提で話を進めます。
-
-![smabo 製作ガイドのロードマップ図（画像処理 をハイライト）](/images/smabo/imgproc-rmap-0.png =400x)
-
 ## 概要
+
+:::message
+本ページは「[smabo-brain](./smabo-brain)」と「[smabo-app](./smabo-app)」のガイドを実施している前提で話を進めます。
+:::
 
 本ページでは「画像処理機能」について解説します。
 
@@ -22,8 +16,6 @@ title: "👁️ 画像処理"
   - 識別結果をもとにsmaboの目を制御
 ![](/images/smabo/img_proc_smabo_web.gif)
 ![](/images/smabo/eye_control_img_proc.gif)
-
-![smabo システム構成図（画像処理 をハイライト）](/images/smabo/imgproc-sys-1.png)
 
 ## 必要パーツ
 
@@ -49,7 +41,9 @@ title: "👁️ 画像処理"
 
 ### 起動手順
 
+:::message
 **スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+:::
 
 #### smabo-brainの起動
 
@@ -147,10 +141,6 @@ smabo-webの「Vision」タブにて画像認識に関する設定が可能で�
 
 ## 次回
 
-次回は、以下ロードマップの
+次回は「[🧩 ベースパーツの作成](./base)」について解説します。
 
-- [ベースパーツの作成](./base)
-
-について解説します。
-
-![smabo 製作ガイドのロードマップ図（次回：ベースパーツの作成 をハイライト）](/images/smabo/imgproc-rmap-2.png =400x)
+![](/images/smabo/asm_base_v2.gif)

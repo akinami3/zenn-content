@@ -59,7 +59,7 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | サイト | 本 | 理由 |
 |---|---|---|
 | frontmatter の `title` | 先頭に、サイドバーと同じ絵文字を付ける（`astro.config.mjs` の `label` から読む） | |
-| frontmatter の `description` | 本文の最初の段落にする | Zenn の章に description がないため |
+| frontmatter の `description` | 本には入れない | 章は「概要」から始めるため（下の「章の構成」） |
 | `「<a href="/guides/startup/" data-steps="…">こちらの起動手順</a>」の内容を実行してください。` | `startup.md` の最初の文と、`data-steps` に並んだ節を `####` の見出しで書き出す | Zenn にポップアップがないため |
 | ロードマップ（`<div class="rmap-wrap">`）、構成図（`<div class="sys-wrap">`） | サイトで描いた PNG（`<ページ>-rmap-<番号>.png`、`<ページ>-sys-<番号>.png`）。ロードマップは `=400x` で幅を絞る | JavaScript で描く図は Zenn で動かないため |
 | 3D の組み立てビューア（`<iframe … assembly_movie/<名前>.html>`） | 録画した GIF（`asm_<名前>_v2.gif`、なければ `asm_<名前>.gif`） | iframe が使えないため |
@@ -72,6 +72,19 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | `:::note[題]` / `:::caution[題]` | `:::message` / `:::message alert` と、太字の題 | Zenn の書き方 |
 | `<strong>` | `**…**` | |
 | `<br>` | 表の中はそのまま、それ以外は改行 | |
+| 文中の `ROS2` | `ROS 2`（コードブロックと URL・パスの中は変えない） | 公式の書き方と本のタイトルにそろえるため |
+
+### 章の構成（Qiita の連載と同じ形）
+
+`convert.py` は、全部の章を書いたあと `restructure()` で、各章を次の形に組み替えます。Qiita の連載（リポジトリ qiita-content）に合わせた形です。ただし、本なので、概要より上の内容（ロゴ・連載の案内）と目次は入れていません。
+
+- 「必要な構成：…」の行と「ロードマップ」の節（ロードマップ図）を消す。
+- 「概要」の節を章のいちばん上にする。「本ページは「…」のガイドを実施している前提で話を進めます。」は、`:::message` に入れて「概要」の見出しのすぐ下に置く。「」の中が章の名前でリンクがないときは、章へのリンクにする。
+- 「概要」のシステム構成図は、「概要」に GIF があれば消し、なければ（smabo-brain などコンポーネントそのものの章）「概要」のいちばん下に移す。
+- 最後の「次回」の節（ロードマップ図）を、「次回は「[次の章](./次の章)」について解説します。」と次の章の最初の GIF（「概要」にあればその中の最初のもの）に置き換える。最後の章（動作計画）には付けない。「smabo とは」にも付ける。
+- 「スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。」を `:::message` に入れる。
+
+サイトの「ロードマップ」「概要」「次回」の書き方が変わると、`restructure()` は止まります（`roadmap section not found` など）。
 
 - 変換のあとに HTML のタグが残っていると、`convert.py` は止まります（`HTML left`）。サイトに新しい書き方が増えたら、`convert.py` に変換を足してください。
 - GIF や画像が見つからないときも止まります（`no GIF for …`、`no GIF asm_…`）。
@@ -83,7 +96,7 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 |---|---|---|
 | 本のタイトル・概要・トピック・`published: false`・`price: 0` | `config.yaml` | `convert.py` の最後に直接書いている。変えるときは `convert.py` を直す |
 | 表紙 | `books/smabo-robot-guide/cover.png` | ユーザーの画像を手で置いた。`convert.py` は触らない |
-| 「smabo とは」の「この本の進め方」の節（ロードマップ全体の図 `roadmap-all.png` を含む） | `introduction.md` | `convert.py` の `introduction()` に文章を書いている |
+| 「smabo とは」の「この本の進め方」の節（ロードマップ全体の図 `roadmap-all.png` を含む） | `introduction.md` | `convert.py` の `introduction()` に文章を書いている。最初の章への案内は、最後の「次回」の節（`restructure()`）にある |
 | 「smabo とは」の「リポジトリ」の節 | `introduction.md` | 同上。説明は、GitHub の各リポジトリの説明（日本語の部分）から写した。リポジトリが増えたら `introduction()` の一覧に足す |
 
 「smabo とは」の章のうち、トップページから取るのは、最初の文（`description`。本には設計書がないので「製作ガイドと設計書」を「製作ガイド」にする）、最初の画像、各 `<h2>` の節（動画は GIF、説明文）です。

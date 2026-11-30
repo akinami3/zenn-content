@@ -2,17 +2,11 @@
 title: "😊 smaboの顔"
 ---
 
-スマホ画面に表示される smabo の顔をカスタマイズし、表情の変更やコントローラーでの視線操作を行います。
-
-## ロードマップ
-
-本ページは、以下ロードマップ「smaboの顔」のガイドページです。
-
-また、本ページは「smabo-app」のガイドを実施している前提で話を進めます。
-
-![smabo 製作ガイドのロードマップ図（smaboの顔 をハイライト）](/images/smabo/smabo_face-rmap-0.png =400x)
-
 ## 概要
+
+:::message
+本ページは「[smabo-app](./smabo-app)」のガイドを実施している前提で話を進めます。
+:::
 
 本ページでは「smaboの顔機能」について解説します。
 
@@ -23,8 +17,6 @@ title: "😊 smaboの顔"
 
 - smabo-webから、smaboの目をコントロール
 ![](/images/smabo/eye_control_manual.gif)
-
-![smabo システム構成図（smaboの顔 をハイライト）](/images/smabo/smabo_face-sys-1.png)
 
 ## 必要パーツ
 
@@ -54,7 +46,9 @@ title: "😊 smaboの顔"
 
 ### 起動手順
 
+:::message
 **スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+:::
 
 #### smabo-brainの起動
 
@@ -123,10 +117,6 @@ smaboの目はデフォルトでは、ランダムに動きますが、モード
 
 ## 次回
 
-次回は、以下ロードマップの
+次回は「[📲 スマホのセンサー](./smabo-sensors)」について解説します。
 
-- [ベースパーツの作成](./base)
-
-について解説します。
-
-![smabo 製作ガイドのロードマップ図（次回：ベースパーツの作成 をハイライト）](/images/smabo/smabo_face-rmap-2.png =400x)
+![](/images/smabo/smabo-web-sensor.gif)

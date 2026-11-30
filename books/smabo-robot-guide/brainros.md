@@ -2,33 +2,27 @@
 title: "🤖 brain-ros（セットアップ・概要）"
 ---
 
-必要な構成：smabo-app + smabo-esp32 + smabo-brain-ros
-
-## ロードマップ
-
-本ページは、以下ロードマップ「smabo-brain-ros」のガイドページです。
-
-また、本ページは「[smabo-brain](./smabo-brain)」のガイドを実施している前提で話を進めます。
-
-![smabo 製作ガイドのロードマップ図（brain-ros をハイライト）](/images/smabo/brainros-rmap-0.png =400x)
-
 ## 概要
+
+:::message
+本ページは「[smabo-brain](./smabo-brain)」のガイドを実施している前提で話を進めます。
+:::
 
 本ページでは「smabo-brain-ros」のセットアップ手順について解説します。
 
 smabo-brain-rosはsmaboの中で
 
-- smaboのセンサ値や制御値をROS2通信として扱う
+- smaboのセンサ値や制御値をROS 2通信として扱う
 
 役割を担います。
 
-ROS2通信を使うことで、以降のガイドで登場する「ナビゲーション」や「動作計画」で使用するライブラリ（Nav2やMoveIt2など）を利用することができます。
-
-![smabo システム構成図（smabo-brain-ros は smabo-brain の位置で動き、内部で WebSocket・WebRTC を ROS 2 通信に変換する）](/images/smabo/brainros-sys-1.png)
+ROS 2通信を使うことで、以降のガイドで登場する「ナビゲーション」や「動作計画」で使用するライブラリ（Nav2やMoveIt2など）を利用することができます。
 
 smabo-brain, smabo-brain-rosを比較すると下図のようになります。
 
-![smabo-brain と smabo-brain-ros の比較図（どちらも計算部分は同じ。smabo-brain は WebSocket・WebRTC で直接通信し、smabo-brain-ros は ROS 2 トピックに変換してから、ROS2 ノードや Nav2・MoveIt2 とやり取りする）](/images/smabo/brainros-sys-2.png)
+![smabo-brain と smabo-brain-ros の比較図（どちらも計算部分は同じ。smabo-brain は WebSocket・WebRTC で直接通信し、smabo-brain-ros は ROS 2 トピックに変換してから、ROS 2 ノードや Nav2・MoveIt2 とやり取りする）](/images/smabo/brainros-sys-2.png)
+
+![smabo システム構成図（smabo-brain-ros は smabo-brain の位置で動き、内部で WebSocket・WebRTC を ROS 2 通信に変換する）](/images/smabo/brainros-sys-1.png)
 
 ## 必要パーツ
 
@@ -121,7 +115,9 @@ smabo-brain-rosを更新したときは、もう一度`docker compose build`を�
 
 ### 起動手順
 
+:::message
 **スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+:::
 
 #### smabo-brain-rosの起動
 
@@ -158,11 +154,6 @@ smabo-webは、Navigationタブの「Start SLAM」「Start Navigation」や、Mo
 
 ## 次回
 
-次回は、以下ロードマップの
+次回は「[🗺️ ナビゲーション](./nav)」について解説します。
 
-- [ナビゲーション](./nav)
-- [動作計画](./plan)
-
-について解説します。
-
-![smabo 製作ガイドのロードマップ図（ナビゲーション・動作計画 をハイライト）](/images/smabo/brainros-rmap-3.png =400x)
+![](/images/smabo/nav_slam_real.gif)

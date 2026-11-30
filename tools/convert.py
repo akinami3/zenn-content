@@ -91,7 +91,6 @@ def convert(page):
     text = open(os.path.join(astro, "src/content/docs/guides", page + ".md")).read()
     fm, body = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S).groups()
     title = re.search(r'^title:\s*"?(.*?)"?$', fm, re.M).group(1)
-    desc = re.search(r'^description:\s*"?(.*?)"?$', fm, re.M)
     site_url = f"{SITE}/guides/{page}/"
 
     # the startup popup link -> the listed startup steps, written out under the chapter's 起動手順 heading
@@ -162,6 +161,11 @@ def convert(page):
         lines.append(line)
     body = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip() + "\n"
 
+    # 「ROS2」-> 「ROS 2」(the official spelling), outside code blocks and URLs
+    parts = re.split(r"(```.*?```)", body, flags=re.S)
+    body = "".join(p if p.startswith("```") else re.sub(r"(?<![A-Za-z0-9_/.-])ROS2(?![A-Za-z0-9_/.-])", "ROS 2", p)
+                   for p in parts)
+
     left = [t for t in re.findall(r"<(?!br\b)[a-zA-Z][^>]*>", body)
             if not re.search(r"`[^`]*" + re.escape(t), body)]
     if left:
@@ -169,8 +173,6 @@ def convert(page):
 
     emoji = EMOJI.get(page)
     head = f'---\ntitle: "{emoji + " " if emoji else ""}{title}"\n---\n\n'
-    if desc:
-        head += f"{desc.group(1)}\n\n"
     open(os.path.join(book_dir, slug(page) + ".md"), "w").write(head + body)
 
 
@@ -198,7 +200,6 @@ def introduction():
     out.append("この本は、以下のロードマップの順番に、smabo の作り方を解説します。\n"
                "上から順に進めていき、下の段の機能は、つながっている上の段の章を終えてから進めてください。\n")
     out.append("![smabo 製作ガイドのロードマップ図](/images/smabo/roadmap-all.png =400x)\n")
-    out.append("最初は「[smabo-brain](./smabo-brain)」から始めます。\n")
     # the descriptions are the Japanese half of each GitHub repository's description
     org = "https://github.com/smabo-smartphone-robot"
     repos = [("smabo-brain", "中継・処理サーバ"),
@@ -217,12 +218,77 @@ def introduction():
     open(os.path.join(book_dir, "introduction.md"), "w").write("\n".join(out))
 
 
+def chapter(page):
+    """a chapter's front matter title and body"""
+    text = open(os.path.join(book_dir, slug(page) + ".md")).read()
+    title, body = re.match(r'---\ntitle: "(.*)"\n---\n\n(.*)', text, re.S).groups()
+    return title, body
+
+
+def animation(body):
+    """the chapter's first GIF, in its 概要 if there is one there (as in the Qiita series)"""
+    o = re.search(r"^## 概要\n.*?(?=^## )", body, re.M | re.S)
+    gif = r"/images/smabo/([\w.-]+\.gif)"
+    gifs = re.findall(gif, o.group(0) if o else "") or re.findall(gif, body)
+    return gifs[0] if gifs else None
+
+
+def restructure(pages):
+    """the chapters start with 概要 and end with 次回 (the next chapter and its GIF), as in the Qiita series:
+    - 必要な構成 and the ロードマップ section go; the chapters to do first go in a message under 概要
+    - the system diagram in 概要 goes where 概要 has a GIF, else it moves to the bottom of 概要
+    - the 次回 section (with the roadmap) becomes a link to the next chapter and its GIF
+    - the same-network instruction goes in a message"""
+    names = {chapter(p)[0].split(" ", 1)[-1]: slug(p) for p in pages}
+    for k, page in enumerate(pages):
+        title, body = chapter(page)
+        if page != "introduction":
+            body = re.sub(r"^必要な構成：.*\n+", "", body)
+            m = re.search(r"^## ロードマップ\n\n本ページは、以下ロードマップ「[^」\n]*」のガイドページです。\n\n"
+                          r"(?:また、(本ページは[^\n]*)\n\n)?!\[[^\n]*\]\(/images/smabo/[^\n]*-rmap-[^\n]*\)\n+",
+                          body, re.M)
+            if not m:
+                raise SystemExit(f"{page}: roadmap section not found")
+            rest = body[m.end():]
+            o = re.search(r"^## 概要\n.*?(?=^## )", rest, re.M | re.S)
+            if not o:
+                raise SystemExit(f"{page}: 概要 section not found")
+            top = o.group(0).strip()
+            sysfig = re.search(r"\n*(!\[smabo システム構成図[^\]]*\]\([^)]*\))", top)
+            if sysfig:
+                top = top[:sysfig.start()] + top[sysfig.end():]
+                if ".gif" not in top:
+                    top = top.rstrip() + "\n\n" + sysfig.group(1)
+            if m.group(1):
+                note = re.sub(r"「([^」\[]+)」", lambda n: f"「[{n.group(1)}](./{names[n.group(1)]})」"
+                              if n.group(1) in names else n.group(0), m.group(1))
+                top = top.replace("## 概要\n\n", f"## 概要\n\n:::message\n{note}\n:::\n\n", 1)
+            body = top + "\n\n" + (rest[:o.start()] + rest[o.end():]).strip()
+            n = re.search(r"^## 次回\n", body, re.M)
+            if not n or re.search(r"^## ", body[n.end():], re.M):
+                raise SystemExit(f"{page}: 次回 is not the last section")
+            body = body[:n.start()].strip()
+        body = re.sub(r"^(\*\*スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。\*\*)$",
+                      r":::message\n\1\n:::", body.strip(), flags=re.M)
+        if k < len(pages) - 1:
+            nxt = pages[k + 1]
+            nxt_title, nxt_body = chapter(nxt)
+            body += f"\n\n## 次回\n\n次回は「[{nxt_title}](./{slug(nxt)})」について解説します。"
+            gif = animation(nxt_body)
+            if gif:
+                body += f"\n\n![](/images/smabo/{gif})"
+        open(os.path.join(book_dir, slug(page) + ".md"), "w").write(f'---\ntitle: "{title}"\n---\n\n{body}\n')
+
+
 for p in PAGES:
     convert(p)
 introduction()
+# 次回 needs the next chapter, so the chapters are reworked once all are written (in order, so the next
+# chapter is read before it is reworked)
+restructure(["introduction"] + PAGES)
 
 chapters = "\n".join(f"  - {slug(p)}" for p in ["introduction"] + PAGES)
-open(os.path.join(book_dir, "config.yaml"), "w").write(f"""title: "【あなたのスマホがロボットに！？】smabo【手のひらサイズのスマホロボット】"
+open(os.path.join(book_dir, "config.yaml"), "w").write(f"""title: "手持ちのスマホで作る、手のひらサイズのロボット smabo ― 工具なし・3Dプリント・ESP32・ROS 2"
 summary: |
   本bookは、手のひらサイズのスマホロボット「smabo」の作り方について解説しています。
 

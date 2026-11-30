@@ -2,17 +2,11 @@
 title: "🗺️ ナビゲーション"
 ---
 
-必要な構成：smabo-app + smabo-esp32 + smabo-brain-ros
-
-## ロードマップ
-
-本ページは、以下ロードマップ「ナビゲーション」のガイドページです。
-
-また、本ページは「[エンコーダ付移動ロボット](./encmobile)」「[brain-ros](./brainros)」のガイドを実施している前提で話を進めます。
-
-![smabo 製作ガイドのロードマップ図（ナビゲーション をハイライト）](/images/smabo/nav-rmap-0.png =400x)
-
 ## 概要
+
+:::message
+本ページは「[エンコーダ付移動ロボット](./encmobile)」「[brain-ros](./brainros)」のガイドを実施している前提で話を進めます。
+:::
 
 本ページでは「ナビゲーション」機能の実装について解説します。
 
@@ -22,8 +16,6 @@ title: "🗺️ ナビゲーション"
     ![](/images/smabo/nav_slam_real.gif)
 - ナビゲーションの実施
     ![](/images/smabo/nav_goal_real.gif)
-
-![smabo システム構成図（smabo-brain-ros・smabo-esp32 をハイライト）](/images/smabo/nav-sys-1.png)
 
 ## 必要パーツ
 
@@ -151,7 +143,9 @@ ESP32-DevKitC（config.esp32-classic.jsonに記載のデフォルト設定の場
 
 ### 起動手順
 
+:::message
 **スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+:::
 
 #### smabo-brain-rosの起動
 
@@ -260,6 +254,6 @@ smabo-webの「Navigation/Navigation」タブにて、先ほど作成したマ�
 
 ## 次回
 
-本ページは、ロードマップ上の終着点のひとつです。
+次回は「[📐 動作計画](./plan)」について解説します。
 
-![smabo 製作ガイドのロードマップ図（ナビゲーション をハイライト）](/images/smabo/nav-rmap-3.png =400x)
+![](/images/smabo/plan_real.gif)
