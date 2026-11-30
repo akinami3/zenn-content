@@ -81,6 +81,7 @@ smabo-webアクセス時に、右下に「Brain connected」と表示されれ�
 smabo-appを起動し、しばらくして「Brain connected」と表示されればOKです。
 
 ![smabo-appの「Brain connected」表示](/images/smabo/app_brain_connected.png)
+<br>
 
 その後、smabo-webの「Vision」タブを開いてください。
 
@@ -89,6 +90,7 @@ smabo-appを起動し、しばらくして「Brain connected」と表示され�
 smabo-webの「Vision」タブにて画像認識に関する設定が可能で、「Detection」の「Enabled」を有効化することで、画像認識機能を有効化できます。
 
 ![smabo-webのVisionタブで画像認識を有効化](/images/smabo/web_vision_detection.png)
+<br>
 
 画像認識はいくつかの種類が用意してあり、「Mode」を変更することで、以下の物体を認識可能です。
 - ARマーカー
@@ -97,6 +99,7 @@ smabo-webの「Vision」タブにて画像認識に関する設定が可能で�
 - QRコード
 
 ![画像認識モードの選択（ARマーカー・色・顔・QRコード）](/images/smabo/web_vision_mode.png)
+<br>
 
 なお、Min sizeを設定することで
 - 画像内で認識対象とする物体の最小サイズ（このサイズ以上の物体は認識対象とする）
@@ -115,6 +118,7 @@ smabo-webの「Vision」タブにて画像認識に関する設定が可能で�
 します。
 
 ![認識した物体の座標をもとに制御するBehaviors設定](/images/smabo/web_vision_behaviors.png)
+<br>
 
 制御の種類としては、以下になります。
 - 目の制御
@@ -132,15 +136,10 @@ smabo-webの「Vision」タブにて画像認識に関する設定が可能で�
 - smabo-appの顔のモードを「Follow」に
 
 ![smabo-appの顔のモードを「Follow」に設定](/images/smabo/app_eye_follow_mode.png)
+<br>
 
 設定します。
 
 この状態で、認識対象の物体をカメラの前に持ってくると、smaboの目が追従することが確認できます。
 
 ![](/images/smabo/eye_control_img_proc.gif)
-
-## 次回
-
-次回は「[🧩 ベースパーツの作成](./base)」について解説します。
-
-![](/images/smabo/asm_base_v2.gif)

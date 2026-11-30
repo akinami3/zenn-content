@@ -91,20 +91,24 @@ title: "🦾 ロボットアーム"
 
 なお、各関節の可動範囲は下動画のようになるため、参考にしながら組み立ててください。
 ![ロボットアーム 可動範囲](/images/smabo/asm_arm_joint_range.gif)
+<br>
 
 下図のように「sg90_1_L」と「sg90_1_R」でsg90を固定し、ボディに取り付けます。
 （凹んでいる部分に、ケーブルが通るように取り付けてください）
 
 ![alt text](/images/smabo/arm_assemble_sg90_1.webp)
 ![alt text](/images/smabo/arm_assemble_sg90_1_body.webp)
+<br>
 
 smaboの背面に設置されていたpca9685のサーボモータドライバを、「pca9685_stopper_l.stl」「pca9685_stopper_r_top.stl × 2」でsmaboの上部に付け替えます（ケーブルの長さが足りないため）。
 
 ![alt text](/images/smabo/arm_assemble_pca9685_top.webp)
+<br>
 
 「sg90_2」を上から被せてホーンをはめ込みます（工具不要でも組み立て可能ですが、SG90に付属のネジでホーンとサーボを固定してもOKです）。
 
 ![alt text](/images/smabo/arm_assemble_sg90_2.webp)
+<br>
 
 アームの本体部分を組み立てます。
 「sg90_3_concave」と「sg90_3_convex」、「sg90_4_concave」と「sg90_4_convex」、「sg90_5_concave」と「sg90_5_convex」をそれぞれ組み合わせて、アームの本体部分を作ります。
@@ -112,11 +116,13 @@ smaboの背面に設置されていたpca9685のサーボモータドライバ�
 ![alt text](/images/smabo/arm_assemble_sg90_3.webp)
 ![alt text](/images/smabo/arm_assemble_sg90_4.webp)
 ![alt text](/images/smabo/arm_assemble_sg90_5.webp)
+<br>
 
 ハンドを取り付けます。
 「sg90_5_hand」を取り付けます。
 
 ![alt text](/images/smabo/arm_assemble_hand.webp)
+<br>
 
 最後に、ボディにアームを取り付けます。
 ![alt text](/images/smabo/arm_complete.webp)
@@ -252,13 +258,8 @@ smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設�
 に設定してください。
 
 ![alt text](/images/smabo/arm_servo_mode_manual.webp)
+<br>
 
 「Servo」タブで各サーボの角度を変更すると、それに合わせてアームが動作します。
 
 ![](/images/smabo/smabo_arm_manual.gif)
-
-## 次回
-
-次回は「[⚙️ エンコーダ付移動ロボット](./encmobile)」について解説します。
-
-![](/images/smabo/encmobile_drive_real.gif)

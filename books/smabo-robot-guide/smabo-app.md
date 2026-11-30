@@ -105,11 +105,6 @@ smabo-webアクセス時に、右下に「Brain connected」と表示されれ�
 smabo-appを起動し、しばらくして「Brain connected」と表示されればOKです。
 
 ![smabo-appの「Brain connected」表示](/images/smabo/app_brain_connected.png)
+<br>
 
 各種プログラムの起動、通信が確認できればOKです。
-
-## 次回
-
-次回は「[😊 smaboの顔](./smabo-face)」について解説します。
-
-![](/images/smabo/eye_change.gif)

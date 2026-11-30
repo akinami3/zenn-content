@@ -88,6 +88,7 @@ smabo-webアクセス時に、右下に「Brain connected」と表示されれ�
 smabo-appを起動し、しばらくして「Brain connected」と表示されればOKです。
 
 ![smabo-appの「Brain connected」表示](/images/smabo/app_brain_connected.png)
+<br>
 
 その後、smabo-webの「Face」タブを開いてください。
 
@@ -98,6 +99,7 @@ smaboに対して「smabo」と話しかけると、smaboの目が虹色に光�
 目が虹色の状態で何か言葉を話すと、音声認識が開始されます（認識する言語は、smabo-appの設定画面から変更できます）。
 
 ![smabo-appが音声を聞き取っている画面](/images/smabo/app_voice_listening.png)
+<br>
 
 目の色が戻った後に、smabo-webの「Face」タブの「Recognized speech」を確認すると、先ほど話した言葉が表示されます。
 
@@ -108,13 +110,8 @@ smaboに対して「smabo」と話しかけると、smaboの目が虹色に光�
 smabo-webの「Face」タブの「Speech / Say」で、任意の文章を入力し、「Say」ボタンをクリックすると入力された音声がスマホから発話されます（発話する言語は、smabo-appの設定画面から変更できます）。
 
 ![smabo-webで指定した文字列をsmaboが発話する画面](/images/smabo/app_speech_say.jpg)
+<br>
 
 なお、「Bubble ON」「Speak ON」ボタンにて発話のON/OFF、吹き出しの有無を設定可能です。
 
 ![smabo-appの発話ON/OFFと吹き出し表示の設定](/images/smabo/app_speech_toggle.png)
-
-## 次回
-
-次回は「[👁️ 画像処理](./imgproc)」について解説します。
-
-![](/images/smabo/img_proc_smabo_web.gif)

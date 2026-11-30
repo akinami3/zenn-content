@@ -82,6 +82,7 @@ smabo-webアクセス時に、右下に「Brain connected」と表示されれ�
 smabo-appを起動し、しばらくして「Brain connected」と表示されればOKです。
 
 ![smabo-appの「Brain connected」表示](/images/smabo/app_brain_connected.png)
+<br>
 
 その後、smabo-webの「Sensors」タブを開いてください。
 
@@ -90,11 +91,8 @@ smabo-appを起動し、しばらくして「Brain connected」と表示され�
 smaboの各種センサのON/OFFは左下のボタンで設定できます。
 
 ![smabo-app左下のセンサーON/OFFボタン](/images/smabo/app_sensor_toggle.png)
+<br>
 
 センサをONにした状態で、smabo-webの「Sensors」タブを確認すると、各種センサの情報を可視化できます。
 
 ![smabo-webで可視化したスマホのセンサー情報](/images/smabo/app_sensor_web.png)
-
-## 次回
-
-次回は「[🎤 音声処理](./audioproc)」について解説します。

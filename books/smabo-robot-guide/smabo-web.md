@@ -104,9 +104,6 @@ npm run dev
 smabo-webアクセス時に、右下に「Brain connected」と表示されればOKです。
 
 ![smabo-web右下の「Brain connected」表示](/images/smabo/web_brain_connected.png)
+<br>
 
 各種プログラムの起動、通信が確認できればOKです。
-
-## 次回
-
-次回は「[📱 smabo-app](./smabo-app)」について解説します。

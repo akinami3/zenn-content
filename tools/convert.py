@@ -166,6 +166,9 @@ def convert(page):
     body = "".join(p if p.startswith("```") else re.sub(r"(?<![A-Za-z0-9_/.-])ROS2(?![A-Za-z0-9_/.-])", "ROS 2", p)
                    for p in parts)
 
+    # a blank line under an image followed by text (as in the Qiita series), since Zenn leaves little space there
+    body = re.sub(r"^(!\[[^\n]*\]\([^\n]*\))\n\n(?=[^\s#!<:|`-])", r"\1\n<br>\n\n", body, flags=re.M)
+
     left = [t for t in re.findall(r"<(?!br\b)[a-zA-Z][^>]*>", body)
             if not re.search(r"`[^`]*" + re.escape(t), body)]
     if left:
@@ -225,22 +228,14 @@ def chapter(page):
     return title, body
 
 
-def animation(body):
-    """the chapter's first GIF, in its 概要 if there is one there (as in the Qiita series)"""
-    o = re.search(r"^## 概要\n.*?(?=^## )", body, re.M | re.S)
-    gif = r"/images/smabo/([\w.-]+\.gif)"
-    gifs = re.findall(gif, o.group(0) if o else "") or re.findall(gif, body)
-    return gifs[0] if gifs else None
-
-
 def restructure(pages):
-    """the chapters start with 概要 and end with 次回 (the next chapter and its GIF), as in the Qiita series:
+    """the chapters start with 概要, as in the Qiita series (no 次回 section: Zenn shows the next chapter itself):
     - 必要な構成 and the ロードマップ section go; the chapters to do first go in a message under 概要
     - the system diagram in 概要 goes where 概要 has a GIF, else it moves to the bottom of 概要
-    - the 次回 section (with the roadmap) becomes a link to the next chapter and its GIF
+    - the 次回 section (with the roadmap) goes
     - the same-network instruction goes in a message"""
     names = {chapter(p)[0].split(" ", 1)[-1]: slug(p) for p in pages}
-    for k, page in enumerate(pages):
+    for page in pages:
         title, body = chapter(page)
         if page != "introduction":
             body = re.sub(r"^必要な構成：.*\n+", "", body)
@@ -254,7 +249,7 @@ def restructure(pages):
             if not o:
                 raise SystemExit(f"{page}: 概要 section not found")
             top = o.group(0).strip()
-            sysfig = re.search(r"\n*(!\[smabo システム構成図[^\]]*\]\([^)]*\))", top)
+            sysfig = re.search(r"\n*(!\[smabo システム構成図[^\]]*\]\([^)]*\))(?:\n<br>)?", top)
             if sysfig:
                 top = top[:sysfig.start()] + top[sysfig.end():]
                 if ".gif" not in top:
@@ -270,21 +265,13 @@ def restructure(pages):
             body = body[:n.start()].strip()
         body = re.sub(r"^(\*\*スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。\*\*)$",
                       r":::message\n\1\n:::", body.strip(), flags=re.M)
-        if k < len(pages) - 1:
-            nxt = pages[k + 1]
-            nxt_title, nxt_body = chapter(nxt)
-            body += f"\n\n## 次回\n\n次回は「[{nxt_title}](./{slug(nxt)})」について解説します。"
-            gif = animation(nxt_body)
-            if gif:
-                body += f"\n\n![](/images/smabo/{gif})"
         open(os.path.join(book_dir, slug(page) + ".md"), "w").write(f'---\ntitle: "{title}"\n---\n\n{body}\n')
 
 
 for p in PAGES:
     convert(p)
 introduction()
-# 次回 needs the next chapter, so the chapters are reworked once all are written (in order, so the next
-# chapter is read before it is reworked)
+# the chapters are reworked once all are written (the 概要 message links to the other chapters)
 restructure(["introduction"] + PAGES)
 
 chapters = "\n".join(f"  - {slug(p)}" for p in ["introduction"] + PAGES)

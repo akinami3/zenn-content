@@ -95,6 +95,7 @@ https://code.visualstudio.com
 画面下部の「TERMINAL」というタブがターミナルになります。
 
 ![VS Code下部のTERMINALタブ](/images/smabo/vscode_terminal.png)
+<br>
 
 以降、コマンドの記載がある際は、こちらのタブにて、コマンドを入力してください。
 
@@ -138,10 +139,12 @@ WSLのインストールが完了したら、VSCodeにて以下の拡張機能�
 2. 「Connect to WSL」をクリックしてください。
 
 ![VS Codeの「Connect to WSL」を選択してWSLに接続](/images/smabo/connect_wsl.jpg)
+<br>
 
 画面左下に「WSL：Ubuntu」と表示されていればOKです。ここで、画面下部の「TERMINAL」というタブがターミナルになります。
 
 ![WSLに接続したVS CodeのTERMINALタブ](/images/smabo/wsl_terminal.png)
+<br>
 
 以降、コマンドの記載がある際は、こちらにコマンドを入力してください。
 
@@ -192,7 +195,3 @@ python3 -m brain
 ```
 
 エラーが発生せずに、起動が完了すればOKです。
-
-## 次回
-
-次回は「[🖥️ smabo-web](./smabo-web)」について解説します。

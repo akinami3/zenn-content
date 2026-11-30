@@ -73,6 +73,7 @@ title: "🚗 移動ロボット"
 最初に、下図のように「dc_motor_caster.stl」にどこでもキャスターSを貼り付けます。
 ![どこでもキャスターSを貼り付ける前のdc_motor_caster](/images/smabo/dc_motor_caster_before.jpg)
 ![どこでもキャスターSを貼り付けたdc_motor_caster](/images/smabo/dc_motor_caster_after.jpg)
+<br>
 
 次に、「tt_motor_bottom.stl」に対して「tt_motor_stopper1.stl」「tt_motor_stopper2_LR.stl」を使ってttモーターを固定します。
 ![tt_motor_stopperでttモーターを固定した状態](/images/smabo/tt_motor_assemble.jpg)
@@ -209,6 +210,7 @@ smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にあ
 「Config」タブの「REST (web <-> ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
 ![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping.png)
+<br>
 
 その後、smabo-webの「Config」タブを開いてください。
 
@@ -243,22 +245,19 @@ smabo-webの「Config」タブにて
 します。
 
 ![smabo-webで指定した色の物体を認識する設定](/images/smabo/neck_vision_detection.jpg)
+<br>
 
 次に、「Behaviors」の
 - 「Drive follow」を有効化します。
 
 ![BehaviorsのDrive followを有効化](/images/smabo/mobile_vision_drive_follow_enable.png)
+<br>
 
 なお、Drive followモードでは、カメラから見た認識物体のサイズが「Target size」を維持するように、移動ロボットが前後方向に動きます（具体的なサイズは、preview画面の青枠にて確認可能）。
 
 ![previewの青枠で目標サイズを確認](/images/smabo/mobile_vision_target_size_preview.png)
+<br>
 
 設定完了後、スマホカメラの前に認識対象の物体を近づけると、物体に追従するように移動ロボットのsmaboが動作します。
 
 ![](/images/smabo/tt_motor_img_proc.gif)
-
-## 次回
-
-次回は「[🦾 ロボットアーム](./arm)」について解説します。
-
-![](/images/smabo/smabo_arm_manual.gif)

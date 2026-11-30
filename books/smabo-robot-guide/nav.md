@@ -201,6 +201,7 @@ smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にあ
 「Config」タブの「REST (web <-> ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
 ![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping.png)
+<br>
 
 次に、smabo-webの「Config」タブにて
 
@@ -216,11 +217,13 @@ SLAMの手順を説明します。
 smabo-webの「Navigation/SLAM」タブにて、「Start SLAM」をクリックします。
 
 ![smabo-webのNavigation/SLAMタブ。「Start SLAM」ボタンを赤枠で囲んだ画面](/images/smabo/nav_slam_start.png)
+<br>
 
 「Drive」タブにて、コントローラーでsmaboを操作して、地図を作成します。
   - 左右に「Drive」タブと「Navigation」タブを並べると、smaboを操作しながら、地図の作成状況を確認できます。
 
 ![左側に「Drive」タブ、右側に「Navigation」タブを並べ、Viewに作成途中の地図が表示されている画面](/images/smabo/nav_slam_drive_split.png)
+<br>
 
 地図が完成したら、任意の地図名を入力して「Save」をクリックします。
 
@@ -233,10 +236,12 @@ smabo-webの「Navigation/SLAM」タブにて、「Start SLAM」をクリック�
 smabo-webの「Navigation/Navigation」タブにて、先ほど作成したマップを選択し、「Start Navigation」をクリックします。
 
 ![smabo-webのNavigation/Navigationタブ。マップ名の選択欄と「Start Navigation」ボタンを赤枠で囲んだ画面](/images/smabo/nav_nav_start.png)
+<br>
 
 「View」の「Nav2 Goal」ボタンをクリックします。
 
 ![smabo-webのNavigationタブ。Viewの「Nav2 Goal」ボタンを赤枠で囲んだ画面](/images/smabo/nav_goal_button.png)
+<br>
 
 地図上の任意の位置を指定すると、そこに向かってsmaboが走行を開始します。
   - 矢印の位置：ゴール位置
@@ -251,9 +256,3 @@ smabo-webの「Navigation/Navigation」タブにて、先ほど作成したマ�
 :::
 
 ![](/images/smabo/nav_goal_real.gif)
-
-## 次回
-
-次回は「[📐 動作計画](./plan)」について解説します。
-
-![](/images/smabo/plan_real.gif)

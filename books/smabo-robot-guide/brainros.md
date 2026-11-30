@@ -149,11 +149,6 @@ npm run dev
 smabo-webは、Navigationタブの「Start SLAM」「Start Navigation」や、Motion Planタブの「Start Motion Plan」を押したときに、smabo-brain-rosへ自動で接続します。接続後、インジケーターが緑色になればOKです。
 
 ![smabo-webのNavigationタブで、smabo-brain-rosに接続した後の緑色のインジケーター](/images/smabo/web_ros_connected.png)
+<br>
 
 各種プログラムの起動、通信が確認できればOKです。
-
-## 次回
-
-次回は「[🗺️ ナビゲーション](./nav)」について解説します。
-
-![](/images/smabo/nav_slam_real.gif)

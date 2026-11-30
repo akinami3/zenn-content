@@ -71,10 +71,12 @@ title: "🤏 ハンド"
 
 なお、各ハンドの可動範囲は下動画のようになるため、参考にしながら組み立ててください。
 ![ハンド 可動範囲](/images/smabo/asm_hand_joint_range.gif)
+<br>
 
 最初に、下図のように「sg90_plate_1」と「sg90_plate_2」でsg90を固定し、ボディに取り付けます。
 ![sg90_plateでSG90サーボを固定する手順](/images/smabo/hand_create_1.jpg)
 ![SG90サーボを固定したハンドパーツをボディに取り付ける手順](/images/smabo/hand_create_2.jpg)
+<br>
 
 そして、sg90_baseを上から被せてホーンをはめ込みます（工具不要でも組み立て可能ですが、SG90に付属のネジでホーンとサーボを固定してもOKです）。
 ![sg90_baseを上からスライドさせてサーボホーンにはめる](/images/smabo/hand_create_3.jpg)
@@ -191,6 +193,7 @@ smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にあ
 「Config」タブの「REST (web <-> ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
 ![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping.png)
+<br>
 
 その後、smabo-webの「Config」タブを開いてください。
 
@@ -204,6 +207,7 @@ smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設�
 にします。
 
 ![smabo-webのConfigでright_handのinverseを有効化](/images/smabo/hand_servo_inverse.png)
+<br>
 
 次に、
 - 「left_hand」「right_hand」を有効化
@@ -223,6 +227,7 @@ smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設�
 に設定してください。
 
 ![ハンドのサーボのmodeをmanualに設定](/images/smabo/hand_mode_manual.png)
+<br>
 
 「Servo」タブで各サーボの角度を変更すると、それに合わせて左右の腕が動作します。
 
@@ -256,9 +261,3 @@ smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設�
 しばらく待つと、ランダムなタイミングで左右のハンドが動作することが確認できます。
 
 ![](/images/smabo/smabo_hand_random.gif)
-
-## 次回
-
-次回は「[🔄 首振り](./neck)」について解説します。
-
-![](/images/smabo/smabo_neck_manual.gif)

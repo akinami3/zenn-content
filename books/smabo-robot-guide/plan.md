@@ -105,6 +105,7 @@ smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にあ
 「Config」タブの「REST (web <-> ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
 ![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping.png)
+<br>
 
 次に、smabo-webの「Motion Plan」タブを開いてください。
 
@@ -134,6 +135,7 @@ smabo-webの「Config」タブの「Modes/servos」にて、
 ここでは、「arm」を選択してください。
 
 ![smabo-webのMotion Planタブ。「Planning group」の「arm」を赤枠で囲んだ画面](/images/smabo/plan_group_arm.png)
+<br>
 
 次に、ロボットアームの姿勢を設定します。
 
@@ -148,6 +150,7 @@ arm_joint_1〜3を任意の角度に設定してください。
 最初に、「Plan」をクリックすると、ロボットアームが現在姿勢から目標姿勢までに至る動作が計画されます。
 
 ![](/images/smabo/plan_web.gif)
+<br>
 
 そして、「Execute」をクリックすると、実際のsmaboのアームがPlanで計画した内容に従って、動作することを確認できます。
 

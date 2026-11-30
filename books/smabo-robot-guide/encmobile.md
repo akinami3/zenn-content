@@ -66,6 +66,7 @@ title: "⚙️ エンコーダ付移動ロボット"
 最初に、下図のように「dc_motor_caster.stl」にどこでもキャスターSを貼り付けます。
 ![どこでもキャスターSを貼り付ける前のdc_motor_caster](/images/smabo/dc_motor_caster_before.jpg)
 ![どこでもキャスターSを貼り付けたdc_motor_caster](/images/smabo/dc_motor_caster_after.jpg)
+<br>
 
 次に、「DG1D-E_bottom.stl」に対して「DG01D-E_stopper1_L.stl」「DG01D-E_stopper1_R.stl」「DG01D-E_stopper2_LR.stl」を使って、DG01D-Eを固定します。
 
@@ -223,6 +224,7 @@ smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にあ
 「Config」タブの「REST (web <-> ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
 ![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping.png)
+<br>
 
 その後、smabo-webの「Config」タブを開いてください。
 
@@ -247,7 +249,3 @@ Driveタブにて、コントローラでsmaboを動作させた時に、
 ![smabo-webのDriveタブのPositionとTrail Map](/images/smabo/encmobile_drive_odom.png)
 
 ![](/images/smabo/encmobile_drive_real.gif)
-
-## 次回
-
-次回は「[🤖 brain-ros（セットアップ・概要）](./brainros)」について解説します。

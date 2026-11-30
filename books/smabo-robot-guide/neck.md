@@ -71,9 +71,11 @@ title: "🔄 首振り"
 
 なお、首振りの可動範囲は下動画のようになるため、参考にしながら組み立ててください。
 ![首振り 可動範囲](/images/smabo/asm_neck_joint_range.gif)
+<br>
 
 最初に、下図のように「pan_stand_left」と「pan_stand_right」でMG996Rを固定します。
 ![pan_stand_leftとpan_stand_rightで首振り用サーボを固定](/images/smabo/neck_create_1.jpg)
+<br>
 
 そして、pan_plate_topを上から被せてホーンをはめ込みます（工具不要でも組み立て可能ですが、MG996Rに付属のネジでホーンとサーボを固定してもOKです）。
 ![pan_plate_topを上からスライドさせてサーボホーンにはめる](/images/smabo/neck_create_2.jpg)
@@ -183,6 +185,7 @@ smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にあ
 「Config」タブの「REST (web <-> ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
 ![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping.png)
+<br>
 
 その後、smabo-webの「Config」タブを開いてください。
 
@@ -207,6 +210,7 @@ smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設�
 に設定してください。
 
 ![head_panのmodeをmanualに設定](/images/smabo/neck_config_mode_manual.jpg)
+<br>
 
 「Servo」タブで各サーボの角度を変更すると、それに合わせてsmaboが左右に動作します。
 
@@ -248,6 +252,7 @@ smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設�
 に設定してください。
 
 ![head_panのmodeをmanualに設定](/images/smabo/neck_config_mode_manual.jpg)
+<br>
 
 「Vision」タブの「Detection」にて、
 - 「Enabled」を有効化し、
@@ -256,6 +261,7 @@ smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設�
 します。
 
 ![smabo-webで指定した色の物体を認識する設定](/images/smabo/neck_vision_detection.jpg)
+<br>
 
 次に、「Behaviors」の
 - 「Servo follow」を有効化し、
@@ -265,13 +271,8 @@ smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設�
 に設定します。
 
 ![BehaviorsでサーボをFollowさせPan Directionをreversedに設定](/images/smabo/neck_vision_servo_follow.jpg)
+<br>
 
 設定完了後、スマホカメラの前に認識対象の物体を近づけると、物体に追従するようにsmaboが首振りすることが確認できます。
 
 ![](/images/smabo/smabo_neck_img_proc.gif)
-
-## 次回
-
-次回は「[🚗 移動ロボット](./mobile)」について解説します。
-
-![](/images/smabo/tt_motor_manual_control.gif)

@@ -88,6 +88,7 @@ smaboでは、
 ※ 左側を3.3Vにするのは、ESP32の信号ピン（3.3V系）に、3.3Vより高い電圧の信号が入らないようにするためです。
 
 ![ブレッドボードの電源レーン（左側が3.3V、右側が6V）](/images/smabo/esp32_breadboard_power_rails_v2.png)
+<br>
 
 そのため、真ん中のジャンプワイヤーは外してください。
 
@@ -99,10 +100,12 @@ smaboでは、
 ブレッドボードの裏面を見てみると、金属の棒が固定してあることがわかります。
 
 ![](/images/smabo/esp32_breadboard_back.png =300x)
+<br>
 
 そのため、「同じ棒と繋がっている穴」に、複数のジャンプワイヤーを刺した場合、それらは回路的に繋がることになります。
 
 ![ブレッドボード上で回路が繋がる穴の並び](/images/smabo/esp32_breadboard_connection.png)
+<br>
 
 特に、SAD101の場合
 - +極のみ真ん中で途切れていて左右に分かれている
@@ -192,6 +195,7 @@ https://thonny.org/
 ESP32とパソコンをUSBケーブルで接続した状態で、右下のボタンをクリックし「MicroPython(ESP32)」を選択します。
 
 ![ThonnyでインタプリタにMicroPython(ESP32)を選択](/images/smabo/esp32_thonny_select_interpreter.jpg)
+<br>
 
 その後、「smabo-esp32」内のpythonファイルを全て選択した状態で右クリックし、「/にアップロード」を選択すると、esp32に書き込まれます。
 
@@ -204,6 +208,7 @@ ESP32とパソコンをUSBケーブルで接続した状態で、右下のボタ
 configsディレクトリからお手持ちのesp32の種類にあったjsonファイルを選択し、「config.json」という名前でコピーを作成します。
 
 ![設定ファイルをコピーしてconfig.jsonを作成](/images/smabo/esp32_config_copy.jpg)
+<br>
 
 以下項目を、環境に応じて記載してください。
 - `wifi/ssid`：接続ネットワークのSSID
@@ -225,6 +230,7 @@ WiFiの周波数には2.4GHzと、5GHzの2種類がありますが、
 :::
 
 ![config.jsonにWi-FiのSSID・パスワード・IPアドレスを設定](/images/smabo/esp32_config_wifi_ip.jpg)
+<br>
 
 設定の記入が完了したら、ソースコードの時と同様に、config.jsonをesp32へ書き込みます。
 
@@ -286,11 +292,6 @@ smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にあ
 「Config」タブの「REST (web <-> ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
 ![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping.png)
+<br>
 
 各種プログラムの起動、通信が確認できればOKです。
-
-## 次回
-
-次回は「[🤏 ハンド](./hand)」について解説します。
-
-![](/images/smabo/smabo_hand_manual.gif)

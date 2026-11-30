@@ -86,6 +86,7 @@ smabo-webアクセス時に、右下に「Brain connected」と表示されれ�
 smabo-appを起動し、しばらくして「Brain connected」と表示されればOKです。
 
 ![smabo-appの「Brain connected」表示](/images/smabo/app_brain_connected.png)
+<br>
 
 その後、smabo-webの「Face」タブを開いてください。
 
@@ -94,6 +95,7 @@ smabo-appを起動し、しばらくして「Brain connected」と表示され�
 smaboの顔は、「Face Settings」から設定を変更できます。
 
 ![smabo-appの「Face Settings」ボタン](/images/smabo/app_face_settings_button.png)
+<br>
 
 設定では「目の大きさ」「目の種類」「背景色の変更」などができます。
 
@@ -110,13 +112,8 @@ smabo-webの「Face」タブの「Expression」で表情の名前（smabo-appの
 smaboの目はデフォルトでは、ランダムに動きますが、モードを「Follow」に変更すると、外部からの通信により自由に動かすことができます。
 
 ![smabo-appの顔のモードを「Follow」に設定](/images/smabo/app_eye_follow_mode.png)
+<br>
 
 例えば、smabo-webの「Face」タブの「Gaze control」でコントローラを操作すると、それに合わせて目が動くことが確認できます。
 
 ![](/images/smabo/eye_control_manual.gif)
-
-## 次回
-
-次回は「[📲 スマホのセンサー](./smabo-sensors)」について解説します。
-
-![](/images/smabo/smabo-web-sensor.gif)

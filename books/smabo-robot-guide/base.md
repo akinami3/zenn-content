@@ -88,23 +88,29 @@ smaboでは、スマートフォンを固定することができますが、ス
 
 左側タブの「Upload」をクリックします。
 ![Fusionの左側タブの「Upload」ボタン](/images/smabo/base_fusion_upload.jpg)
+<br>
 
 「Select Files」をクリックします。
 ![Fusionのアップロード画面の「Select Files」](/images/smabo/base_fusion_select_files.jpg)
+<br>
 
 「smartphone_long_width_75_height_11.step」を選択します。
 ![smartphone_long_width_75_height_11.stepを選択する画面](/images/smabo/base_fusion_select_long_step.jpg)
+<br>
 
 インポートが完了したら、smartphone_long_width_75_height_11を開きます。
 
 外側面を選択した状態で「Extrude」をクリックします。
 ![Fusionでスマホ長手方向の外側面を選択してExtrude](/images/smabo/base_long_outer_extrude.jpg)
+<br>
 
 長さを「スマホの長手方向/2」 + 3 + 1 に設定します。
 ![外側面のExtrude長さを「スマホの長手方向/2 + 3 + 1」に設定](/images/smabo/base_long_outer_length.jpg)
+<br>
 
 同様に内側面を選択した状態で「Extrude」をクリックします。
 ![Fusionでスマホ長手方向の内側面をExtrudeしてサイズを合わせる](/images/smabo/base_long_inner_extrude.jpg)
+<br>
 
 長さを「スマホの長手方向/2」 +  1 に設定します。
 ![内側面のExtrude長さを「スマホの長手方向/2 + 1」に設定](/images/smabo/base_long_inner_length.jpg)
@@ -120,12 +126,15 @@ smaboでは、スマートフォンを固定することができますが、ス
 
 上面を選択し、「Extrude」をクリックします。
 ![Fusionで上面を選択してExtrude](/images/smabo/base_long_top_extrude.jpg)
+<br>
 
 長さを「スマホの厚さ」+ 1 + 3 に設定します。
 ![上面のExtrude長さを「スマホの厚さ + 1 + 3」に設定](/images/smabo/base_long_top_length.jpg)
+<br>
 
 下面を選択し、「Extrude」をクリックします。
 ![Fusionで下面を選択してExtrude](/images/smabo/base_long_bottom_extrude.jpg)
+<br>
 
 長さを「スマホの厚さ」+ 1 に設定します。
 ![下面のExtrude長さを「スマホの厚さ + 1」に設定](/images/smabo/base_long_bottom_length.jpg)
@@ -164,6 +173,7 @@ smaboでは、スマートフォンを固定することができますが、ス
 
 左上から「File」->「Export」を選択します。
 ![Fusionの「File」→「Export」メニュー](/images/smabo/base_fusion_export_menu.jpg)
+<br>
 
 それぞれ、以下のように設定し「Export」を選択し、ファイルをエクスポートします。
 - Name：任意の名称
@@ -269,9 +279,3 @@ smaboでは、スマートフォンを固定することができますが、ス
 ## 動作手順
 
 今回、動作手順はありません。
-
-## 次回
-
-次回は「[🔌 smabo-esp32](./smabo-esp32)」について解説します。
-
-![](/images/smabo/asm_base_bread_board_v2.gif)
