@@ -275,7 +275,7 @@ introduction()
 restructure(["introduction"] + PAGES)
 
 chapters = "\n".join(f"  - {slug(p)}" for p in ["introduction"] + PAGES)
-open(os.path.join(book_dir, "config.yaml"), "w").write(f"""title: "手持ちのスマホで作る、手のひらサイズのロボット smabo ― 工具なし・3Dプリント・ESP32・ROS 2"
+open(os.path.join(book_dir, "config.yaml"), "w").write(f"""title: "手のひらサイズのスマホロボット smabo ― 工具なし・3Dプリント・ESP32・ROS 2"
 summary: |
   本bookは、手のひらサイズのスマホロボット「smabo」の作り方について解説しています。
 
