@@ -95,7 +95,7 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 
 | もの | 場所 | 作り方 |
 |---|---|---|
-| 本のタイトル・概要・トピック・`published: false`・`price: 0` | `config.yaml` | `convert.py` の最後に直接書いている。変えるときは `convert.py` を直す |
+| 本のタイトル・概要・トピック・`published: true`・`price: 0` | `config.yaml` | `convert.py` の最後に直接書いている。変えるときは `convert.py` を直す |
 | 表紙 | `books/smabo-robot-guide/cover.png` | ユーザーの画像を手で置いた。`convert.py` は触らない |
 | 「smabo とは」の「この本の進め方」の節（ロードマップ全体の図 `roadmap-all.png` を含む） | `introduction.md` | `convert.py` の `introduction()` に文章を書いている。最初の章へは、Zenn が章の下に出す次の章へのリンクで進む |
 | 「smabo とは」の「リポジトリ」の節 | `introduction.md` | 同上。説明は、GitHub の各リポジトリの説明（日本語の部分）から写した。リポジトリが増えたら `introduction()` の一覧に足す |
@@ -182,6 +182,6 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 
 ## 8. 気をつけること
 
-- 本は `published: false`（下書き）です。公開するかどうかはユーザーが決めます。
+- 本は `published: true`（公開）です。GitHub 連携では、プッシュのたびに `config.yaml` の値で公開・非公開が決まります。Zenn の画面で公開にしても、`false` のままプッシュすると非公開に戻るためです。非公開に戻すときは `convert.py` を `false` にして作り直します。
 - Zenn のユーザー名はわかっていません（`zenn.dev/akinami3` は 404 でした）。そのため、章どうしのリンクは相対リンク（`./<章>`）にしています。zenn.dev の上で相対リンクが動くかは、まだ確かめていません。
 - Zenn の画像は 1 つ 3MB までです。`to_gif.py` は 2.9MB 未満になるまで、幅・フレーム数・色数を下げます。

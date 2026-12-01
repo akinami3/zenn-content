@@ -285,7 +285,7 @@ summary: |
 
   工具不要で組み立て可能なので、初学者の方にもピッタリなロボットです！✨
 topics: ["robot", "ros2", "esp32", "python", "3dprinter"]
-published: false
+published: true
 price: 0
 chapters:
 {chapters}
