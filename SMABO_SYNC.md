@@ -14,11 +14,11 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | 先の画像 | このリポジトリの `images/smabo/` |
 
 - 英語のガイド（`astro/src/content/docs/en/`）は本に入れていません。
-- 今の本は、サイトのコミット `5f178f5`（2026-11-30 に main へプッシュ済み。エンコーダ付・ナビゲーションの公開、配線の 3.3V 化を含む）から作りました。
+- 今の本は、サイトのコミット `b30813e`（ブランチ `docs/phone-server`、2026-12-12。PR #11 で main に入れる）から作りました。サーバーが smabo-app に移り（プロトコル 2）、smabo-brain の章がなくなり、brain-ros の章が smabo-ros になった版です。
   サイトの変更を調べるときは、次のコマンドで、本を作ってから何が変わったかを見られます。
 
   ```bash
-  git -C <サイトのリポジトリ> diff 5f178f5 origin/main -- astro/src/content/docs/guides astro/src/content/docs/index.md astro/public astro/astro.config.mjs
+  git -C <サイトのリポジトリ> diff b30813e origin/main -- astro/src/content/docs/guides astro/src/content/docs/index.md astro/public astro/astro.config.mjs
   ```
 
   本を作り直したら、この節のコミット番号を新しいものに書き換えてください。
@@ -30,9 +30,8 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | 本の章（`books/smabo-robot-guide/`） | サイトのページ | 違い |
 |---|---|---|
 | `introduction.md`（smabo とは） | `index.md`（トップページ） | 本だけの節を足している（4 章） |
-| `smabo-brain.md` | `guides/smabo-brain.md` | |
-| `smabo-web.md` | `guides/smabo-web.md` | |
 | `smabo-app.md` | `guides/smabo-app.md` | |
+| `smabo-web.md` | `guides/smabo-web.md` | |
 | `smabo-face.md` | `guides/smabo_face.md` | ファイル名の `_` を `-` にする（`convert.py` の `slug()`） |
 | `smabo-sensors.md` | `guides/smabo_sensors.md` | 同上 |
 | `audioproc.md` | `guides/audioproc.md` | |
@@ -44,7 +43,7 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | `mobile.md` | `guides/mobile.md` | |
 | `arm.md` | `guides/arm.md` | |
 | `encmobile.md` | `guides/encmobile.md` | |
-| `brainros.md` | `guides/brainros.md` | |
+| `smabo-ros.md` | `guides/smabo-ros.md` | |
 | `nav.md` | `guides/nav.md` | |
 | `plan.md` | `guides/plan.md` | |
 
@@ -61,7 +60,7 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | frontmatter の `title` | 先頭に、サイドバーと同じ絵文字を付ける（`astro.config.mjs` の `label` から読む） | |
 | frontmatter の `description` | 本には入れない | 章は「概要」から始めるため（下の「章の構成」） |
 | `「<a href="/guides/startup/" data-steps="…">こちらの起動手順</a>」の内容を実行してください。` | `startup.md` の最初の文と、`data-steps` に並んだ節を `####` の見出しで書き出す | Zenn にポップアップがないため |
-| ロードマップ（`<div class="rmap-wrap">`）、構成図（`<div class="sys-wrap">`） | サイトで描いた PNG（`<ページ>-rmap-<番号>.png`、`<ページ>-sys-<番号>.png`）。ロードマップは `=400x` で幅を絞る | JavaScript で描く図は Zenn で動かないため |
+| ロードマップ（`<div class="rmap-wrap">`）、構成図（`<div class="sys-wrap">`） | サイトで描いた PNG（`<ページ>-rmap-<番号>_v2.png`、`<ページ>-sys-<番号>_v2.png`）。ロードマップは `=400x` で幅を絞る。`_v2` は `convert.py` の `DIAGRAM_REV` | JavaScript で描く図は Zenn で動かないため |
 | 3D の組み立てビューア（`<iframe … assembly_movie/<名前>.html>`） | 録画した GIF（`asm_<名前>_v2.gif`、なければ `asm_<名前>.gif`） | iframe が使えないため |
 | `<video … /video/<名前>.mp4>` | `<名前>.gif` | 動画が埋め込めないため |
 | `<img src="…" width="N">` | `![](/images/smabo/<ファイル名> =Nx)` | |
@@ -81,9 +80,10 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 
 - 「必要な構成：…」の行と「ロードマップ」の節（ロードマップ図）を消す。
 - 「概要」の節を章のいちばん上にする。「本ページは「…」のガイドを実施している前提で話を進めます。」は、`:::message` に入れて「概要」の見出しのすぐ下に置く。「」の中が章の名前でリンクがないときは、章へのリンクにする。
-- 「概要」のシステム構成図は、「概要」に GIF があれば消し、なければ（smabo-brain などコンポーネントそのものの章）「概要」のいちばん下に移す。
+- 「概要」のシステム構成図は、「概要」に GIF があれば消し、なければ（smabo-app などコンポーネントそのものの章）「概要」のいちばん下に移す。
+- 消した図の画像は `images/smabo/` からも消す。ただし各ページの先頭のロードマップ（`<ページ>-rmap-0_v2.png`）は、Qiita の連載が使うので残す。
 - 最後の「次回」の節（ロードマップ図）を消す。本では Zenn が章の下に次の章へのリンクを出すので、Qiita の連載にある「次回」の節は付けない。
-- 「スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。」を `:::message` に入れる。
+- 「スマホ、PC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。」を `:::message` に入れる。
 
 サイトの「ロードマップ」「概要」「次回」の書き方が変わると、`restructure()` は止まります（`roadmap section not found` など）。
 
@@ -106,9 +106,9 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 
 | ファイル（`images/smabo/`） | 元 | 作り方 |
 |---|---|---|
-| `<ページ>-rmap-<番号>.png`、`<ページ>-sys-<番号>.png` | サイトの各ガイドの図 | `tools/render.py`（ライトテーマ、2 倍の解像度）。`convert.py` がコピーする |
-| `roadmap-all.png` | ロードマップ全体（どの項目も強調しない） | `tools/render_roadmap.py`。`convert.py` がコピーする |
-| `asm_<名前>_v2.gif`（base, smabo_raspi, base_bread_board, hand, neck, smabo_tt_motor, smabo_arm）、`asm_<名前>.gif`（smabo_DG01D-E, smabo_DG01D-E_ld19） | `assembly_movie/<名前>.html` | `tools/record_assembly.py` で録画し、`tools/to_gif.py` で GIF にする。部品ごとに、はめる面が見える向きへカメラを回し、完成したら一周する |
+| `<ページ>-rmap-<番号>_v2.png`、`<ページ>-sys-<番号>_v2.png` | サイトの各ガイドの図 | `tools/render.py`（ライトテーマ、2 倍の解像度）。`convert.py` が `_v2` を付けてコピーする |
+| `roadmap-all_v2.png` | ロードマップ全体（どの項目も強調しない） | `tools/render_roadmap.py`。`convert.py` が `_v2` を付けてコピーする |
+| `asm_<名前>_v2.gif`（base, base_bread_board, hand, neck, smabo_tt_motor, smabo_arm）、`asm_<名前>.gif`（smabo_DG01D-E, smabo_DG01D-E_ld19） | `assembly_movie/<名前>.html` | `tools/record_assembly.py` で録画し、`tools/to_gif.py` で GIF にする。部品ごとに、はめる面が見える向きへカメラを回し、完成したら一周する |
 | `asm_<名前>_joint_range.gif`（hand, neck, arm） | `assembly_movie/<名前>_joint_range.html` | `tools/record_assembly.py`（スライダーを動かす）。今のファイルは 560px・10fps |
 | `<名前>.gif`（動画） | `astro/public/video/<名前>.mp4` | `tools/to_gif.py`。`plan_web`・`nav_goal_web`・`nav_pose_estimate_web` は `--width 800`、`img_proc_smabo_web` と `smabo-web-sensor` は `--width 420` で作った |
 | そのほかの画像 | `astro/public/images/`、`astro/public/fritzing/png/` | `convert.py` がコピーする |
@@ -116,6 +116,7 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 - `render.py` は 3D ビューアも `<ページ>-asm-<番号>.png` として撮ります。`convert.py` は順番を数えるためだけに使い、本には GIF を入れます（PNG はコピーしません）。
 - **同じ名前で画像を差し替えないでください。** Zenn は .md が変わったときにデプロイするので、画像だけを変えても反映されないおそれがあります。
   差し替えるときは名前を変えて（例: `_v2` → `_v3`）、`convert.py` がその名前を使うようにし、章の .md も変わるようにします。
+- サイトが図（ロードマップ・構成図）を描き直したときは、`convert.py` の `DIAGRAM_REV` を上げます（`_v2` → `_v3`）。Qiita の `tools/from_zenn.py` の、ロードマップの画像を探す接尾辞も合わせます。
 - サイトが同じ名前のまま画像（Fritzing の配線図など）を変えたときは、`convert.py` の `REVISED` に、サイトのパスと付ける接尾辞（`_v2` など）を足します。本では接尾辞の付いた名前でコピーされます。古い名前の画像は消してください。
 
 ## 6. サイトを変えたときにやること
@@ -145,7 +146,7 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 
 `<shots>` と `<rec>` は作業用のフォルダです（リポジトリには入れません）。
 
-1. サイトの開発サーバーを起動する（`astro/` で `npm run dev`。http://localhost:4321 を使います）。
+1. サイトの開発サーバーを起動する（`astro/` で `npm run dev`。http://localhost:4321 を使います。別のポートのときは、2 のコマンドの前に `SITE=http://localhost:<ポート>` を付けます）。
 2. 図を画像にする。
 
    ```bash

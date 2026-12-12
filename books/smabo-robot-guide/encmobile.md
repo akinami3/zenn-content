@@ -173,45 +173,42 @@ DG01D-Eのケーブルは、上から
 ### 起動手順
 
 :::message
-**スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+**スマホ、PC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
 :::
 
-#### smabo-brainの起動
+#### smabo-appの起動
 
-最初に、PC/SBCからsmabo-brainを起動します。
+最初に、スマホでsmabo-appを起動します。
 
-```bash
-cd ~/smabo-brain
+smabo-appは、smaboの各コンポーネントがつなぐサーバーも兼ねています。smabo-appを起動すると、サーバーも一緒に起動します。
+
+#### smabo-webを開く
+
+smabo-webは、smabo-appが配っています。PCのブラウザから、以下のアドレスにアクセスしてください。
+
+```
+http://smabo-app.local:9090/
 ```
 
-```bash
-python3 -m brain
-```
+:::message
+**開けなかった場合**
 
-#### smabo-webの起動
+smabo-appの設定画面の「接続」に、smabo-webのアドレス（スマホのIPアドレスを使ったもの）が表示されます。`smabo-app.local`で開けない場合は、こちらのアドレスを使ってください。
+:::
 
-次に、PCからsmabo-webを起動します。
+#### smabo-app <-> smabo-webの接続
 
-```bash
-cd ~/smabo-web
-```
-```bash
-npm run dev
-```
+smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-この状態で、ブラウザから`http://localhost:5173`にアクセスしてください。
+![smabo-web右下の接続表示](/images/smabo/web_app_connected.png)
 
-#### smabo-brain <-> smabo-webの接続
+#### smabo-app <-> esp32の接続
 
-smabo-webアクセス時に、右下に「Brain connected」と表示されればOKです。
+smabo-appの画面上部に「ESP32 接続中」と表示されればOKです。
 
-![smabo-web右下の「Brain connected」表示](/images/smabo/web_brain_connected.png)
+smabo-webからも確認できます。smabo-webの「設定（Config）」タブにて、「WS (smabo-app↔ESP32)」の右側にある「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-#### smabo-brain <-> esp32の接続
-
-smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にある「Ping」ボタンをクリックし、OKと表示されれば良いです。
-
-![smabo-webからESP32へのWebSocket疎通確認（OK表示）](/images/smabo/esp32_web_ws_ping.png)
+![smabo-webからESP32へのWebSocket疎通確認（OK表示）](/images/smabo/esp32_web_ws_ping_v2.png)
 
 :::message
 **接続できなかった場合**
@@ -221,16 +218,16 @@ smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にあ
 
 #### smabo-web <-> esp32の接続
 
-「Config」タブの「REST (web <-> ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
+「設定（Config）」タブの「REST (web↔ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping.png)
+![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping_v2.png)
 <br>
 
-その後、smabo-webの「Config」タブを開いてください。
+その後、smabo-webの「設定（Config）」タブを開いてください。
 
 ### エンコーダ走行の有効化
 
-smabo-webの「Config」タブにて
+smabo-webの「設定（Config）」タブにて
 
 - 「dc_drive」を有効化し、
 - 「dc_drive」の中の「encoder」を有効化
@@ -241,8 +238,8 @@ smabo-webの「Config」タブにて
 
 ### 動作確認
 
-Driveタブにて、コントローラでsmaboを動作させた時に、
-- 「Position」の値や「Trail Mapでの軌道」が実際のsmaboの位置に合わせて変化
+「走行（Drive）」タブにて、コントローラでsmaboを動作させた時に、
+- 「位置（Position）」の値や「走行の軌跡（Trail Map）」での軌道が実際のsmaboの位置に合わせて変化
 
 していればOKです。
 

@@ -1,15 +1,17 @@
 """Render the site's JS diagrams and the 3D assembly viewers of each guide as PNGs (light theme)."""
-import sys, json
+import sys, json, os
 from playwright.sync_api import sync_playwright
 OUT = sys.argv[1]
-PAGES = "smabo-brain smabo-web smabo-app smabo_face smabo_sensors audioproc imgproc base smabo-esp32 hand neck mobile arm encmobile brainros nav plan startup".split()
+PAGES = "smabo-app smabo-web smabo_face smabo_sensors audioproc imgproc base smabo-esp32 hand neck mobile arm encmobile smabo-ros nav plan startup".split()
+# the site's dev server (SITE=http://localhost:4322 to use another one)
+SITE = os.environ.get("SITE", "http://localhost:4321")
 res = {}
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome", headless=True)
     ctx = b.new_context(viewport={"width": 1100, "height": 900}, color_scheme="light", device_scale_factor=2)
     pg = ctx.new_page()
     for f in PAGES:
-        pg.goto(f"http://localhost:4321/guides/{f}/")
+        pg.goto(f"{SITE}/guides/{f}/")
         pg.evaluate("() => { document.documentElement.dataset.theme = 'light'; const s = document.createElement('style'); s.textContent = 'astro-dev-toolbar{display:none!important}'; document.head.appendChild(s); }")
         pg.wait_for_timeout(2500)
         els = pg.locator("main .rmap-wrap, main .sys-wrap, main iframe")

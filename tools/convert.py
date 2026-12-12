@@ -18,8 +18,8 @@ import urllib.parse
 SITE = "https://smabo-smartphone-robot.github.io"
 BOOK = "smabo-robot-guide"
 # chapter order: the site's sidebar. The startup procedure, a popup on the site, is written out in each chapter.
-PAGES = ["smabo-brain", "smabo-web", "smabo-app", "smabo_face", "smabo_sensors", "audioproc", "imgproc",
-         "base", "smabo-esp32", "hand", "neck", "mobile", "arm", "encmobile", "brainros", "nav", "plan"]
+PAGES = ["smabo-app", "smabo-web", "smabo_face", "smabo_sensors", "audioproc", "imgproc",
+         "base", "smabo-esp32", "hand", "neck", "mobile", "arm", "encmobile", "smabo-ros", "nav", "plan"]
 
 astro, shots = sys.argv[1], sys.argv[2]
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -70,7 +70,21 @@ def startup_steps(ids):
 # serving the old image (see SMABO_SYNC.md 5). Bump the suffix when the site changes one again.
 REVISED = {"/fritzing/png/arm.png": "_v2", "/fritzing/png/esp32_battery_box.png": "_v2",
            "/fritzing/png/hand.png": "_v2", "/fritzing/png/neck.png": "_v2",
-           "/fritzing/png/tt_motor.png": "_v2", "/images/esp32_breadboard_power_rails.png": "_v2"}
+           "/fritzing/png/tt_motor.png": "_v2", "/images/esp32_breadboard_power_rails.png": "_v2",
+           "/images/esp32_web_rest_ping.png": "_v2", "/images/esp32_web_ws_ping.png": "_v2",
+           "/images/web_ros_connected.png": "_v2"}
+
+
+# the rendered diagrams (tools/render.py) get this suffix in the book: the site redrew them (protocol 2,
+# the server in smabo-app), and Zenn may keep serving an image replaced under the same name. Bump it
+# when the site's diagrams change again.
+DIAGRAM_REV = "_v2"
+
+
+def diagram(name):
+    """a rendered diagram's name in the book: <page>-<kind>-<n>.png -> <page>-<kind>-<n>_v2.png"""
+    stem, ext = os.path.splitext(name)
+    return stem + DIAGRAM_REV + ext
 
 
 def copy_image(src_rel, name=None):
@@ -113,7 +127,8 @@ def convert(page):
             if not os.path.exists(os.path.join(img_dir, gif)):
                 raise SystemExit(f"{page}: no GIF {gif}")
             return f"![{alt}](/images/smabo/{gif})"
-        shutil.copyfile(os.path.join(shots, name), os.path.join(img_dir, name))
+        shutil.copyfile(os.path.join(shots, name), os.path.join(img_dir, diagram(name)))
+        name = diagram(name)
         alt = re.search(r'aria-label="([^"]*)"', src)
         size = " =400x" if "-rmap-" in name else ""          # the roadmap is tall: keep it narrow
         return f"![{alt.group(1) if alt else ''}](/images/smabo/{name}{size})"
@@ -198,19 +213,18 @@ def introduction():
             out.append(f"{cap}\n\n![](/images/smabo/{name}.gif)\n")
         else:
             out.append(plain.strip() + "\n")
-    shutil.copyfile(os.path.join(shots, "roadmap-all.png"), os.path.join(img_dir, "roadmap-all.png"))
+    shutil.copyfile(os.path.join(shots, "roadmap-all.png"), os.path.join(img_dir, diagram("roadmap-all.png")))
     out.append("## この本の進め方\n")
     out.append("この本は、以下のロードマップの順番に、smabo の作り方を解説します。\n"
                "上から順に進めていき、下の段の機能は、つながっている上の段の章を終えてから進めてください。\n")
-    out.append("![smabo 製作ガイドのロードマップ図](/images/smabo/roadmap-all.png =400x)\n")
+    out.append(f"![smabo 製作ガイドのロードマップ図](/images/smabo/{diagram('roadmap-all.png')} =400x)\n")
     # the descriptions are the Japanese half of each GitHub repository's description
     org = "https://github.com/smabo-smartphone-robot"
-    repos = [("smabo-brain", "中継・処理サーバ"),
+    repos = [("smabo-app", "スマホアプリ（サーバー・顔・センサー・音声・画像処理）"),
              ("smabo-web", "操作・可視化 web アプリ"),
-             ("smabo-app", "スマホアプリ（顔・センサー・音声）"),
              ("smabo-esp32", "ESP32 ファームウェア"),
              ("smabo-hardware", "3Dモデルと組み立て手順"),
-             ("smabo-brain-ros", "ROS 2 版（ナビゲーション・動作計画）"),
+             ("smabo-ros", "ROS 2 版（ナビゲーション・動作計画）"),
              ("smabo-sim", "シミュレータ"),
              ("smabo-protocol", "プロトコル定義（各リポジトリの写しを生成）"),
              ("smabo-smartphone-robot.github.io", "公式サイト（製作ガイド・設計書）")]
@@ -263,7 +277,7 @@ def restructure(pages):
             if not n or re.search(r"^## ", body[n.end():], re.M):
                 raise SystemExit(f"{page}: 次回 is not the last section")
             body = body[:n.start()].strip()
-        body = re.sub(r"^(\*\*スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。\*\*)$",
+        body = re.sub(r"^(\*\*スマホ、PC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。\*\*)$",
                       r":::message\n\1\n:::", body.strip(), flags=re.M)
         open(os.path.join(book_dir, slug(page) + ".md"), "w").write(f'---\ntitle: "{title}"\n---\n\n{body}\n')
 
@@ -273,6 +287,12 @@ for p in PAGES:
 introduction()
 # the chapters are reworked once all are written (the 概要 message links to the other chapters)
 restructure(["introduction"] + PAGES)
+# restructure() drops most rendered diagrams (the roadmaps, the system diagrams under a GIF): remove their
+# copies, keeping each page-top roadmap (<page>-rmap-0), which the Qiita series (qiita-content) uses
+used = "".join(open(os.path.join(book_dir, slug(p) + ".md")).read() for p in ["introduction"] + PAGES)
+for f in os.listdir(img_dir):
+    if re.fullmatch(r"[\w-]+-(?:rmap|sys)-\d+" + DIAGRAM_REV + r"\.png", f) and f not in used and "-rmap-0" + DIAGRAM_REV not in f:
+        os.remove(os.path.join(img_dir, f))
 
 chapters = "\n".join(f"  - {slug(p)}" for p in ["introduction"] + PAGES)
 open(os.path.join(book_dir, "config.yaml"), "w").write(f"""title: "手のひらサイズのスマホロボット smabo ― 工具なし・3Dプリント・ESP32・ROS 2"

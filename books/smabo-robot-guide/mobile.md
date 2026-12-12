@@ -159,45 +159,42 @@ TB6612FNGのPWMA〜PWMBピンについてですが、「ESP32側で対応する�
 ### 起動手順
 
 :::message
-**スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+**スマホ、PC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
 :::
 
-#### smabo-brainの起動
+#### smabo-appの起動
 
-最初に、PC/SBCからsmabo-brainを起動します。
+最初に、スマホでsmabo-appを起動します。
 
-```bash
-cd ~/smabo-brain
+smabo-appは、smaboの各コンポーネントがつなぐサーバーも兼ねています。smabo-appを起動すると、サーバーも一緒に起動します。
+
+#### smabo-webを開く
+
+smabo-webは、smabo-appが配っています。PCのブラウザから、以下のアドレスにアクセスしてください。
+
+```
+http://smabo-app.local:9090/
 ```
 
-```bash
-python3 -m brain
-```
+:::message
+**開けなかった場合**
 
-#### smabo-webの起動
+smabo-appの設定画面の「接続」に、smabo-webのアドレス（スマホのIPアドレスを使ったもの）が表示されます。`smabo-app.local`で開けない場合は、こちらのアドレスを使ってください。
+:::
 
-次に、PCからsmabo-webを起動します。
+#### smabo-app <-> smabo-webの接続
 
-```bash
-cd ~/smabo-web
-```
-```bash
-npm run dev
-```
+smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-この状態で、ブラウザから`http://localhost:5173`にアクセスしてください。
+![smabo-web右下の接続表示](/images/smabo/web_app_connected.png)
 
-#### smabo-brain <-> smabo-webの接続
+#### smabo-app <-> esp32の接続
 
-smabo-webアクセス時に、右下に「Brain connected」と表示されればOKです。
+smabo-appの画面上部に「ESP32 接続中」と表示されればOKです。
 
-![smabo-web右下の「Brain connected」表示](/images/smabo/web_brain_connected.png)
+smabo-webからも確認できます。smabo-webの「設定（Config）」タブにて、「WS (smabo-app↔ESP32)」の右側にある「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-#### smabo-brain <-> esp32の接続
-
-smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にある「Ping」ボタンをクリックし、OKと表示されれば良いです。
-
-![smabo-webからESP32へのWebSocket疎通確認（OK表示）](/images/smabo/esp32_web_ws_ping.png)
+![smabo-webからESP32へのWebSocket疎通確認（OK表示）](/images/smabo/esp32_web_ws_ping_v2.png)
 
 :::message
 **接続できなかった場合**
@@ -207,18 +204,18 @@ smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にあ
 
 #### smabo-web <-> esp32の接続
 
-「Config」タブの「REST (web <-> ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
+「設定（Config）」タブの「REST (web↔ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping.png)
+![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping_v2.png)
 <br>
 
-その後、smabo-webの「Config」タブを開いてください。
+その後、smabo-webの「設定（Config）」タブを開いてください。
 
 ### dcモータの有効化
 
-smabo-webの「Config」タブにて
+smabo-webの「設定（Config）」タブにて
 
-- 「Modes/dc_drive」を有効化
+- 「モード（Modes）/dc_drive」を有効化
 
 します。
 
@@ -228,7 +225,7 @@ smabo-webの「Config」タブにて
 
 コントローラー制御の手順を説明します。
 
-「Drive」タブのコントローラで移動ロボットのsmaboを制御できます。
+「走行（Drive）」タブのコントローラで移動ロボットのsmaboを制御できます。
 
 ![smabo-webのDriveタブのコントローラ](/images/smabo/mobile_web_drive_tab.png)
 
@@ -238,8 +235,28 @@ smabo-webの「Config」タブにて
 
 画像処理による制御の手順を説明します。
 
-「Vision」タブの「Detection」にて、
-- 「Enabled」を有効化し、
+#### smabo-appの設定
+
+smabo-appの画面下にある「カメラ（Camera）」ボタンをONにしてください。
+
+![smabo-appの画面下の「カメラ」ボタン](/images/smabo/app_camera_button.png)
+<br>
+
+今回はスマホの中で画像処理して、その結果を渡すので、smabo-appの「設定（Settings）」画面の「カメラ（Camera）」で
+- 画像処理の結果 (/vision/\*)
+
+をONにしてください。
+
+![smabo-appの設定画面の「カメラ」→「外部に送信するデータ」](/images/smabo/app_settings_vision_results.png)
+
+:::message
+「映像 (WebRTC)」をONにすると、映像を外部（PCなど）に送信して、そちらで画像処理することもできます。
+:::
+
+#### smabo-webの設定
+
+「画像処理（Vision）」タブの「検出（Detection）」にて、
+- 「有効（Enabled）」を有効化し、
 - 任意の認識モードを設定（ここでは、colorモードで青色の物体を認識するように設定しています）
 
 します。
@@ -247,13 +264,13 @@ smabo-webの「Config」タブにて
 ![smabo-webで指定した色の物体を認識する設定](/images/smabo/neck_vision_detection.jpg)
 <br>
 
-次に、「Behaviors」の
+次に、「動作（Behaviors）」の
 - 「Drive follow」を有効化します。
 
 ![BehaviorsのDrive followを有効化](/images/smabo/mobile_vision_drive_follow_enable.png)
 <br>
 
-なお、Drive followモードでは、カメラから見た認識物体のサイズが「Target size」を維持するように、移動ロボットが前後方向に動きます（具体的なサイズは、preview画面の青枠にて確認可能）。
+なお、Drive followモードでは、カメラから見た認識物体のサイズが「目標の大きさ（Target size）」を維持するように、移動ロボットが前後方向に動きます（具体的なサイズは、preview画面の青枠にて確認可能）。
 
 ![previewの青枠で目標サイズを確認](/images/smabo/mobile_vision_target_size_preview.png)
 <br>
