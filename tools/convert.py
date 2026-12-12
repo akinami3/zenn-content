@@ -82,12 +82,17 @@ DIAGRAM_REV = "_v3"
 # diagrams redrawn since, with their own suffix (the others are unchanged; re-rendering only moves the
 # dashed lines' animation). smabo-ros-sys-2: odom_node's label (smabo-app computes the odometry).
 DIAGRAM_REVISED = {"smabo-ros-sys-2.png": "_v4"}
+# the system diagram on each page (<page>-sys-<n>, all but smabo-ros's inside view above): redrawn with
+# smabo-ros as an extension joined to the smabo body frame
+SYSMAP_REV = "_v4"
 
 
 def diagram(name):
     """a rendered diagram's name in the book: <page>-<kind>-<n>.png -> <page>-<kind>-<n>_v3.png"""
     stem, ext = os.path.splitext(name)
-    return stem + DIAGRAM_REVISED.get(name, DIAGRAM_REV) + ext
+    if name in DIAGRAM_REVISED:
+        return stem + DIAGRAM_REVISED[name] + ext
+    return stem + (SYSMAP_REV if "-sys-" in name else DIAGRAM_REV) + ext
 
 
 def copy_image(src_rel, name=None):
@@ -294,7 +299,7 @@ restructure(["introduction"] + PAGES)
 # copies, keeping each page-top roadmap (<page>-rmap-0), which the Qiita series (qiita-content) uses
 used = "".join(open(os.path.join(book_dir, slug(p) + ".md")).read() for p in ["introduction"] + PAGES)
 for f in os.listdir(img_dir):
-    if re.fullmatch(r"[\w-]+-(?:rmap|sys)-\d+" + DIAGRAM_REV + r"\.png", f) and f not in used and "-rmap-0" + DIAGRAM_REV not in f:
+    if re.fullmatch(r"[\w-]+-(?:rmap|sys)-\d+_v\d+\.png", f) and f not in used and "-rmap-0" + DIAGRAM_REV not in f:
         os.remove(os.path.join(img_dir, f))
 
 chapters = "\n".join(f"  - {slug(p)}" for p in ["introduction"] + PAGES)

@@ -18,7 +18,7 @@ title: "🎤 音声処理"
 - smabo-webで指定した文字列を発話
 ![smabo-webで指定した文字列をsmaboが発話する画面](/images/smabo/app_speech_say.jpg)
 
-![smabo システム構成図（音声処理 をハイライト）](/images/smabo/audioproc-sys-1_v3.png)
+![smabo システム構成図（音声処理 をハイライト）](/images/smabo/audioproc-sys-1_v4.png)
 
 ## 必要パーツ
 
