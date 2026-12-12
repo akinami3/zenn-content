@@ -5,7 +5,7 @@ title: "🗺️ ナビゲーション"
 ## 概要
 
 :::message
-本ページは「[エンコーダ付移動ロボット](./encmobile)」「[brain-ros](./brainros)」のガイドを実施している前提で話を進めます。
+本ページは「[エンコーダ付移動ロボット](./encmobile)」「[smabo-ros](./smabo-ros)」のガイドを実施している前提で話を進めます。
 :::
 
 本ページでは「ナビゲーション」機能の実装について解説します。
@@ -144,51 +144,42 @@ ESP32-DevKitC（config.esp32-classic.jsonに記載のデフォルト設定の場
 ### 起動手順
 
 :::message
-**スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+**スマホ、PC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
 :::
 
-#### smabo-brain-rosの起動
+#### smabo-appの起動
 
-最初に、PC/SBCからsmabo-brain-rosを起動します。
+最初に、スマホでsmabo-appを起動します。
 
-```bash
-cd ~/smabo-brain-ros
+smabo-appは、smaboの各コンポーネントがつなぐサーバーも兼ねています。smabo-appを起動すると、サーバーも一緒に起動します。
+
+#### smabo-webを開く
+
+smabo-webは、smabo-appが配っています。PCのブラウザから、以下のアドレスにアクセスしてください。
+
+```
+http://smabo-app.local:9090/
 ```
 
-```bash
-docker compose up
-```
+:::message
+**開けなかった場合**
 
-#### smabo-webの起動
+smabo-appの設定画面の「接続」に、smabo-webのアドレス（スマホのIPアドレスを使ったもの）が表示されます。`smabo-app.local`で開けない場合は、こちらのアドレスを使ってください。
+:::
 
-次に、PCからsmabo-webを起動します。
+#### smabo-app <-> smabo-webの接続
 
-```bash
-cd ~/smabo-web
-```
-```bash
-npm run dev
-```
+smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-この状態で、ブラウザから`http://localhost:5173`にアクセスしてください。
+![smabo-web右下の接続表示](/images/smabo/web_app_connected.png)
 
-#### smabo-brain <-> smabo-webの接続
+#### smabo-app <-> esp32の接続
 
-smabo-webアクセス時に、右下に「Brain connected」と表示されればOKです。
+smabo-appの画面上部に「ESP32 接続中」と表示されればOKです。
 
-![smabo-web右下の「Brain connected」表示](/images/smabo/web_brain_connected.png)
+smabo-webからも確認できます。smabo-webの「設定（Config）」タブにて、「WS (smabo-app↔ESP32)」の右側にある「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-#### smabo-brain-ros <-> smabo-webの接続
-
-smabo-webは、Navigationタブの「Start SLAM」「Start Navigation」や、Motion Planタブの「Start Motion Plan」を押したときに、smabo-brain-rosへ自動で接続します。接続後、インジケーターが緑色になればOKです。
-
-![smabo-webのNavigationタブで、smabo-brain-rosに接続した後の緑色のインジケーター](/images/smabo/web_ros_connected.png)
-
-#### smabo-brain <-> esp32の接続
-
-smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にある「Ping」ボタンをクリックし、OKと表示されれば良いです。
-
-![smabo-webからESP32へのWebSocket疎通確認（OK表示）](/images/smabo/esp32_web_ws_ping.png)
+![smabo-webからESP32へのWebSocket疎通確認（OK表示）](/images/smabo/esp32_web_ws_ping_v2.png)
 
 :::message
 **接続できなかった場合**
@@ -198,12 +189,37 @@ smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にあ
 
 #### smabo-web <-> esp32の接続
 
-「Config」タブの「REST (web <-> ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
+「設定（Config）」タブの「REST (web↔ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping.png)
+![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping_v2.png)
+
+#### smabo-rosの起動
+
+PCからsmabo-rosを起動します。`hub_url`には、smabo-appのサーバーのアドレスを指定します。
+
+```bash
+cd ~/smabo-ros
+```
+
+```bash
+docker compose run --rm smabo-ros ros2 launch smabo_bringup bringup.launch.py hub_url:=ws://smabo-app.local:9090/
+```
+
+起動後、smabo-appの画面上部に「外部のプログラム接続中」と表示されればOKです。
+
+#### smabo-ros <-> smabo-webの接続
+
+smabo-webの「ナビゲーション（Navigation）」タブ・「動作計画（Motion Plan）」タブは、smabo-rosに直接つなぎます。
+
+1. タブ内の「ROS のホスト」に、smabo-rosを動かしているPCのアドレス（例：`192.168.1.10:9090`）を入力します。
+2. 「ナビゲーション（Navigation）」タブの「SLAM を開始（Start SLAM）」「ナビゲーションを開始（Start Navigation）」や、「動作計画（Motion Plan）」タブの「Motion Plan を開始（Start Motion Plan）」を押すと、smabo-rosへ自動で接続します。
+
+接続後、インジケーターが緑色になればOKです。
+
+![smabo-webのNavigationタブで、smabo-rosに接続した後の緑色のインジケーター](/images/smabo/web_ros_connected_v2.png)
 <br>
 
-次に、smabo-webの「Config」タブにて
+次に、smabo-webの「設定（Config）」タブにて
 
 - 「dc_drive」と、その中の「encoder」
 - 「lidar」
@@ -214,18 +230,18 @@ smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にあ
 
 SLAMの手順を説明します。
 
-smabo-webの「Navigation/SLAM」タブにて、「Start SLAM」をクリックします。
+smabo-webの「ナビゲーション（Navigation）」タブの「SLAM」にて、「SLAM を開始（Start SLAM）」をクリックします。
 
 ![smabo-webのNavigation/SLAMタブ。「Start SLAM」ボタンを赤枠で囲んだ画面](/images/smabo/nav_slam_start.png)
 <br>
 
-「Drive」タブにて、コントローラーでsmaboを操作して、地図を作成します。
-  - 左右に「Drive」タブと「Navigation」タブを並べると、smaboを操作しながら、地図の作成状況を確認できます。
+「走行（Drive）」タブにて、コントローラーでsmaboを操作して、地図を作成します。
+  - 左右に「走行（Drive）」タブと「ナビゲーション（Navigation）」タブを並べると、smaboを操作しながら、地図の作成状況を確認できます。
 
 ![左側に「Drive」タブ、右側に「Navigation」タブを並べ、Viewに作成途中の地図が表示されている画面](/images/smabo/nav_slam_drive_split.png)
 <br>
 
-地図が完成したら、任意の地図名を入力して「Save」をクリックします。
+地図が完成したら、任意の地図名を入力して「保存（Save）」をクリックします。
 
 ![smabo-webのNavigation/SLAMタブ。地図名の入力欄と「Save」ボタンを赤枠で囲んだ画面](/images/smabo/nav_slam_save.png)
 
@@ -233,12 +249,12 @@ smabo-webの「Navigation/SLAM」タブにて、「Start SLAM」をクリック�
 
 ### ナビゲーション
 
-smabo-webの「Navigation/Navigation」タブにて、先ほど作成したマップを選択し、「Start Navigation」をクリックします。
+smabo-webの「ナビゲーション（Navigation）」タブの「ナビゲーション（Navigation）」にて、先ほど作成したマップを選択し、「ナビゲーションを開始（Start Navigation）」をクリックします。
 
 ![smabo-webのNavigation/Navigationタブ。マップ名の選択欄と「Start Navigation」ボタンを赤枠で囲んだ画面](/images/smabo/nav_nav_start.png)
 <br>
 
-「View」の「Nav2 Goal」ボタンをクリックします。
+「表示（View）」の「Nav2 のゴール（Nav2 Goal）」ボタンをクリックします。
 
 ![smabo-webのNavigationタブ。Viewの「Nav2 Goal」ボタンを赤枠で囲んだ画面](/images/smabo/nav_goal_button.png)
 <br>
@@ -250,7 +266,7 @@ smabo-webの「Navigation/Navigation」タブにて、先ほど作成したマ�
 ![](/images/smabo/nav_goal_web.gif)
 
 :::message
-地図上のsmaboの自己位置がずれた場合は「Pose Estimate」にて、自己位置を補正できます。
+地図上のsmaboの自己位置がずれた場合は「位置の推定（Pose Estimate）」にて、自己位置を補正できます。
 
 ![](/images/smabo/nav_pose_estimate_web.gif)
 :::

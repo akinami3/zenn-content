@@ -24,7 +24,7 @@ smabo の製作ガイド（[smabo のサイト](https://smabo-smartphone-robot.g
 3. 3D の組み立て動画を録画し、GIF にして `images/smabo/asm_<名前>.gif` に置く（作り直した組み立て動画は `asm_<名前>_v2.gif`。Zenn は .md が変わったときにデプロイするので、名前を変えて章も変える）
 
    ```bash
-   python3 tools/record_assembly.py /path/to/rec base smabo_raspi base_bread_board hand hand_joint_range neck neck_joint_range smabo_tt_motor smabo_arm arm_joint_range
+   python3 tools/record_assembly.py /path/to/rec base base_bread_board hand hand_joint_range neck neck_joint_range smabo_tt_motor smabo_arm arm_joint_range
    ```
 
 4. 動画（`astro/public/video/*.mp4`）を GIF にして `images/smabo/` に置く（Zenn の上限 3MB 未満）

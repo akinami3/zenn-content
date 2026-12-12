@@ -5,7 +5,7 @@ title: "🎤 音声処理"
 ## 概要
 
 :::message
-本ページは「[smabo-app](./smabo-app)」のガイドを実施している前提で話を進めます。
+本ページは「[smabo-web](./smabo-web)」のガイドを実施している前提で話を進めます。
 :::
 
 本ページでは「音声処理機能」について解説します。
@@ -18,7 +18,7 @@ title: "🎤 音声処理"
 - smabo-webで指定した文字列を発話
 ![smabo-webで指定した文字列をsmaboが発話する画面](/images/smabo/app_speech_say.jpg)
 
-![smabo システム構成図（音声処理 をハイライト）](/images/smabo/audioproc-sys-1.png)
+![smabo システム構成図（音声処理 をハイライト）](/images/smabo/audioproc-sys-1_v2.png)
 
 ## 必要パーツ
 
@@ -49,48 +49,55 @@ title: "🎤 音声処理"
 ### 起動手順
 
 :::message
-**スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+**スマホ、PC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
 :::
 
-#### smabo-brainの起動
+#### smabo-appの起動
 
-最初に、PC/SBCからsmabo-brainを起動します。
+最初に、スマホでsmabo-appを起動します。
 
-```bash
-cd ~/smabo-brain
+smabo-appは、smaboの各コンポーネントがつなぐサーバーも兼ねています。smabo-appを起動すると、サーバーも一緒に起動します。
+
+#### smabo-webを開く
+
+smabo-webは、smabo-appが配っています。PCのブラウザから、以下のアドレスにアクセスしてください。
+
+```
+http://smabo-app.local:9090/
 ```
 
-```bash
-python3 -m brain
-```
+:::message
+**開けなかった場合**
 
-#### smabo-webの起動
+smabo-appの設定画面の「接続」に、smabo-webのアドレス（スマホのIPアドレスを使ったもの）が表示されます。`smabo-app.local`で開けない場合は、こちらのアドレスを使ってください。
+:::
 
-次に、PCからsmabo-webを起動します。
+#### smabo-app <-> smabo-webの接続
 
-```bash
-cd ~/smabo-web
-```
-```bash
-npm run dev
-```
+smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-この状態で、ブラウザから`http://localhost:5173`にアクセスしてください。
-
-#### smabo-brain <-> smabo-webの接続
-
-smabo-webアクセス時に、右下に「Brain connected」と表示されればOKです。
-
-![smabo-web右下の「Brain connected」表示](/images/smabo/web_brain_connected.png)
-
-#### smabo-appの接続
-
-smabo-appを起動し、しばらくして「Brain connected」と表示されればOKです。
-
-![smabo-appの「Brain connected」表示](/images/smabo/app_brain_connected.png)
+![smabo-web右下の接続表示](/images/smabo/web_app_connected.png)
 <br>
 
-その後、smabo-webの「Face」タブを開いてください。
+その後、smabo-webの「顔（Face）」タブを開いてください。
+
+### smabo-appの設定
+
+smabo-appの画面下にある「音声（Voice）」ボタンをONにしてください。
+
+![smabo-appの画面下の「音声」ボタン](/images/smabo/app_voice_button.png)
+<br>
+
+また、今回はスマホ内部で音声認識した結果を送信するため、smabo-appの「設定（Settings）」画面の「音声（Voice）」で
+- このスマホで認識した文字
+
+を選んでください。
+
+![smabo-appの設定画面の「音声」→「外部に送信するデータ」](/images/smabo/app_settings_speech_text.png)
+
+:::message
+「音声データ」を選ぶと、音声だけを外部（PCなど）に渡して、そちらで音声処理することもできます。
+:::
 
 ### 音声認識
 
@@ -101,17 +108,17 @@ smaboに対して「smabo」と話しかけると、smaboの目が虹色に光�
 ![smabo-appが音声を聞き取っている画面](/images/smabo/app_voice_listening.png)
 <br>
 
-目の色が戻った後に、smabo-webの「Face」タブの「Recognized speech」を確認すると、先ほど話した言葉が表示されます。
+目の色が戻った後に、smabo-webの「顔（Face）」タブの「認識した音声（Recognized speech）」を確認すると、先ほど話した言葉が表示されます。
 
 ![smabo-webに表示されたsmabo-appの音声認識結果](/images/smabo/app_recognized_speech.png)
 
 ### 音声発話
 
-smabo-webの「Face」タブの「Speech / Say」で、任意の文章を入力し、「Say」ボタンをクリックすると入力された音声がスマホから発話されます（発話する言語は、smabo-appの設定画面から変更できます）。
+smabo-webの「顔（Face）」タブの「発話 / Say」で、任意の文章を入力し、「話す（Say）」ボタンをクリックすると入力された音声がスマホから発話されます（発話する言語は、smabo-appの設定画面から変更できます）。
 
 ![smabo-webで指定した文字列をsmaboが発話する画面](/images/smabo/app_speech_say.jpg)
 <br>
 
-なお、「Bubble ON」「Speak ON」ボタンにて発話のON/OFF、吹き出しの有無を設定可能です。
+なお、smabo-appの顔の画面にある「読み上げ（Speak）」「吹き出し（Bubble）」ボタンにて、発話のON/OFF、吹き出しの有無を設定可能です。
 
 ![smabo-appの発話ON/OFFと吹き出し表示の設定](/images/smabo/app_speech_toggle.png)

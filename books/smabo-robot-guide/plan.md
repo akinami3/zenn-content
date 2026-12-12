@@ -5,7 +5,7 @@ title: "📐 動作計画"
 ## 概要
 
 :::message
-本ページは「[ロボットアーム](./arm)」「[brain-ros](./brainros)」のガイドを実施している前提で話を進めます。
+本ページは「[ロボットアーム](./arm)」「[smabo-ros](./smabo-ros)」のガイドを実施している前提で話を進めます。
 :::
 
 本ページでは「動作計画」機能の実装について解説します。
@@ -48,51 +48,42 @@ title: "📐 動作計画"
 ### 起動手順
 
 :::message
-**スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+**スマホ、PC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
 :::
 
-#### smabo-brain-rosの起動
+#### smabo-appの起動
 
-最初に、PC/SBCからsmabo-brain-rosを起動します。
+最初に、スマホでsmabo-appを起動します。
 
-```bash
-cd ~/smabo-brain-ros
+smabo-appは、smaboの各コンポーネントがつなぐサーバーも兼ねています。smabo-appを起動すると、サーバーも一緒に起動します。
+
+#### smabo-webを開く
+
+smabo-webは、smabo-appが配っています。PCのブラウザから、以下のアドレスにアクセスしてください。
+
+```
+http://smabo-app.local:9090/
 ```
 
-```bash
-docker compose up
-```
+:::message
+**開けなかった場合**
 
-#### smabo-webの起動
+smabo-appの設定画面の「接続」に、smabo-webのアドレス（スマホのIPアドレスを使ったもの）が表示されます。`smabo-app.local`で開けない場合は、こちらのアドレスを使ってください。
+:::
 
-次に、PCからsmabo-webを起動します。
+#### smabo-app <-> smabo-webの接続
 
-```bash
-cd ~/smabo-web
-```
-```bash
-npm run dev
-```
+smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-この状態で、ブラウザから`http://localhost:5173`にアクセスしてください。
+![smabo-web右下の接続表示](/images/smabo/web_app_connected.png)
 
-#### smabo-brain <-> smabo-webの接続
+#### smabo-app <-> esp32の接続
 
-smabo-webアクセス時に、右下に「Brain connected」と表示されればOKです。
+smabo-appの画面上部に「ESP32 接続中」と表示されればOKです。
 
-![smabo-web右下の「Brain connected」表示](/images/smabo/web_brain_connected.png)
+smabo-webからも確認できます。smabo-webの「設定（Config）」タブにて、「WS (smabo-app↔ESP32)」の右側にある「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-#### smabo-brain-ros <-> smabo-webの接続
-
-smabo-webは、Navigationタブの「Start SLAM」「Start Navigation」や、Motion Planタブの「Start Motion Plan」を押したときに、smabo-brain-rosへ自動で接続します。接続後、インジケーターが緑色になればOKです。
-
-![smabo-webのNavigationタブで、smabo-brain-rosに接続した後の緑色のインジケーター](/images/smabo/web_ros_connected.png)
-
-#### smabo-brain <-> esp32の接続
-
-smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にある「Ping」ボタンをクリックし、OKと表示されれば良いです。
-
-![smabo-webからESP32へのWebSocket疎通確認（OK表示）](/images/smabo/esp32_web_ws_ping.png)
+![smabo-webからESP32へのWebSocket疎通確認（OK表示）](/images/smabo/esp32_web_ws_ping_v2.png)
 
 :::message
 **接続できなかった場合**
@@ -102,16 +93,41 @@ smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にあ
 
 #### smabo-web <-> esp32の接続
 
-「Config」タブの「REST (web <-> ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
+「設定（Config）」タブの「REST (web↔ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping.png)
+![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping_v2.png)
+
+#### smabo-rosの起動
+
+PCからsmabo-rosを起動します。`hub_url`には、smabo-appのサーバーのアドレスを指定します。
+
+```bash
+cd ~/smabo-ros
+```
+
+```bash
+docker compose run --rm smabo-ros ros2 launch smabo_bringup bringup.launch.py hub_url:=ws://smabo-app.local:9090/
+```
+
+起動後、smabo-appの画面上部に「外部のプログラム接続中」と表示されればOKです。
+
+#### smabo-ros <-> smabo-webの接続
+
+smabo-webの「ナビゲーション（Navigation）」タブ・「動作計画（Motion Plan）」タブは、smabo-rosに直接つなぎます。
+
+1. タブ内の「ROS のホスト」に、smabo-rosを動かしているPCのアドレス（例：`192.168.1.10:9090`）を入力します。
+2. 「ナビゲーション（Navigation）」タブの「SLAM を開始（Start SLAM）」「ナビゲーションを開始（Start Navigation）」や、「動作計画（Motion Plan）」タブの「Motion Plan を開始（Start Motion Plan）」を押すと、smabo-rosへ自動で接続します。
+
+接続後、インジケーターが緑色になればOKです。
+
+![smabo-webのNavigationタブで、smabo-rosに接続した後の緑色のインジケーター](/images/smabo/web_ros_connected_v2.png)
 <br>
 
-次に、smabo-webの「Motion Plan」タブを開いてください。
+次に、smabo-webの「動作計画（Motion Plan）」タブを開いてください。
 
 ### サーボ設定
 
-smabo-webの「Config」タブの「Modes/servos」にて、
+smabo-webの「設定（Config）」タブの「モード（Modes）/サーボ（servos）」にて、
 
 - 「arm_joint_1」「arm_joint_2」「arm_joint_3」「arm_joint_4」を有効化
 - 「mode」を「manual」
@@ -122,7 +138,7 @@ smabo-webの「Config」タブの「Modes/servos」にて、
 
 ### 動作計画モードの起動
 
-最初に「Start Motion Plan」をクリックして、動作計画モードを開始します。
+最初に「Motion Plan を開始（Start Motion Plan）」をクリックして、動作計画モードを開始します。
 
 ![smabo-webのMotion Planタブ。「Start Motion Plan」ボタンを赤枠で囲んだ画面](/images/smabo/plan_start.png)
 
@@ -130,7 +146,7 @@ smabo-webの「Config」タブの「Modes/servos」にて、
 
 ロボットアームを動かしたい姿勢に設定します。
 
-最初に、「Planning group」で動かすグループを選択します。
+最初に、「計画グループ（Planning group）」で動かすグループを選択します。
 
 ここでは、「arm」を選択してください。
 
@@ -147,13 +163,13 @@ arm_joint_1〜3を任意の角度に設定してください。
 
 動作計画のプランと実行を行います。
 
-最初に、「Plan」をクリックすると、ロボットアームが現在姿勢から目標姿勢までに至る動作が計画されます。
+最初に、「計画（Plan）」をクリックすると、ロボットアームが現在姿勢から目標姿勢までに至る動作が計画されます。
 
 ![](/images/smabo/plan_web.gif)
 <br>
 
-そして、「Execute」をクリックすると、実際のsmaboのアームがPlanで計画した内容に従って、動作することを確認できます。
+そして、「実行（Execute）」をクリックすると、実際のsmaboのアームがPlanで計画した内容に従って、動作することを確認できます。
 
-※ 下動画では、「Plan & Execute」ボタンにより、計画と動作を同時に実施しています。
+※ 下動画では、「計画して実行（Plan & Execute）」ボタンにより、計画と動作を同時に実施しています。
 
 ![](/images/smabo/plan_real.gif)

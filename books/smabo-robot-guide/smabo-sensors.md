@@ -5,7 +5,7 @@ title: "📲 スマホのセンサー"
 ## 概要
 
 :::message
-本ページは「[smabo-app](./smabo-app)」のガイドを実施している前提で話を進めます。
+本ページは「[smabo-web](./smabo-web)」のガイドを実施している前提で話を進めます。
 :::
 
 本ページでは「smaboのセンサー」について解説します。
@@ -43,48 +43,37 @@ title: "📲 スマホのセンサー"
 ### 起動手順
 
 :::message
-**スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+**スマホ、PC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
 :::
 
-#### smabo-brainの起動
+#### smabo-appの起動
 
-最初に、PC/SBCからsmabo-brainを起動します。
+最初に、スマホでsmabo-appを起動します。
 
-```bash
-cd ~/smabo-brain
+smabo-appは、smaboの各コンポーネントがつなぐサーバーも兼ねています。smabo-appを起動すると、サーバーも一緒に起動します。
+
+#### smabo-webを開く
+
+smabo-webは、smabo-appが配っています。PCのブラウザから、以下のアドレスにアクセスしてください。
+
+```
+http://smabo-app.local:9090/
 ```
 
-```bash
-python3 -m brain
-```
+:::message
+**開けなかった場合**
 
-#### smabo-webの起動
+smabo-appの設定画面の「接続」に、smabo-webのアドレス（スマホのIPアドレスを使ったもの）が表示されます。`smabo-app.local`で開けない場合は、こちらのアドレスを使ってください。
+:::
 
-次に、PCからsmabo-webを起動します。
+#### smabo-app <-> smabo-webの接続
 
-```bash
-cd ~/smabo-web
-```
-```bash
-npm run dev
-```
+smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-この状態で、ブラウザから`http://localhost:5173`にアクセスしてください。
-
-#### smabo-brain <-> smabo-webの接続
-
-smabo-webアクセス時に、右下に「Brain connected」と表示されればOKです。
-
-![smabo-web右下の「Brain connected」表示](/images/smabo/web_brain_connected.png)
-
-#### smabo-appの接続
-
-smabo-appを起動し、しばらくして「Brain connected」と表示されればOKです。
-
-![smabo-appの「Brain connected」表示](/images/smabo/app_brain_connected.png)
+![smabo-web右下の接続表示](/images/smabo/web_app_connected.png)
 <br>
 
-その後、smabo-webの「Sensors」タブを開いてください。
+その後、smabo-webの「センサー（Sensors）」タブを開いてください。
 
 ### 各種センサーの状態を可視化
 
@@ -93,6 +82,6 @@ smaboの各種センサのON/OFFは左下のボタンで設定できます。
 ![smabo-app左下のセンサーON/OFFボタン](/images/smabo/app_sensor_toggle.png)
 <br>
 
-センサをONにした状態で、smabo-webの「Sensors」タブを確認すると、各種センサの情報を可視化できます。
+センサをONにした状態で、smabo-webの「センサー（Sensors）」タブを確認すると、各種センサの情報を可視化できます。
 
 ![smabo-webで可視化したスマホのセンサー情報](/images/smabo/app_sensor_web.png)

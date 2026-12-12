@@ -142,45 +142,42 @@ SG90のケーブルは、smabo背面右下の隙間から通す形でPCA9685に�
 ### 起動手順
 
 :::message
-**スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+**スマホ、PC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
 :::
 
-#### smabo-brainの起動
+#### smabo-appの起動
 
-最初に、PC/SBCからsmabo-brainを起動します。
+最初に、スマホでsmabo-appを起動します。
 
-```bash
-cd ~/smabo-brain
+smabo-appは、smaboの各コンポーネントがつなぐサーバーも兼ねています。smabo-appを起動すると、サーバーも一緒に起動します。
+
+#### smabo-webを開く
+
+smabo-webは、smabo-appが配っています。PCのブラウザから、以下のアドレスにアクセスしてください。
+
+```
+http://smabo-app.local:9090/
 ```
 
-```bash
-python3 -m brain
-```
+:::message
+**開けなかった場合**
 
-#### smabo-webの起動
+smabo-appの設定画面の「接続」に、smabo-webのアドレス（スマホのIPアドレスを使ったもの）が表示されます。`smabo-app.local`で開けない場合は、こちらのアドレスを使ってください。
+:::
 
-次に、PCからsmabo-webを起動します。
+#### smabo-app <-> smabo-webの接続
 
-```bash
-cd ~/smabo-web
-```
-```bash
-npm run dev
-```
+smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-この状態で、ブラウザから`http://localhost:5173`にアクセスしてください。
+![smabo-web右下の接続表示](/images/smabo/web_app_connected.png)
 
-#### smabo-brain <-> smabo-webの接続
+#### smabo-app <-> esp32の接続
 
-smabo-webアクセス時に、右下に「Brain connected」と表示されればOKです。
+smabo-appの画面上部に「ESP32 接続中」と表示されればOKです。
 
-![smabo-web右下の「Brain connected」表示](/images/smabo/web_brain_connected.png)
+smabo-webからも確認できます。smabo-webの「設定（Config）」タブにて、「WS (smabo-app↔ESP32)」の右側にある「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-#### smabo-brain <-> esp32の接続
-
-smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にある「Ping」ボタンをクリックし、OKと表示されれば良いです。
-
-![smabo-webからESP32へのWebSocket疎通確認（OK表示）](/images/smabo/esp32_web_ws_ping.png)
+![smabo-webからESP32へのWebSocket疎通確認（OK表示）](/images/smabo/esp32_web_ws_ping_v2.png)
 
 :::message
 **接続できなかった場合**
@@ -190,16 +187,16 @@ smabo-webの「Config」タブにて、「WS (brain <-> ESP32)」の右側にあ
 
 #### smabo-web <-> esp32の接続
 
-「Config」タブの「REST (web <-> ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
+「設定（Config）」タブの「REST (web↔ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping.png)
+![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping_v2.png)
 <br>
 
-その後、smabo-webの「Config」タブを開いてください。
+その後、smabo-webの「設定（Config）」タブを開いてください。
 
 ### サーボ設定
 
-smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設定を変更可能です。
+smabo-webの「設定（Config）」タブの「モード（Modes）/サーボ（servos）」にて、各サーボの設定を変更可能です。
 
 最初に、「ハンドの左右のサーボモータは反対方向についている」ため、回転方向を合わせるために、
 - 「right_hand」のみ「inverse」を有効
@@ -220,7 +217,7 @@ smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設�
 
 コントローラー制御の手順を説明します。
 
-「Config」タブの「Modes/servos」にて、left_hand, right_handの
+「設定（Config）」タブの「モード（Modes）/サーボ（servos）」にて、left_hand, right_handの
 
 - 「mode」を「manual」
 
@@ -229,7 +226,7 @@ smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設�
 ![ハンドのサーボのmodeをmanualに設定](/images/smabo/hand_mode_manual.png)
 <br>
 
-「Servo」タブで各サーボの角度を変更すると、それに合わせて左右の腕が動作します。
+「サーボ（Servo）」タブで各サーボの角度を変更すると、それに合わせて左右の腕が動作します。
 
 ![](/images/smabo/smabo_hand_manual.gif)
 
@@ -237,7 +234,7 @@ smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設�
 
 ランダム制御の手順を説明します。
 
-「Config」タブの「Modes/servos」にて、left_hand, right_handの
+「設定（Config）」タブの「モード（Modes）/サーボ（servos）」にて、left_hand, right_handの
 
 - 「mode」を「random」
 - 「group」を「hands」
@@ -253,7 +250,7 @@ smabo-webの「Config」タブの「Modes/servos」にて、各サーボの設�
 
 逆に、左右のハンドを異なるタイミングでランダムに動かしたい場合は、left_hand, right_handそれぞれが別のrandom_groupに属するように設定してください。
 
-なお、新規のrandom_groupは「Add Random group」をクリックすると、追加できます。
+なお、新規のrandom_groupは「+ ランダムのグループを追加（+ Add Random group）」をクリックすると、追加できます。
 
 ![smabo-webの「Add Random group」でランダム動作グループを追加](/images/smabo/hand_add_random_group.png)
 :::

@@ -5,7 +5,7 @@ title: "😊 smaboの顔"
 ## 概要
 
 :::message
-本ページは「[smabo-app](./smabo-app)」のガイドを実施している前提で話を進めます。
+本ページは「[smabo-web](./smabo-web)」のガイドを実施している前提で話を進めます。
 :::
 
 本ページでは「smaboの顔機能」について解説します。
@@ -47,52 +47,41 @@ title: "😊 smaboの顔"
 ### 起動手順
 
 :::message
-**スマホ、PC、SBC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
+**スマホ、PC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。**
 :::
 
-#### smabo-brainの起動
+#### smabo-appの起動
 
-最初に、PC/SBCからsmabo-brainを起動します。
+最初に、スマホでsmabo-appを起動します。
 
-```bash
-cd ~/smabo-brain
+smabo-appは、smaboの各コンポーネントがつなぐサーバーも兼ねています。smabo-appを起動すると、サーバーも一緒に起動します。
+
+#### smabo-webを開く
+
+smabo-webは、smabo-appが配っています。PCのブラウザから、以下のアドレスにアクセスしてください。
+
+```
+http://smabo-app.local:9090/
 ```
 
-```bash
-python3 -m brain
-```
+:::message
+**開けなかった場合**
 
-#### smabo-webの起動
+smabo-appの設定画面の「接続」に、smabo-webのアドレス（スマホのIPアドレスを使ったもの）が表示されます。`smabo-app.local`で開けない場合は、こちらのアドレスを使ってください。
+:::
 
-次に、PCからsmabo-webを起動します。
+#### smabo-app <-> smabo-webの接続
 
-```bash
-cd ~/smabo-web
-```
-```bash
-npm run dev
-```
+smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-この状態で、ブラウザから`http://localhost:5173`にアクセスしてください。
-
-#### smabo-brain <-> smabo-webの接続
-
-smabo-webアクセス時に、右下に「Brain connected」と表示されればOKです。
-
-![smabo-web右下の「Brain connected」表示](/images/smabo/web_brain_connected.png)
-
-#### smabo-appの接続
-
-smabo-appを起動し、しばらくして「Brain connected」と表示されればOKです。
-
-![smabo-appの「Brain connected」表示](/images/smabo/app_brain_connected.png)
+![smabo-web右下の接続表示](/images/smabo/web_app_connected.png)
 <br>
 
-その後、smabo-webの「Face」タブを開いてください。
+その後、smabo-webの「顔（Face）」タブを開いてください。
 
 ### smaboの顔のカスタマイズ
 
-smaboの顔は、「Face Settings」から設定を変更できます。
+smaboの顔は、「顔の設定（Face settings）」から設定を変更できます。
 
 ![smabo-appの「Face Settings」ボタン](/images/smabo/app_face_settings_button.png)
 <br>
@@ -103,17 +92,17 @@ smaboの顔は、「Face Settings」から設定を変更できます。
 
 ### smaboの表情の変更
 
-smabo-webの「Face」タブの「Expression」で表情の名前（smabo-appのFace settingsで付けた名前）を入力して「Set」をクリックするか、表情名のボタンをクリックすると、smaboの目の種類が変化します。名前の大文字・小文字は区別しません。
+smabo-webの「顔（Face）」タブの「表情（Expression）」で表情の名前（smabo-appの「顔の設定（Face settings）」で付けた名前）を入力して「設定（Set）」をクリックするか、表情名のボタンをクリックすると、smaboの目の種類が変化します。名前の大文字・小文字は区別しません。
 
 ![](/images/smabo/eye_change.gif)
 
 ### smaboの目をコントローラーで動かす
 
-smaboの目はデフォルトでは、ランダムに動きますが、モードを「Follow」に変更すると、外部からの通信により自由に動かすことができます。
+smaboの目はデフォルトでは、ランダムに動きますが、モードを「追従（Follow）」に変更すると、外部からの通信により自由に動かすことができます。
 
 ![smabo-appの顔のモードを「Follow」に設定](/images/smabo/app_eye_follow_mode.png)
 <br>
 
-例えば、smabo-webの「Face」タブの「Gaze control」でコントローラを操作すると、それに合わせて目が動くことが確認できます。
+例えば、smabo-webの「顔（Face）」タブの「視線の操作（Gaze control）」でコントローラを操作すると、それに合わせて目が動くことが確認できます。
 
 ![](/images/smabo/eye_control_manual.gif)

@@ -35,7 +35,7 @@ smabo（スマボ）は、手のひらサイズのスマホロボット（スマ
 この本は、以下のロードマップの順番に、smabo の作り方を解説します。
 上から順に進めていき、下の段の機能は、つながっている上の段の章を終えてから進めてください。
 
-![smabo 製作ガイドのロードマップ図](/images/smabo/roadmap-all.png =400x)
+![smabo 製作ガイドのロードマップ図](/images/smabo/roadmap-all_v2.png =400x)
 
 ## リポジトリ
 
@@ -43,12 +43,11 @@ smabo のソースコードと3Dモデルは、GitHub の [smabo-smartphone-robo
 
 | リポジトリ | 内容 |
 |---|---|
-| [smabo-brain](https://github.com/smabo-smartphone-robot/smabo-brain) | 中継・処理サーバ |
+| [smabo-app](https://github.com/smabo-smartphone-robot/smabo-app) | スマホアプリ（サーバー・顔・センサー・音声・画像処理） |
 | [smabo-web](https://github.com/smabo-smartphone-robot/smabo-web) | 操作・可視化 web アプリ |
-| [smabo-app](https://github.com/smabo-smartphone-robot/smabo-app) | スマホアプリ（顔・センサー・音声） |
 | [smabo-esp32](https://github.com/smabo-smartphone-robot/smabo-esp32) | ESP32 ファームウェア |
 | [smabo-hardware](https://github.com/smabo-smartphone-robot/smabo-hardware) | 3Dモデルと組み立て手順 |
-| [smabo-brain-ros](https://github.com/smabo-smartphone-robot/smabo-brain-ros) | ROS 2 版（ナビゲーション・動作計画） |
+| [smabo-ros](https://github.com/smabo-smartphone-robot/smabo-ros) | ROS 2 版（ナビゲーション・動作計画） |
 | [smabo-sim](https://github.com/smabo-smartphone-robot/smabo-sim) | シミュレータ |
 | [smabo-protocol](https://github.com/smabo-smartphone-robot/smabo-protocol) | プロトコル定義（各リポジトリの写しを生成） |
 | [smabo-smartphone-robot.github.io](https://github.com/smabo-smartphone-robot/smabo-smartphone-robot.github.io) | 公式サイト（製作ガイド・設計書） |

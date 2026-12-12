@@ -12,9 +12,8 @@ published: true
 price: 0
 chapters:
   - introduction
-  - smabo-brain
-  - smabo-web
   - smabo-app
+  - smabo-web
   - smabo-face
   - smabo-sensors
   - audioproc
@@ -26,6 +25,6 @@ chapters:
   - mobile
   - arm
   - encmobile
-  - brainros
+  - smabo-ros
   - nav
   - plan
