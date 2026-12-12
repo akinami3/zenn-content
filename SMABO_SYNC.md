@@ -14,11 +14,11 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | 先の画像 | このリポジトリの `images/smabo/` |
 
 - 英語のガイド（`astro/src/content/docs/en/`）は本に入れていません。
-- 今の本は、サイトのコミット `79c4c3e`（main、2026-12-12。PR #12 のマージ）から作りました。システム構成図を描き直し（図は `_v3`）、起動手順に外部端末（smabo-ros）の接続確認を足した版です。
+- 今の本は、サイトのコミット `c5ac4db`（main、2026-12-12。PR #13 のマージ）から作りました。システム構成図を描き直し（図は `_v3`）、起動手順に外部端末（smabo-ros）の接続確認を足した版に、smabo-ros の内部の図の `odom_node` のラベル変更（図は `smabo-ros-sys-2_v4.png`）を入れた版です。
   サイトの変更を調べるときは、次のコマンドで、本を作ってから何が変わったかを見られます。
 
   ```bash
-  git -C <サイトのリポジトリ> diff 79c4c3e origin/main -- astro/src/content/docs/guides astro/src/content/docs/index.md astro/public astro/astro.config.mjs
+  git -C <サイトのリポジトリ> diff c5ac4db origin/main -- astro/src/content/docs/guides astro/src/content/docs/index.md astro/public astro/astro.config.mjs
   ```
 
   本を作り直したら、この節のコミット番号を新しいものに書き換えてください。
@@ -60,7 +60,7 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | frontmatter の `title` | 先頭に、サイドバーと同じ絵文字を付ける（`astro.config.mjs` の `label` から読む） | |
 | frontmatter の `description` | 本には入れない | 章は「概要」から始めるため（下の「章の構成」） |
 | `「<a href="/guides/startup/" data-steps="…">こちらの起動手順</a>」の内容を実行してください。` | `startup.md` の最初の文と、`data-steps` に並んだ節を `####` の見出しで書き出す | Zenn にポップアップがないため |
-| ロードマップ（`<div class="rmap-wrap">`）、構成図（`<div class="sys-wrap">`） | サイトで描いた PNG（`<ページ>-rmap-<番号>_v3.png`、`<ページ>-sys-<番号>_v3.png`）。ロードマップは `=400x` で幅を絞る。`_v3` は `convert.py` の `DIAGRAM_REV` | JavaScript で描く図は Zenn で動かないため |
+| ロードマップ（`<div class="rmap-wrap">`）、構成図（`<div class="sys-wrap">`） | サイトで描いた PNG（`<ページ>-rmap-<番号>_v3.png`、`<ページ>-sys-<番号>_v3.png`）。ロードマップは `=400x` で幅を絞る。`_v3` は `convert.py` の `DIAGRAM_REV`。そのあと描き直した図だけは `DIAGRAM_REVISED` の名前（今は `smabo-ros-sys-2_v4.png`） | JavaScript で描く図は Zenn で動かないため |
 | 3D の組み立てビューア（`<iframe … assembly_movie/<名前>.html>`） | 録画した GIF（`asm_<名前>_v2.gif`、なければ `asm_<名前>.gif`） | iframe が使えないため |
 | `<video … /video/<名前>.mp4>` | `<名前>.gif` | 動画が埋め込めないため |
 | `<img src="…" width="N">` | `![](/images/smabo/<ファイル名> =Nx)` | |
@@ -186,3 +186,4 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 - 本は `published: true`（公開）です。GitHub 連携では、プッシュのたびに `config.yaml` の値で公開・非公開が決まります。Zenn の画面で公開にしても、`false` のままプッシュすると非公開に戻るためです。非公開に戻すときは `convert.py` を `false` にして作り直します。
 - Zenn のユーザー名はわかっていません（`zenn.dev/akinami3` は 404 でした）。そのため、章どうしのリンクは相対リンク（`./<章>`）にしています。zenn.dev の上で相対リンクが動くかは、まだ確かめていません。
 - Zenn の画像は 1 つ 3MB までです。`to_gif.py` は 2.9MB 未満になるまで、幅・フレーム数・色数を下げます。
+- 図を作り直すと、変えていない図も、点線のアニメーションの位置がずれてファイルの中身が少し変わります。図を1つだけ変えたときは、その図を `DIAGRAM_REVISED` で新しい名前にし、ほかの図は `git checkout` で元に戻してください（Zenn と Qiita で画像を出し直さずに済みます）。

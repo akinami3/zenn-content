@@ -79,12 +79,15 @@ REVISED = {"/fritzing/png/arm.png": "_v2", "/fritzing/png/esp32_battery_box.png"
 # the server in smabo-app), and Zenn may keep serving an image replaced under the same name. Bump it
 # when the site's diagrams change again.
 DIAGRAM_REV = "_v3"
+# diagrams redrawn since, with their own suffix (the others are unchanged; re-rendering only moves the
+# dashed lines' animation). smabo-ros-sys-2: odom_node's label (smabo-app computes the odometry).
+DIAGRAM_REVISED = {"smabo-ros-sys-2.png": "_v4"}
 
 
 def diagram(name):
-    """a rendered diagram's name in the book: <page>-<kind>-<n>.png -> <page>-<kind>-<n>_v2.png"""
+    """a rendered diagram's name in the book: <page>-<kind>-<n>.png -> <page>-<kind>-<n>_v3.png"""
     stem, ext = os.path.splitext(name)
-    return stem + DIAGRAM_REV + ext
+    return stem + DIAGRAM_REVISED.get(name, DIAGRAM_REV) + ext
 
 
 def copy_image(src_rel, name=None):
