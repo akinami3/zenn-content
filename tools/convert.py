@@ -78,7 +78,7 @@ REVISED = {"/fritzing/png/arm.png": "_v2", "/fritzing/png/esp32_battery_box.png"
 # the rendered diagrams (tools/render.py) get this suffix in the book: the site redrew them (protocol 2,
 # the server in smabo-app), and Zenn may keep serving an image replaced under the same name. Bump it
 # when the site's diagrams change again.
-DIAGRAM_REV = "_v2"
+DIAGRAM_REV = "_v3"
 
 
 def diagram(name):
