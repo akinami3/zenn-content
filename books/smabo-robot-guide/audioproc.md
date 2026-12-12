@@ -18,7 +18,7 @@ title: "🎤 音声処理"
 - smabo-webで指定した文字列を発話
 ![smabo-webで指定した文字列をsmaboが発話する画面](/images/smabo/app_speech_say.jpg)
 
-![smabo システム構成図（音声処理 をハイライト）](/images/smabo/audioproc-sys-1_v2.png)
+![smabo システム構成図（音声処理 をハイライト）](/images/smabo/audioproc-sys-1_v3.png)
 
 ## 必要パーツ
 
@@ -54,25 +54,17 @@ title: "🎤 音声処理"
 
 #### smabo-appの起動
 
-最初に、スマホでsmabo-appを起動します。
-
-smabo-appは、smaboの各コンポーネントがつなぐサーバーも兼ねています。smabo-appを起動すると、サーバーも一緒に起動します。
+スマホでsmabo-appを起動します。
 
 #### smabo-webを開く
 
-smabo-webは、smabo-appが配っています。PCのブラウザから、以下のアドレスにアクセスしてください。
+PCなどのブラウザから、以下のアドレスにアクセスしてください。
 
 ```
 http://smabo-app.local:9090/
 ```
 
-:::message
-**開けなかった場合**
-
-smabo-appの設定画面の「接続」に、smabo-webのアドレス（スマホのIPアドレスを使ったもの）が表示されます。`smabo-app.local`で開けない場合は、こちらのアドレスを使ってください。
-:::
-
-#### smabo-app <-> smabo-webの接続
+#### smabo-app <-> smabo-webの接続確認
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 

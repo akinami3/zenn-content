@@ -15,7 +15,7 @@ smabo-esp32は
 
 の役割を担います。
 
-![smabo システム構成図（smabo-esp32 をハイライト）](/images/smabo/smabo-esp32-sys-1_v2.png)
+![smabo システム構成図（smabo-esp32 をハイライト）](/images/smabo/smabo-esp32-sys-1_v3.png)
 
 ## 必要パーツ
 
@@ -246,45 +246,29 @@ WiFiの周波数には2.4GHzと、5GHzの2種類がありますが、
 
 #### smabo-appの起動
 
-最初に、スマホでsmabo-appを起動します。
-
-smabo-appは、smaboの各コンポーネントがつなぐサーバーも兼ねています。smabo-appを起動すると、サーバーも一緒に起動します。
+スマホでsmabo-appを起動します。
 
 #### smabo-webを開く
 
-smabo-webは、smabo-appが配っています。PCのブラウザから、以下のアドレスにアクセスしてください。
+PCなどのブラウザから、以下のアドレスにアクセスしてください。
 
 ```
 http://smabo-app.local:9090/
 ```
 
-:::message
-**開けなかった場合**
-
-smabo-appの設定画面の「接続」に、smabo-webのアドレス（スマホのIPアドレスを使ったもの）が表示されます。`smabo-app.local`で開けない場合は、こちらのアドレスを使ってください。
-:::
-
-#### smabo-app <-> smabo-webの接続
+#### smabo-app <-> smabo-webの接続確認
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
 ![smabo-web右下の接続表示](/images/smabo/web_app_connected.png)
 
-#### smabo-app <-> esp32の接続
+#### smabo-app <-> esp32の接続確認
 
 smabo-appの画面上部に「ESP32 接続中」と表示されればOKです。
 
-smabo-webからも確認できます。smabo-webの「設定（Config）」タブにて、「WS (smabo-app↔ESP32)」の右側にある「Ping」ボタンをクリックし、OKと表示されれば良いです。
+![smabo-appの画面上部の「ESP32 接続中」表示](/images/smabo/app_esp32_connected.png)
 
-![smabo-webからESP32へのWebSocket疎通確認（OK表示）](/images/smabo/esp32_web_ws_ping_v2.png)
-
-:::message
-**接続できなかった場合**
-
-上記手順で通信の疎通が失敗した場合は、`config.json`のWiFiの設定を確認してください。もし、間違っている箇所があった場合、修正した後esp32に再書き込みしてください。
-:::
-
-#### smabo-web <-> esp32の接続
+#### smabo-web <-> esp32の接続確認
 
 「設定（Config）」タブの「REST (web↔ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
