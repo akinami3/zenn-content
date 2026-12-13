@@ -62,6 +62,16 @@ PCなどのブラウザから、以下のアドレスにアクセスしてくだ
 http://smabo-app.local:9090/
 ```
 
+### smabo-appから直接開く
+
+smabo-webは、smabo-appの「smabo-webを開く」ボタンからも開くことが可能です。
+
+![smabo-appの設定画面の「smabo-webを開く」ボタン](/images/smabo/app_open_web.png)
+
+:::message
+smabo-appは、バックグラウンド動作に対応していませんが、「smabo-webを開く」ボタン経由で開いた場合は、smabo-app上でsmabo-webを開くことになるため、通信状態は維持されます。
+:::
+
 #### smabo-app <-> smabo-webの接続確認
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。

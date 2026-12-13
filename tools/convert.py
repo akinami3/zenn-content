@@ -72,7 +72,9 @@ REVISED = {"/fritzing/png/arm.png": "_v2", "/fritzing/png/esp32_battery_box.png"
            "/fritzing/png/hand.png": "_v2", "/fritzing/png/neck.png": "_v2",
            "/fritzing/png/tt_motor.png": "_v2", "/images/esp32_breadboard_power_rails.png": "_v2",
            "/images/esp32_web_rest_ping.png": "_v2", "/images/esp32_web_ws_ping.png": "_v2",
-           "/images/web_ros_connected.png": "_v2"}
+           "/images/web_ros_connected.png": "_v2",
+           # smabo-app 0.3.2: the send settings are shown from smabo-web's Config tab
+           "/images/app_settings_speech_text.png": "_v2", "/images/app_settings_vision_results.png": "_v2"}
 
 
 # the rendered diagrams (tools/render.py) get this suffix in the book: the site redrew them (protocol 2,
@@ -85,6 +87,8 @@ DIAGRAM_REVISED = {"smabo-ros-sys-2.png": "_v4"}
 # the system diagram on each page (<page>-sys-<n>, all but smabo-ros's inside view above): redrawn with
 # smabo-ros as an extension joined to the smabo body frame
 SYSMAP_REV = "_v4"
+# the roadmaps (<page>-rmap-<n>, roadmap-all): split into 基礎 / 変形 / 機能拡張, smabo-ros moved down
+RMAP_REV = "_v4"
 
 
 def diagram(name):
@@ -92,7 +96,11 @@ def diagram(name):
     stem, ext = os.path.splitext(name)
     if name in DIAGRAM_REVISED:
         return stem + DIAGRAM_REVISED[name] + ext
-    return stem + (SYSMAP_REV if "-sys-" in name else DIAGRAM_REV) + ext
+    if "-sys-" in name:
+        return stem + SYSMAP_REV + ext
+    if "-rmap-" in name or name == "roadmap-all.png":
+        return stem + RMAP_REV + ext
+    return stem + DIAGRAM_REV + ext
 
 
 def copy_image(src_rel, name=None):
@@ -299,7 +307,7 @@ restructure(["introduction"] + PAGES)
 # copies, keeping each page-top roadmap (<page>-rmap-0), which the Qiita series (qiita-content) uses
 used = "".join(open(os.path.join(book_dir, slug(p) + ".md")).read() for p in ["introduction"] + PAGES)
 for f in os.listdir(img_dir):
-    if re.fullmatch(r"[\w-]+-(?:rmap|sys)-\d+_v\d+\.png", f) and f not in used and "-rmap-0" + DIAGRAM_REV not in f:
+    if re.fullmatch(r"[\w-]+-(?:rmap|sys)-\d+_v\d+\.png", f) and f not in used and "-rmap-0" + RMAP_REV not in f:
         os.remove(os.path.join(img_dir, f))
 
 chapters = "\n".join(f"  - {slug(p)}" for p in ["introduction"] + PAGES)
