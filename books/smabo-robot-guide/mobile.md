@@ -174,6 +174,16 @@ PCなどのブラウザから、以下のアドレスにアクセスしてくだ
 http://smabo-app.local:9090/
 ```
 
+### smabo-appから直接開く
+
+smabo-webは、smabo-appの「smabo-webを開く」ボタンからも開くことが可能です。
+
+![smabo-appの設定画面の「smabo-webを開く」ボタン](/images/smabo/app_open_web.png)
+
+:::message
+smabo-appは、バックグラウンド動作に対応していませんが、「smabo-webを開く」ボタン経由で開いた場合は、smabo-app上でsmabo-webを開くことになるため、通信状態は維持されます。
+:::
+
 #### smabo-app <-> smabo-webの接続確認
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
@@ -188,7 +198,7 @@ smabo-appの画面上部に「ESP32 接続中」と表示されればOKです。
 
 #### smabo-web <-> esp32の接続確認
 
-「設定（Config）」タブの「REST (web↔ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
+「設定（Config）」タブの「ESP32 (smabo-esp32)」→「ESP32 の接続確認」で、「REST (web↔ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
 ![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping_v2.png)
 <br>
@@ -226,12 +236,12 @@ smabo-appの画面下にある「カメラ（Camera）」ボタンをONにして
 ![smabo-appの画面下の「カメラ」ボタン](/images/smabo/app_camera_button.png)
 <br>
 
-今回はスマホの中で画像処理して、その結果を渡すので、smabo-appの「設定（Settings）」画面の「カメラ（Camera）」で
+今回はスマホの中で画像処理して、その結果を渡すので、smabo-webの「設定（Config）」タブの「スマホ (smabo-app)」→「カメラ」で
 - 画像処理の結果 (/vision/\*)
 
-をONにしてください。
+をONにしてください（初期設定ではONになっています）。
 
-![smabo-appの設定画面の「カメラ」→「外部に送信するデータ」](/images/smabo/app_settings_vision_results.png)
+![smabo-webの設定タブの「スマホ (smabo-app)」→「カメラ」→「送信するデータ」](/images/smabo/app_settings_vision_results_v2.png)
 
 :::message
 「映像 (WebRTC)」をONにすると、映像を外部（PCなど）に送信して、そちらで画像処理することもできます。
