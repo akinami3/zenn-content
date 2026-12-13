@@ -76,10 +76,10 @@ REVISED = {"/fritzing/png/arm.png": "_v2", "/fritzing/png/esp32_battery_box.png"
            # smabo-app 0.3.2: the send settings are shown from smabo-web's Config tab
            "/images/app_settings_speech_text.png": "_v2", "/images/app_settings_vision_results.png": "_v2",
            # smabo-ros's control screen: retaken in the simulator, and the outside-device list
-           "/images/nav_slam_start.png": "_v2", "/images/nav_slam_drive_split.png": "_v2",
-           "/images/nav_slam_save.png": "_v2", "/images/nav_nav_start.png": "_v2",
-           "/images/nav_goal_button.png": "_v2", "/images/plan_start.png": "_v2",
-           "/images/plan_group_arm.png": "_v2", "/images/plan_goal_joints.png": "_v2",
+           "/images/nav_slam_start.png": "_v3", "/images/nav_slam_drive_split.png": "_v3",
+           "/images/nav_slam_save.png": "_v3", "/images/nav_nav_start.png": "_v3",
+           "/images/nav_goal_button.png": "_v3", "/images/plan_start.png": "_v3",
+           "/images/plan_group_arm.png": "_v3", "/images/plan_goal_joints.png": "_v3",
            "/images/plan_servo_settings.png": "_v2", "/images/web_ext_connected.png": "_v2"}
 
 

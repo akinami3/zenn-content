@@ -14,11 +14,11 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | 先の画像 | このリポジトリの `images/smabo/` |
 
 - 英語のガイド（`astro/src/content/docs/en/`）は本に入れていません。
-- 今の本は、サイトのコミット `b6e987a`（ブランチ `feat/ext-ui`、PR #20、2026-12-14）から作りました。ナビゲーション・動作計画を smabo-ros の操作画面（`http://localhost:9091/`）で行う形、起動手順の「smabo-rosの操作画面を開く」と外部端末の接続確認、シミュレータで撮り直したスクリーンショット（本では `_v2`）、smabo-web ⇄ smabo-ros を消して smabo-ros を smabo本体の左下に移したシステム構成図（図は `_v5`）を入れた版です。その前の版は、サイトのコミット `2b9a1ad`（ブランチ `docs/roadmap-requirements`、2026-12-13）から作りました。main の `1fd8e03`（PR #15 のマージ）に、PR #16（設定を smabo-web の「スマホ (smabo-app)」で変える書き方、「smabo-appから直接開く」、ESP32 の接続確認の場所）と、ロードマップを「基礎」「変形」「機能拡張」の段に分けた変更（図は `_v4`）を足したものです。それより前の版は、システム構成図を描き直し（図は `_v3`）、起動手順に外部端末（smabo-ros）の接続確認を足した版に、smabo-ros の内部の図の `odom_node` のラベル変更（図は `smabo-ros-sys-2_v4.png`）と、各ページのシステム構成図で smabo-ros を smabo本体につながった「機能拡張」の枠に入れた変更（図は `<ページ>-sys-<番号>_v4.png`）を入れた版でした。
+- 今の本は、サイトのコミット `e578fb1`（ブランチ `feat/split-containers`、PR #21、2026-12-14）から作りました。smabo-ros を core・nav・plan のコンテナに分けた形（起動は `SMABO_HUB_URL=… docker compose up`、ナビゲーションは「Nav2 を開始」、動作計画は「MoveIt を開始」から始める）と、撮り直したスクリーンショット（本では `_v3`）を入れた版です。その前の版は、サイトのコミット `b6e987a`（ブランチ `feat/ext-ui`、PR #20、2026-12-14）から作りました。ナビゲーション・動作計画を smabo-ros の操作画面（`http://localhost:9091/`）で行う形、起動手順の「smabo-rosの操作画面を開く」と外部端末の接続確認、シミュレータで撮り直したスクリーンショット（本では `_v2`）、smabo-web ⇄ smabo-ros を消して smabo-ros を smabo本体の左下に移したシステム構成図（図は `_v5`）を入れた版です。その前の版は、サイトのコミット `2b9a1ad`（ブランチ `docs/roadmap-requirements`、2026-12-13）から作りました。main の `1fd8e03`（PR #15 のマージ）に、PR #16（設定を smabo-web の「スマホ (smabo-app)」で変える書き方、「smabo-appから直接開く」、ESP32 の接続確認の場所）と、ロードマップを「基礎」「変形」「機能拡張」の段に分けた変更（図は `_v4`）を足したものです。それより前の版は、システム構成図を描き直し（図は `_v3`）、起動手順に外部端末（smabo-ros）の接続確認を足した版に、smabo-ros の内部の図の `odom_node` のラベル変更（図は `smabo-ros-sys-2_v4.png`）と、各ページのシステム構成図で smabo-ros を smabo本体につながった「機能拡張」の枠に入れた変更（図は `<ページ>-sys-<番号>_v4.png`）を入れた版でした。
   サイトの変更を調べるときは、次のコマンドで、本を作ってから何が変わったかを見られます。
 
   ```bash
-  git -C <サイトのリポジトリ> diff b6e987a origin/main -- astro/src/content/docs/guides astro/src/content/docs/index.md astro/public astro/astro.config.mjs
+  git -C <サイトのリポジトリ> diff e578fb1 origin/main -- astro/src/content/docs/guides astro/src/content/docs/index.md astro/public astro/astro.config.mjs
   ```
 
   本を作り直したら、この節のコミット番号を新しいものに書き換えてください。
