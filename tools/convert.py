@@ -74,7 +74,13 @@ REVISED = {"/fritzing/png/arm.png": "_v2", "/fritzing/png/esp32_battery_box.png"
            "/images/esp32_web_rest_ping.png": "_v2", "/images/esp32_web_ws_ping.png": "_v2",
            "/images/web_ros_connected.png": "_v2",
            # smabo-app 0.3.2: the send settings are shown from smabo-web's Config tab
-           "/images/app_settings_speech_text.png": "_v2", "/images/app_settings_vision_results.png": "_v2"}
+           "/images/app_settings_speech_text.png": "_v2", "/images/app_settings_vision_results.png": "_v2",
+           # smabo-ros's control screen: retaken in the simulator, and the outside-device list
+           "/images/nav_slam_start.png": "_v2", "/images/nav_slam_drive_split.png": "_v2",
+           "/images/nav_slam_save.png": "_v2", "/images/nav_nav_start.png": "_v2",
+           "/images/nav_goal_button.png": "_v2", "/images/plan_start.png": "_v2",
+           "/images/plan_group_arm.png": "_v2", "/images/plan_goal_joints.png": "_v2",
+           "/images/plan_servo_settings.png": "_v2", "/images/web_ext_connected.png": "_v2"}
 
 
 # the rendered diagrams (tools/render.py) get this suffix in the book: the site redrew them (protocol 2,
@@ -83,10 +89,10 @@ REVISED = {"/fritzing/png/arm.png": "_v2", "/fritzing/png/esp32_battery_box.png"
 DIAGRAM_REV = "_v3"
 # diagrams redrawn since, with their own suffix (the others are unchanged; re-rendering only moves the
 # dashed lines' animation). smabo-ros-sys-2: odom_node's label (smabo-app computes the odometry).
-DIAGRAM_REVISED = {"smabo-ros-sys-2.png": "_v4"}
+DIAGRAM_REVISED = {"smabo-ros-sys-2.png": "_v5"}
 # the system diagram on each page (<page>-sys-<n>, all but smabo-ros's inside view above): redrawn with
 # smabo-ros as an extension joined to the smabo body frame
-SYSMAP_REV = "_v4"
+SYSMAP_REV = "_v5"
 # the roadmaps (<page>-rmap-<n>, roadmap-all): split into 基礎 / 変形 / 機能拡張, smabo-ros moved down
 RMAP_REV = "_v4"
 
