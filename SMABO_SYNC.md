@@ -14,11 +14,11 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | 先の画像 | このリポジトリの `images/smabo/` |
 
 - 英語のガイド（`astro/src/content/docs/en/`）は本に入れていません。
-- 今の本は、サイトのコミット `2b9a1ad`（ブランチ `docs/roadmap-requirements`、2026-12-13）から作りました。main の `1fd8e03`（PR #15 のマージ）に、PR #16（設定を smabo-web の「スマホ (smabo-app)」で変える書き方、「smabo-appから直接開く」、ESP32 の接続確認の場所）と、ロードマップを「基礎」「変形」「機能拡張」の段に分けた変更（図は `_v4`）を足したものです。それより前の版は、システム構成図を描き直し（図は `_v3`）、起動手順に外部端末（smabo-ros）の接続確認を足した版に、smabo-ros の内部の図の `odom_node` のラベル変更（図は `smabo-ros-sys-2_v4.png`）と、各ページのシステム構成図で smabo-ros を smabo本体につながった「機能拡張」の枠に入れた変更（図は `<ページ>-sys-<番号>_v4.png`）を入れた版でした。
+- 今の本は、サイトのコミット `b6e987a`（ブランチ `feat/ext-ui`、PR #20、2026-12-14）から作りました。ナビゲーション・動作計画を smabo-ros の操作画面（`http://localhost:9091/`）で行う形、起動手順の「smabo-rosの操作画面を開く」と外部端末の接続確認、シミュレータで撮り直したスクリーンショット（本では `_v2`）、smabo-web ⇄ smabo-ros を消して smabo-ros を smabo本体の左下に移したシステム構成図（図は `_v5`）を入れた版です。その前の版は、サイトのコミット `2b9a1ad`（ブランチ `docs/roadmap-requirements`、2026-12-13）から作りました。main の `1fd8e03`（PR #15 のマージ）に、PR #16（設定を smabo-web の「スマホ (smabo-app)」で変える書き方、「smabo-appから直接開く」、ESP32 の接続確認の場所）と、ロードマップを「基礎」「変形」「機能拡張」の段に分けた変更（図は `_v4`）を足したものです。それより前の版は、システム構成図を描き直し（図は `_v3`）、起動手順に外部端末（smabo-ros）の接続確認を足した版に、smabo-ros の内部の図の `odom_node` のラベル変更（図は `smabo-ros-sys-2_v4.png`）と、各ページのシステム構成図で smabo-ros を smabo本体につながった「機能拡張」の枠に入れた変更（図は `<ページ>-sys-<番号>_v4.png`）を入れた版でした。
   サイトの変更を調べるときは、次のコマンドで、本を作ってから何が変わったかを見られます。
 
   ```bash
-  git -C <サイトのリポジトリ> diff 2b9a1ad origin/main -- astro/src/content/docs/guides astro/src/content/docs/index.md astro/public astro/astro.config.mjs
+  git -C <サイトのリポジトリ> diff b6e987a origin/main -- astro/src/content/docs/guides astro/src/content/docs/index.md astro/public astro/astro.config.mjs
   ```
 
   本を作り直したら、この節のコミット番号を新しいものに書き換えてください。
@@ -60,7 +60,7 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | frontmatter の `title` | 先頭に、サイドバーと同じ絵文字を付ける（`astro.config.mjs` の `label` から読む） | |
 | frontmatter の `description` | 本には入れない | 章は「概要」から始めるため（下の「章の構成」） |
 | `「<a href="/guides/startup/" data-steps="…">こちらの起動手順</a>」の内容を実行してください。` | `startup.md` の最初の文と、`data-steps` に並んだ節を `####` の見出しで書き出す | Zenn にポップアップがないため |
-| ロードマップ（`<div class="rmap-wrap">`）、構成図（`<div class="sys-wrap">`） | サイトで描いた PNG（`<ページ>-rmap-<番号>_v3.png`、`<ページ>-sys-<番号>_v3.png`）。ロードマップは `=400x` で幅を絞る。`_v3` は `convert.py` の `DIAGRAM_REV`。そのあと描き直した図は、各ページのシステム構成図が `SYSMAP_REV`（今は `_v4`）、ロードマップ（`<ページ>-rmap-<番号>`、`roadmap-all`）が `RMAP_REV`（今は `_v4`）、それ以外は `DIAGRAM_REVISED` の名前（今は `smabo-ros-sys-2_v4.png`） | JavaScript で描く図は Zenn で動かないため |
+| ロードマップ（`<div class="rmap-wrap">`）、構成図（`<div class="sys-wrap">`） | サイトで描いた PNG（`<ページ>-rmap-<番号>_v3.png`、`<ページ>-sys-<番号>_v3.png`）。ロードマップは `=400x` で幅を絞る。`_v3` は `convert.py` の `DIAGRAM_REV`。そのあと描き直した図は、各ページのシステム構成図が `SYSMAP_REV`（今は `_v5`）、ロードマップ（`<ページ>-rmap-<番号>`、`roadmap-all`）が `RMAP_REV`（今は `_v4`）、それ以外は `DIAGRAM_REVISED` の名前（今は `smabo-ros-sys-2_v5.png`） | JavaScript で描く図は Zenn で動かないため |
 | 3D の組み立てビューア（`<iframe … assembly_movie/<名前>.html>`） | 録画した GIF（`asm_<名前>_v2.gif`、なければ `asm_<名前>.gif`） | iframe が使えないため |
 | `<video … /video/<名前>.mp4>` | `<名前>.gif` | 動画が埋め込めないため |
 | `<img src="…" width="N">` | `![](/images/smabo/<ファイル名> =Nx)` | |

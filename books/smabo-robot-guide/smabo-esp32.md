@@ -15,7 +15,7 @@ smabo-esp32は
 
 の役割を担います。
 
-![smabo システム構成図（smabo-esp32 をハイライト）](/images/smabo/smabo-esp32-sys-1_v4.png)
+![smabo システム構成図（smabo-esp32 をハイライト）](/images/smabo/smabo-esp32-sys-1_v5.png)
 
 ## 必要パーツ
 
