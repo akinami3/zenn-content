@@ -137,7 +137,7 @@ smabo-webの「設定（Config）」タブの「モード（Modes）/サーボ�
 
 smabo-rosの操作画面の「動作計画（Motion Plan）」タブで、「MoveIt を開始（Start MoveIt）」をクリックし、「動作計画: 実行中（Motion Plan: running）」と表示されるまで待ちます。
 
-![smabo-rosの操作画面のMotion Planタブ。「Start MoveIt」ボタンを赤枠で囲んだ画面](/images/smabo/plan_start_v3.png)
+![smabo-rosの操作画面のMotion Planタブ。「Start MoveIt」ボタンを赤枠で囲んだ画面](/images/smabo/plan_start_v4.png)
 
 ### 目標姿勢の指定
 
@@ -147,14 +147,14 @@ smabo-rosの操作画面の「動作計画（Motion Plan）」タブで、「Mov
 
 ここでは、「arm」を選択してください。
 
-![smabo-rosの操作画面のMotion Planタブ。「Planning group」の「arm」を赤枠で囲んだ画面](/images/smabo/plan_group_arm_v3.png)
+![smabo-rosの操作画面のMotion Planタブ。「Planning group」の「arm」を赤枠で囲んだ画面](/images/smabo/plan_group_arm_v4.png)
 <br>
 
 次に、ロボットアームの姿勢を設定します。
 
 arm_joint_1〜3を任意の角度に設定してください。
 
-![smabo-rosの操作画面のMotion Planタブ。arm_joint_1〜3の目標角度のスライダーを赤枠で囲んだ画面](/images/smabo/plan_goal_joints_v3.png)
+![smabo-rosの操作画面のMotion Planタブ。arm_joint_1〜3の目標角度のスライダーを赤枠で囲んだ画面](/images/smabo/plan_goal_joints_v4.png)
 
 ### 計画と実行
 
