@@ -88,8 +88,8 @@ REVISED = {"/fritzing/png/arm.png": "_v2", "/fritzing/png/esp32_battery_box.png"
 # when the site's diagrams change again.
 DIAGRAM_REV = "_v3"
 # diagrams redrawn since, with their own suffix (the others are unchanged; re-rendering only moves the
-# dashed lines' animation). smabo-ros-sys-2: odom_node's label (smabo-app computes the odometry).
-DIAGRAM_REVISED = {"smabo-ros-sys-2.png": "_v5"}
+# dashed lines' animation). smabo-ros-sys-2: odom_node's label (smabo-app computes the odometry), then robot_manager in place of mode_manager (_v6).
+DIAGRAM_REVISED = {"smabo-ros-sys-2.png": "_v6"}
 # the system diagram on each page (<page>-sys-<n>, all but smabo-ros's inside view above): redrawn with
 # smabo-ros as an extension joined to the smabo body frame
 SYSMAP_REV = "_v5"
