@@ -18,7 +18,7 @@ title: "🎤 音声処理"
 - smabo-webで指定した文字列を発話
 ![smabo-webで指定した文字列をsmaboが発話する画面](/images/smabo/app_speech_say.jpg)
 
-![smabo システム構成図（音声処理 をハイライト）](/images/smabo/audioproc-sys-1_v5.png)
+![smabo システム構成図（音声処理 をハイライト）](/images/smabo/audioproc-sys-1_v6.png)
 
 ## 必要パーツ
 
@@ -91,7 +91,7 @@ smabo-appの画面下にある「音声（Voice）」ボタンをONにしてく�
 <br>
 
 また、今回はスマホ内部で音声認識した結果を送信するため、smabo-webの「設定（Config）」タブの「スマホ (smabo-app)」→「音声」で
-- smabo-appで認識した文字 (/speech/recognized)
+- smabo-appで認識した文字 (/speech_to_text)
 
 をONにしてください（初期設定ではONになっています）。
 

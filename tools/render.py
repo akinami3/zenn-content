@@ -2,7 +2,7 @@
 import sys, json, os
 from playwright.sync_api import sync_playwright
 OUT = sys.argv[1]
-PAGES = "smabo-app smabo-web smabo_face smabo_sensors audioproc imgproc base smabo-esp32 hand neck mobile arm encmobile smabo-ros nav plan startup".split()
+PAGES = "smabo-app smabo-web smabo_face smabo_sensors audioproc imgproc base smabo-mcu hand neck mobile arm encmobile smabo-ros nav plan startup".split()
 # the site's dev server (SITE=http://localhost:4322 to use another one)
 SITE = os.environ.get("SITE", "http://localhost:4321")
 res = {}

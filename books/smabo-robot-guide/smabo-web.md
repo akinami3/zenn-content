@@ -16,7 +16,7 @@ smabo-webはsmaboの中で
 
 の役割を担います。
 
-![smabo システム構成図（smabo-web をハイライト）](/images/smabo/smabo-web-sys-1_v5.png)
+![smabo システム構成図（smabo-web をハイライト）](/images/smabo/smabo-web-sys-1_v6.png)
 
 ## 必要パーツ
 

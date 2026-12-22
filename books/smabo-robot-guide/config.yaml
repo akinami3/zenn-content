@@ -19,7 +19,7 @@ chapters:
   - audioproc
   - imgproc
   - base
-  - smabo-esp32
+  - smabo-mcu
   - hand
   - neck
   - mobile

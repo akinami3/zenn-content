@@ -5,7 +5,7 @@ title: "🚗 移動ロボット"
 ## 概要
 
 :::message
-本ページは「[smabo-esp32](./smabo-esp32)」のガイドを実施している前提で話を進めます。
+本ページは「[smabo-mcu](./smabo-mcu)」のガイドを実施している前提で話を進めます。
 :::
 
 本ページでは「移動ロボット」機能の実装について解説します。
@@ -20,7 +20,7 @@ title: "🚗 移動ロボット"
 
 ## 必要パーツ
 
-「[smabo-esp32](./smabo-esp32)」のパーツに加えて、以下のパーツが必要です。
+「[smabo-mcu](./smabo-mcu)」のパーツに加えて、以下のパーツが必要です。
 
 | 部品名 | 商品URL | 備考 |
 | --- | --- | --- |
@@ -190,17 +190,17 @@ smabo-webアクセス時に、右下に「smabo-app に接続中」と表示さ�
 
 ![smabo-web右下の接続表示](/images/smabo/web_app_connected.png)
 
-#### smabo-app <-> esp32の接続確認
+#### smabo-app <-> smabo-mcuの接続確認
 
-smabo-appの画面上部に「ESP32 接続中」と表示されればOKです。
+smabo-appの画面上部の「smabo-mcu」の枠で、「WebSocket」のランプが緑になればOKです。
 
-![smabo-appの画面上部の「ESP32 接続中」表示](/images/smabo/app_esp32_connected.png)
+![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](/images/smabo/app_mcu_connected.png)
 
-#### smabo-web <-> esp32の接続確認
+#### smabo-web <-> smabo-mcuの接続確認
 
-「設定（Config）」タブの「ESP32 (smabo-esp32)」→「ESP32 の接続確認」で、「REST (web↔ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
+「設定（Config）」タブの「マイコン (smabo-mcu)」→「マイコンの接続確認」で、「REST (web↔smabo-mcu)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping_v2.png)
+![smabo-webからマイコンへのREST疎通確認（OK表示）](/images/smabo/mcu_web_rest_ping_v2.png)
 <br>
 
 その後、smabo-webの「設定（Config）」タブを開いてください。

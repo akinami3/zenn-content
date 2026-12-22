@@ -65,7 +65,7 @@ title: "🗺️ ナビゲーション"
 
 SAD101購入時についていた、**+極のジャンプワイヤーは必ず外してください**。
 ついたままだと、**ESP32, アクチュエータが破損する**可能性があります。
-![ブレッドボード中央のジャンプワイヤーを外す](/images/smabo/esp32_breadboard_remove_jumper.png)
+![ブレッドボード中央のジャンプワイヤーを外す](/images/smabo/mcu_breadboard_remove_jumper.png)
 :::
 
 下記表の内容に従って、配線します。
@@ -175,17 +175,17 @@ smabo-webアクセス時に、右下に「smabo-app に接続中」と表示さ�
 
 ![smabo-web右下の接続表示](/images/smabo/web_app_connected.png)
 
-#### smabo-app <-> esp32の接続確認
+#### smabo-app <-> smabo-mcuの接続確認
 
-smabo-appの画面上部に「ESP32 接続中」と表示されればOKです。
+smabo-appの画面上部の「smabo-mcu」の枠で、「WebSocket」のランプが緑になればOKです。
 
-![smabo-appの画面上部の「ESP32 接続中」表示](/images/smabo/app_esp32_connected.png)
+![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](/images/smabo/app_mcu_connected.png)
 
-#### smabo-web <-> esp32の接続確認
+#### smabo-web <-> smabo-mcuの接続確認
 
-「設定（Config）」タブの「ESP32 (smabo-esp32)」→「ESP32 の接続確認」で、「REST (web↔ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
+「設定（Config）」タブの「マイコン (smabo-mcu)」→「マイコンの接続確認」で、「REST (web↔smabo-mcu)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping_v2.png)
+![smabo-webからマイコンへのREST疎通確認（OK表示）](/images/smabo/mcu_web_rest_ping_v2.png)
 
 #### smabo-rosの起動
 
@@ -196,7 +196,7 @@ cd ~/smabo-ros
 ```
 
 ```bash
-SMABO_HUB_URL=ws://smabo-app.local:9090/ docker compose up
+SMABO_SERVER_URL=ws://smabo-app.local:9090 docker compose up
 ```
 
 #### smabo-rosの操作画面を開く
@@ -211,9 +211,9 @@ http://localhost:9091/
 
 #### smabo-app <-> 外部端末（smabo-ros）の接続確認
 
-smabo-webの「接続の確認」を開き、「外部端末」に`smabo-ros-bridge`が表示されればOKです。
+smabo-webの「接続の確認」を開き、「つながっているもの」に`smabo-ros-bridge`が表示されればOKです。
 
-![smabo-webの「接続の確認」の「外部端末」に、smabo-ros-bridgeが表示された状態](/images/smabo/web_ext_connected_v2.png)
+![smabo-webの「接続の確認」の「つながっているもの」に、smabo-ros-bridgeが表示された状態](/images/smabo/web_ext_connected_v3.png)
 <br>
 
 次に、smabo-webの「設定（Config）」タブにて

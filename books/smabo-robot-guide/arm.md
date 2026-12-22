@@ -5,7 +5,7 @@ title: "🦾 ロボットアーム"
 ## 概要
 
 :::message
-本ページは「[smabo-esp32](./smabo-esp32)」のガイドを実施している前提で話を進めます。
+本ページは「[smabo-mcu](./smabo-mcu)」のガイドを実施している前提で話を進めます。
 :::
 
 本ページでは「ロボットアーム機能」について解説します。
@@ -16,7 +16,7 @@ title: "🦾 ロボットアーム"
 
 ## 必要パーツ
 
-「[smabo-esp32](./smabo-esp32)」のパーツに加えて、以下のパーツが必要です。
+「[smabo-mcu](./smabo-mcu)」のパーツに加えて、以下のパーツが必要です。
 
 | 部品名 | 商品URL | 備考 |
 | --- | --- | --- |
@@ -69,12 +69,12 @@ title: "🦾 ロボットアーム"
 
 - smabo-hardware/stl/base/pca9685_stopper_l.stl
   - 背面でpca9685を固定していた時と同じパーツを使用します。
-    ![](/images/smabo/esp32_print_pca9685_stopper_l.png)
+    ![](/images/smabo/mcu_print_pca9685_stopper_l.png)
 
 - smabo-hardware/stl/base/pca9685_stopper_r_top.stl × 2
   - 背面でpca9685を固定していた時と同じパーツを使用します。
   - 左右で同じパーツを使用するため、2つ印刷します
-    ![](/images/smabo/esp32_print_pca9685_stopper_r_top.png)
+    ![](/images/smabo/mcu_print_pca9685_stopper_r_top.png)
 
 ## 組み立て手順
 
@@ -216,17 +216,17 @@ smabo-webアクセス時に、右下に「smabo-app に接続中」と表示さ�
 
 ![smabo-web右下の接続表示](/images/smabo/web_app_connected.png)
 
-#### smabo-app <-> esp32の接続確認
+#### smabo-app <-> smabo-mcuの接続確認
 
-smabo-appの画面上部に「ESP32 接続中」と表示されればOKです。
+smabo-appの画面上部の「smabo-mcu」の枠で、「WebSocket」のランプが緑になればOKです。
 
-![smabo-appの画面上部の「ESP32 接続中」表示](/images/smabo/app_esp32_connected.png)
+![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](/images/smabo/app_mcu_connected.png)
 
-#### smabo-web <-> esp32の接続確認
+#### smabo-web <-> smabo-mcuの接続確認
 
-「設定（Config）」タブの「ESP32 (smabo-esp32)」→「ESP32 の接続確認」で、「REST (web↔ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
+「設定（Config）」タブの「マイコン (smabo-mcu)」→「マイコンの接続確認」で、「REST (web↔smabo-mcu)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping_v2.png)
+![smabo-webからマイコンへのREST疎通確認（OK表示）](/images/smabo/mcu_web_rest_ping_v2.png)
 
 ### サーボ設定
 
@@ -246,7 +246,7 @@ smabo-webの「設定（Config）」タブの「モード（Modes）/サーボ�
 
 - 「mode」を「manual」
 
-に設定してください。
+に設定し、「保存（Save）」をクリックしてください。
 
 ![alt text](/images/smabo/arm_servo_mode_manual.webp)
 <br>
