@@ -1,5 +1,5 @@
 ---
-title: "🔌 smabo-esp32"
+title: "🔌 smabo-mcu"
 ---
 
 ## 概要
@@ -8,14 +8,14 @@ title: "🔌 smabo-esp32"
 本ページは「[ベースパーツの作成](./base)」のガイドを実施している前提で話を進めます。
 :::
 
-本ページでは「smabo-esp32」のセットアップ手順について解説します。
+本ページでは「smabo-mcu」のセットアップ手順について解説します。
 
-smabo-esp32は
-- esp32に繋いだセンサやアクチュエータの制御
+smabo-mcuは
+- マイコン（既定はESP32）に繋いだセンサやアクチュエータの制御
 
 の役割を担います。
 
-![smabo システム構成図（smabo-esp32 をハイライト）](/images/smabo/smabo-esp32-sys-1_v5.png)
+![smabo システム構成図（smabo-mcu をハイライト）](/images/smabo/smabo-mcu-sys-1_v6.png)
 
 ## 必要パーツ
 
@@ -50,30 +50,30 @@ smabo-esp32は
 :::
 
 - smabo-hardware/stl/base/bread_board_stopper_bottom_l.stl
-    ![3Dプリントしたブレッドボード固定パーツbread_board_stopper_bottom_l](/images/smabo/esp32_print_bread_board_stopper_bottom_l.png)
+    ![3Dプリントしたブレッドボード固定パーツbread_board_stopper_bottom_l](/images/smabo/mcu_print_bread_board_stopper_bottom_l.png)
 
 - smabo-hardware/stl/base/bread_board_stopper_bottom_r.stl
-    ![3Dプリントしたブレッドボード固定パーツbread_board_stopper_bottom_r](/images/smabo/esp32_print_bread_board_stopper_bottom_r.png)
+    ![3Dプリントしたブレッドボード固定パーツbread_board_stopper_bottom_r](/images/smabo/mcu_print_bread_board_stopper_bottom_r.png)
 
 - smabo-hardware/stl/base/bread_board_stopper.stl
-    ![3Dプリントしたブレッドボード固定パーツbread_board_stopper](/images/smabo/esp32_print_bread_board_stopper.png)
+    ![3Dプリントしたブレッドボード固定パーツbread_board_stopper](/images/smabo/mcu_print_bread_board_stopper.png)
 
 - smabo-hardware/stl/base/mini_bread_board_stand.stl
-    ![3Dプリントしたミニブレッドボード用スタンド](/images/smabo/esp32_print_mini_bread_board_stand.png)
+    ![3Dプリントしたミニブレッドボード用スタンド](/images/smabo/mcu_print_mini_bread_board_stand.png)
 
 - smabo-hardware/stl/base/pca9685_stopper_l.stl
-    ![3Dプリントしたサーボドライバ固定パーツpca9685_stopper_l](/images/smabo/esp32_print_pca9685_stopper_l.png)
+    ![3Dプリントしたサーボドライバ固定パーツpca9685_stopper_l](/images/smabo/mcu_print_pca9685_stopper_l.png)
 
 - smabo-hardware/stl/base/pca9685_stopper_r_bottom.stl
-    ![3Dプリントしたサーボドライバ固定パーツpca9685_stopper_r_bottom](/images/smabo/esp32_print_pca9685_stopper_r_bottom.png)
+    ![3Dプリントしたサーボドライバ固定パーツpca9685_stopper_r_bottom](/images/smabo/mcu_print_pca9685_stopper_r_bottom.png)
 
 - smabo-hardware/stl/base/pca9685_stopper_r_top.stl
-    ![3Dプリントしたサーボドライバ固定パーツpca9685_stopper_r_top](/images/smabo/esp32_print_pca9685_stopper_r_top.png)
+    ![3Dプリントしたサーボドライバ固定パーツpca9685_stopper_r_top](/images/smabo/mcu_print_pca9685_stopper_r_top.png)
 
 - 【オプション】smabo-hardware/stl/base/in_base_plate_wire_hole.stl
-    ![3Dプリントした仕切りパーツin_base_plate_wire_hole](/images/smabo/esp32_print_in_base_plate_wire_hole.png)
+    ![3Dプリントした仕切りパーツin_base_plate_wire_hole](/images/smabo/mcu_print_in_base_plate_wire_hole.png)
     - 本パーツは、「smabo内の仕切り」として使用できます。
-    ![smabo内の仕切りとして取り付けたin_base_plate](/images/smabo/esp32_in_base_plate_partition.jpg)
+    ![smabo内の仕切りとして取り付けたin_base_plate](/images/smabo/mcu_in_base_plate_partition.jpg)
 
 ## ブレッドボードについて
 
@@ -87,24 +87,24 @@ smaboでは、
 
 ※ 左側を3.3Vにするのは、ESP32の信号ピン（3.3V系）に、3.3Vより高い電圧の信号が入らないようにするためです。
 
-![ブレッドボードの電源レーン（左側が3.3V、右側が6V）](/images/smabo/esp32_breadboard_power_rails_v2.png)
+![ブレッドボードの電源レーン（左側が3.3V、右側が6V）](/images/smabo/mcu_breadboard_power_rails_v2.png)
 <br>
 
 そのため、真ん中のジャンプワイヤーは外してください。
 
-![ブレッドボード中央のジャンプワイヤーを外す](/images/smabo/esp32_breadboard_remove_jumper.png)
+![ブレッドボード中央のジャンプワイヤーを外す](/images/smabo/mcu_breadboard_remove_jumper.png)
 
 :::message
 **ブレッドボードの中身について**
 
 ブレッドボードの裏面を見てみると、金属の棒が固定してあることがわかります。
 
-![](/images/smabo/esp32_breadboard_back.png =300x)
+![](/images/smabo/mcu_breadboard_back.png =300x)
 <br>
 
 そのため、「同じ棒と繋がっている穴」に、複数のジャンプワイヤーを刺した場合、それらは回路的に繋がることになります。
 
-![ブレッドボード上で回路が繋がる穴の並び](/images/smabo/esp32_breadboard_connection.png)
+![ブレッドボード上で回路が繋がる穴の並び](/images/smabo/mcu_breadboard_connection.png)
 <br>
 
 特に、SAD101の場合
@@ -121,7 +121,7 @@ smaboでは、
 
 ※ 動画には、前回までに印刷したパーツも含まれます
 
-![smabo-esp32 組み立て手順](/images/smabo/asm_base_bread_board_v2.gif)
+![smabo-mcu 組み立て手順](/images/smabo/asm_base_bread_board_v2.gif)
 
 :::message
 **組み立ての際のポイント**
@@ -134,7 +134,7 @@ smaboでは、
 - バッテリーボックスはsmaboの中に配置し、ジャンプワイヤーのみを外側に出して、ブレッドボードに挿す形で配線してください
   - 配線位置については、「配線」の章にて説明します
 
-![ESP32・ブレッドボード・サーボドライバの組み立て位置](/images/smabo/esp32_assembly_points.jpg)
+![ESP32・ブレッドボード・サーボドライバの組み立て位置](/images/smabo/mcu_assembly_points.jpg)
 :::
 
 ## 配線
@@ -144,7 +144,7 @@ smaboでは、
 
 SAD101購入時についていた、**+極のジャンプワイヤーは必ず外してください**。
 ついたままだと、**ESP32, アクチュエータが破損する**可能性があります。
-![ブレッドボード中央のジャンプワイヤーを外す](/images/smabo/esp32_breadboard_remove_jumper.png)
+![ブレッドボード中央のジャンプワイヤーを外す](/images/smabo/mcu_breadboard_remove_jumper.png)
 :::
 
 今回は、アクチュエータなどは動かさないため、以降の準備として「乾電池バッテリーの配線」のみを行います。
@@ -172,7 +172,7 @@ SAD101購入時についていた、**+極のジャンプワイヤーは必ず�
 
 ESP32-DevKitC（config.esp32-classic.jsonに記載のデフォルト設定の場合）の配線図は、以下になります。
 
-![ESP32-DevKitCと電池ボックスの配線図](/images/smabo/fritzing_esp32_battery_box_v2.png)
+![ESP32-DevKitCと電池ボックスの配線図](/images/smabo/fritzing_mcu_battery_box_v2.png)
 
 <!-- ## 完成形
 
@@ -180,7 +180,7 @@ ESP32-DevKitC（config.esp32-classic.jsonに記載のデフォルト設定の場
 
 ＜ここに完成形の画像を入れる＞ -->
 
-## smabo-esp32のセットアップ
+## smabo-mcuのセットアップ
 
 ### Thonny（書き込みソフト）のインストール
 
@@ -194,12 +194,12 @@ https://thonny.org/
 
 ESP32とパソコンをUSBケーブルで接続した状態で、右下のボタンをクリックし「MicroPython(ESP32)」を選択します。
 
-![ThonnyでインタプリタにMicroPython(ESP32)を選択](/images/smabo/esp32_thonny_select_interpreter.jpg)
+![ThonnyでインタプリタにMicroPython(ESP32)を選択](/images/smabo/mcu_thonny_select_interpreter.jpg)
 <br>
 
-その後、「smabo-esp32」内のpythonファイルを全て選択した状態で右クリックし、「/にアップロード」を選択すると、esp32に書き込まれます。
+その後、「smabo-mcu」内のpythonファイルを全て選択した状態で右クリックし、「/にアップロード」を選択すると、esp32に書き込まれます。
 
-![Thonnyでソースコードをesp32にアップロード](/images/smabo/esp32_thonny_upload_source.jpg)
+![Thonnyでソースコードをesp32にアップロード](/images/smabo/mcu_thonny_upload_source.jpg)
 
 #### 設定ファイルの書き込み
 
@@ -207,7 +207,7 @@ ESP32とパソコンをUSBケーブルで接続した状態で、右下のボタ
 
 configsディレクトリからお手持ちのesp32の種類にあったjsonファイルを選択し、「config.json」という名前でコピーを作成します。
 
-![設定ファイルをコピーしてconfig.jsonを作成](/images/smabo/esp32_config_copy.jpg)
+![設定ファイルをコピーしてconfig.jsonを作成](/images/smabo/mcu_config_copy.jpg)
 <br>
 
 以下項目を、環境に応じて記載してください。
@@ -229,12 +229,12 @@ WiFiの周波数には2.4GHzと、5GHzの2種類がありますが、
 となるため、ここで指定するSSIDは「G」がついている方にしてください。
 :::
 
-![config.jsonにWi-FiのSSID・パスワード・IPアドレスを設定](/images/smabo/esp32_config_wifi_ip.jpg)
+![config.jsonにWi-FiのSSID・パスワード・IPアドレスを設定](/images/smabo/mcu_config_wifi_ip.jpg)
 <br>
 
 設定の記入が完了したら、ソースコードの時と同様に、config.jsonをesp32へ書き込みます。
 
-![Thonnyでconfig.jsonをesp32へ書き込み](/images/smabo/esp32_config_upload.jpg)
+![Thonnyでconfig.jsonをesp32へ書き込み](/images/smabo/mcu_config_upload.jpg)
 
 ## 動作手順
 
@@ -272,17 +272,17 @@ smabo-webアクセス時に、右下に「smabo-app に接続中」と表示さ�
 
 ![smabo-web右下の接続表示](/images/smabo/web_app_connected.png)
 
-#### smabo-app <-> esp32の接続確認
+#### smabo-app <-> smabo-mcuの接続確認
 
-smabo-appの画面上部に「ESP32 接続中」と表示されればOKです。
+smabo-appの画面上部の「smabo-mcu」の枠で、「WebSocket」のランプが緑になればOKです。
 
-![smabo-appの画面上部の「ESP32 接続中」表示](/images/smabo/app_esp32_connected.png)
+![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](/images/smabo/app_mcu_connected.png)
 
-#### smabo-web <-> esp32の接続確認
+#### smabo-web <-> smabo-mcuの接続確認
 
-「設定（Config）」タブの「ESP32 (smabo-esp32)」→「ESP32 の接続確認」で、「REST (web↔ESP32)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
+「設定（Config）」タブの「マイコン (smabo-mcu)」→「マイコンの接続確認」で、「REST (web↔smabo-mcu)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-![smabo-webからESP32へのREST疎通確認（OK表示）](/images/smabo/esp32_web_rest_ping_v2.png)
+![smabo-webからマイコンへのREST疎通確認（OK表示）](/images/smabo/mcu_web_rest_ping_v2.png)
 <br>
 
 各種プログラムの起動、通信が確認できればOKです。

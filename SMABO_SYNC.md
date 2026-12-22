@@ -14,11 +14,11 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | 先の画像 | このリポジトリの `images/smabo/` |
 
 - 英語のガイド（`astro/src/content/docs/en/`）は本に入れていません。
-- 今の本は、サイトのコミット `4fe56ae`（ブランチ `docs/model-choice-shots`、PR #23、2026-12-14）から作りました。smabo-ros の操作画面で、使うモデルの選択の横に「ロボットモデルの追加」が付いた形のスクリーンショット（本では `_v4`）を入れた版です。その前の版は、サイトのコミット `a490ddc`（ブランチ `chore/remove-leftovers`、PR #22、2026-12-14）から作りました。smabo-ros の内部の図で mode_manager を robot_manager にした版（図は `smabo-ros-sys-2_v6.png`）です。その前の版は、サイトのコミット `e578fb1`（ブランチ `feat/split-containers`、PR #21、2026-12-14）から作りました。smabo-ros を core・nav・plan のコンテナに分けた形（起動は `SMABO_HUB_URL=… docker compose up`、ナビゲーションは「Nav2 を開始」、動作計画は「MoveIt を開始」から始める）と、撮り直したスクリーンショット（本では `_v3`）を入れた版です。その前の版は、サイトのコミット `b6e987a`（ブランチ `feat/ext-ui`、PR #20、2026-12-14）から作りました。ナビゲーション・動作計画を smabo-ros の操作画面（`http://localhost:9091/`）で行う形、起動手順の「smabo-rosの操作画面を開く」と外部端末の接続確認、シミュレータで撮り直したスクリーンショット（本では `_v2`）、smabo-web ⇄ smabo-ros を消して smabo-ros を smabo本体の左下に移したシステム構成図（図は `_v5`）を入れた版です。その前の版は、サイトのコミット `2b9a1ad`（ブランチ `docs/roadmap-requirements`、2026-12-13）から作りました。main の `1fd8e03`（PR #15 のマージ）に、PR #16（設定を smabo-web の「スマホ (smabo-app)」で変える書き方、「smabo-appから直接開く」、ESP32 の接続確認の場所）と、ロードマップを「基礎」「変形」「機能拡張」の段に分けた変更（図は `_v4`）を足したものです。それより前の版は、システム構成図を描き直し（図は `_v3`）、起動手順に外部端末（smabo-ros）の接続確認を足した版に、smabo-ros の内部の図の `odom_node` のラベル変更（図は `smabo-ros-sys-2_v4.png`）と、各ページのシステム構成図で smabo-ros を smabo本体につながった「機能拡張」の枠に入れた変更（図は `<ページ>-sys-<番号>_v4.png`）を入れた版でした。
+- 今の本は、サイトのコミット `64a681b`（ブランチ `docs/design-tweaks`、2026-12-23）から作りました。smabo-esp32 を smabo-mcu に名前を変え、構成図とロードマップを描き直した版（図は `_v6`・`_v5`）と、起動手順のマイコンの接続確認を今のアプリの表示に合わせた版です。図は Playwright の代わりに、Chrome の DevTools プロトコルで同じ大きさに撮りました。その前の版は、サイトのコミット `4fe56ae`（ブランチ `docs/model-choice-shots`、PR #23、2026-12-14）から作りました。smabo-ros の操作画面で、使うモデルの選択の横に「ロボットモデルの追加」が付いた形のスクリーンショット（本では `_v4`）を入れた版です。その前の版は、サイトのコミット `a490ddc`（ブランチ `chore/remove-leftovers`、PR #22、2026-12-14）から作りました。smabo-ros の内部の図で mode_manager を robot_manager にした版（図は `smabo-ros-sys-2_v7.png`）です。その前の版は、サイトのコミット `e578fb1`（ブランチ `feat/split-containers`、PR #21、2026-12-14）から作りました。smabo-ros を core・nav・plan のコンテナに分けた形（起動は `SMABO_HUB_URL=… docker compose up`、ナビゲーションは「Nav2 を開始」、動作計画は「MoveIt を開始」から始める）と、撮り直したスクリーンショット（本では `_v3`）を入れた版です。その前の版は、サイトのコミット `b6e987a`（ブランチ `feat/ext-ui`、PR #20、2026-12-14）から作りました。ナビゲーション・動作計画を smabo-ros の操作画面（`http://localhost:9091/`）で行う形、起動手順の「smabo-rosの操作画面を開く」と外部端末の接続確認、シミュレータで撮り直したスクリーンショット（本では `_v2`）、smabo-web ⇄ smabo-ros を消して smabo-ros を smabo本体の左下に移したシステム構成図（図は `_v5`）を入れた版です。その前の版は、サイトのコミット `2b9a1ad`（ブランチ `docs/roadmap-requirements`、2026-12-13）から作りました。main の `1fd8e03`（PR #15 のマージ）に、PR #16（設定を smabo-web の「スマホ (smabo-app)」で変える書き方、「smabo-appから直接開く」、ESP32 の接続確認の場所）と、ロードマップを「基礎」「変形」「機能拡張」の段に分けた変更（図は `_v4`）を足したものです。それより前の版は、システム構成図を描き直し（図は `_v3`）、起動手順に外部端末（smabo-ros）の接続確認を足した版に、smabo-ros の内部の図の `odom_node` のラベル変更（図は `smabo-ros-sys-2_v4.png`）と、各ページのシステム構成図で smabo-ros を smabo本体につながった「機能拡張」の枠に入れた変更（図は `<ページ>-sys-<番号>_v4.png`）を入れた版でした。
   サイトの変更を調べるときは、次のコマンドで、本を作ってから何が変わったかを見られます。
 
   ```bash
-  git -C <サイトのリポジトリ> diff 4fe56ae origin/main -- astro/src/content/docs/guides astro/src/content/docs/index.md astro/public astro/astro.config.mjs
+  git -C <サイトのリポジトリ> diff 64a681b origin/main -- astro/src/content/docs/guides astro/src/content/docs/index.md astro/public astro/astro.config.mjs
   ```
 
   本を作り直したら、この節のコミット番号を新しいものに書き換えてください。
@@ -37,7 +37,7 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | `audioproc.md` | `guides/audioproc.md` | |
 | `imgproc.md` | `guides/imgproc.md` | |
 | `base.md` | `guides/base.md` | |
-| `smabo-esp32.md` | `guides/smabo-esp32.md` | |
+| `smabo-mcu.md` | `guides/smabo-mcu.md` | |
 | `hand.md` | `guides/hand.md` | |
 | `neck.md` | `guides/neck.md` | |
 | `mobile.md` | `guides/mobile.md` | |
@@ -60,7 +60,7 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | frontmatter の `title` | 先頭に、サイドバーと同じ絵文字を付ける（`astro.config.mjs` の `label` から読む） | |
 | frontmatter の `description` | 本には入れない | 章は「概要」から始めるため（下の「章の構成」） |
 | `「<a href="/guides/startup/" data-steps="…">こちらの起動手順</a>」の内容を実行してください。` | `startup.md` の最初の文と、`data-steps` に並んだ節を `####` の見出しで書き出す | Zenn にポップアップがないため |
-| ロードマップ（`<div class="rmap-wrap">`）、構成図（`<div class="sys-wrap">`） | サイトで描いた PNG（`<ページ>-rmap-<番号>_v3.png`、`<ページ>-sys-<番号>_v3.png`）。ロードマップは `=400x` で幅を絞る。`_v3` は `convert.py` の `DIAGRAM_REV`。そのあと描き直した図は、各ページのシステム構成図が `SYSMAP_REV`（今は `_v5`）、ロードマップ（`<ページ>-rmap-<番号>`、`roadmap-all`）が `RMAP_REV`（今は `_v4`）、それ以外は `DIAGRAM_REVISED` の名前（今は `smabo-ros-sys-2_v6.png`） | JavaScript で描く図は Zenn で動かないため |
+| ロードマップ（`<div class="rmap-wrap">`）、構成図（`<div class="sys-wrap">`） | サイトで描いた PNG（`<ページ>-rmap-<番号>_v3.png`、`<ページ>-sys-<番号>_v3.png`）。ロードマップは `=400x` で幅を絞る。`_v3` は `convert.py` の `DIAGRAM_REV`。そのあと描き直した図は、各ページのシステム構成図が `SYSMAP_REV`（今は `_v6`）、ロードマップ（`<ページ>-rmap-<番号>`、`roadmap-all`）が `RMAP_REV`（今は `_v5`）、それ以外は `DIAGRAM_REVISED` の名前（今は `smabo-ros-sys-2_v7.png`） | JavaScript で描く図は Zenn で動かないため |
 | 3D の組み立てビューア（`<iframe … assembly_movie/<名前>.html>`） | 録画した GIF（`asm_<名前>_v2.gif`、なければ `asm_<名前>.gif`） | iframe が使えないため |
 | `<video … /video/<名前>.mp4>` | `<名前>.gif` | 動画が埋め込めないため |
 | `<img src="…" width="N">` | `![](/images/smabo/<ファイル名> =Nx)` | |
@@ -81,7 +81,7 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 - 「必要な構成：…」の行と「ロードマップ」の節（ロードマップ図）を消す。
 - 「概要」の節を章のいちばん上にする。「本ページは「…」のガイドを実施している前提で話を進めます。」は、`:::message` に入れて「概要」の見出しのすぐ下に置く。「」の中が章の名前でリンクがないときは、章へのリンクにする。
 - 「概要」のシステム構成図は、「概要」に GIF があれば消し、なければ（smabo-app などコンポーネントそのものの章）「概要」のいちばん下に移す。
-- 消した図の画像は `images/smabo/` からも消す。ただし各ページの先頭のロードマップ（`<ページ>-rmap-0_v4.png`）は、Qiita の連載が使うので残す。
+- 消した図の画像は `images/smabo/` からも消す。ただし各ページの先頭のロードマップ（`<ページ>-rmap-0_v5.png`）は、Qiita の連載が使うので残す。
 - 最後の「次回」の節（ロードマップ図）を消す。本では Zenn が章の下に次の章へのリンクを出すので、Qiita の連載にある「次回」の節は付けない。
 - 「スマホ、PC、ESP32は全て「同一ネットワーク」に接続した状態で、以下手順を実行してください。」を `:::message` に入れる。
 
@@ -107,7 +107,7 @@ smabo のサイト（以下「サイト」）のガイドを変えたときに�
 | ファイル（`images/smabo/`） | 元 | 作り方 |
 |---|---|---|
 | `<ページ>-rmap-<番号>_v3.png`、`<ページ>-sys-<番号>_v3.png` | サイトの各ガイドの図 | `tools/render.py`（ライトテーマ、2 倍の解像度）。`convert.py` が `_v3` を付けてコピーする |
-| `roadmap-all_v4.png` | ロードマップ全体（どの項目も強調しない） | `tools/render_roadmap.py`。`convert.py` が `_v4`（`RMAP_REV`）を付けてコピーする |
+| `roadmap-all_v5.png` | ロードマップ全体（どの項目も強調しない） | `tools/render_roadmap.py`。`convert.py` が `_v5`（`RMAP_REV`）を付けてコピーする |
 | `asm_<名前>_v2.gif`（base, base_bread_board, hand, neck, smabo_tt_motor, smabo_arm）、`asm_<名前>.gif`（smabo_DG01D-E, smabo_DG01D-E_ld19） | `assembly_movie/<名前>.html` | `tools/record_assembly.py` で録画し、`tools/to_gif.py` で GIF にする。部品ごとに、はめる面が見える向きへカメラを回し、完成したら一周する |
 | `asm_<名前>_joint_range.gif`（hand, neck, arm） | `assembly_movie/<名前>_joint_range.html` | `tools/record_assembly.py`（スライダーを動かす）。今のファイルは 560px・10fps |
 | `<名前>.gif`（動画） | `astro/public/video/<名前>.mp4` | `tools/to_gif.py`。`plan_web`・`nav_goal_web`・`nav_pose_estimate_web` は `--width 800`、`ros_nav_plan_16x9` は `--width 480`、`img_proc_smabo_web` と `smabo-web-sensor` は `--width 420` で作った |

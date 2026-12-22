@@ -5,7 +5,7 @@ title: "🤖 smabo-ros（セットアップ・概要）"
 ## 概要
 
 :::message
-本ページは「[smabo-esp32](./smabo-esp32)」のガイドを実施している前提で話を進めます。
+本ページは「[smabo-mcu](./smabo-mcu)」のガイドを実施している前提で話を進めます。
 :::
 
 本ページでは「smabo-ros」のセットアップ手順について解説します。
@@ -22,9 +22,9 @@ ROS 2通信を使うことで、以降のガイドで登場する「ナビゲー
 
 smabo-rosの中は、下図のようになっています。
 
-![smabo-ros の内部（smabo-app・smabo-esp32 から来るデータを ROS 2 に変換し、ROS 2 ノードと Nav2・MoveIt2 などの ROS 2 のツールが ROS 2 で通信する）](/images/smabo/smabo-ros-sys-2_v6.png)
+![smabo-ros の内部（smabo-app・smabo-mcu から来るデータを ROS 2 に変換し、ROS 2 ノードと Nav2・MoveIt2 などの ROS 2 のツールが ROS 2 で通信する）](/images/smabo/smabo-ros-sys-2_v7.png)
 
-![smabo システム構成図（smabo-ros は smabo-app のサーバーにつなぐ外部端末の 1 つ）](/images/smabo/smabo-ros-sys-1_v5.png)
+![smabo システム構成図（smabo-ros は smabo-app のサーバーにつなぐ外部のプログラムの 1 つ）](/images/smabo/smabo-ros-sys-1_v6.png)
 
 ## 必要パーツ
 
@@ -139,11 +139,11 @@ smabo-webアクセス時に、右下に「smabo-app に接続中」と表示さ�
 
 ![smabo-web右下の接続表示](/images/smabo/web_app_connected.png)
 
-#### smabo-app <-> esp32の接続確認
+#### smabo-app <-> smabo-mcuの接続確認
 
-smabo-appの画面上部に「ESP32 接続中」と表示されればOKです。
+smabo-appの画面上部の「smabo-mcu」の枠で、「WebSocket」のランプが緑になればOKです。
 
-![smabo-appの画面上部の「ESP32 接続中」表示](/images/smabo/app_esp32_connected.png)
+![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](/images/smabo/app_mcu_connected.png)
 
 #### smabo-rosの起動
 
@@ -154,7 +154,7 @@ cd ~/smabo-ros
 ```
 
 ```bash
-SMABO_HUB_URL=ws://smabo-app.local:9090/ docker compose up
+SMABO_SERVER_URL=ws://smabo-app.local:9090 docker compose up
 ```
 
 #### smabo-rosの操作画面を開く
@@ -169,9 +169,9 @@ http://localhost:9091/
 
 #### smabo-app <-> 外部端末（smabo-ros）の接続確認
 
-smabo-webの「接続の確認」を開き、「外部端末」に`smabo-ros-bridge`が表示されればOKです。
+smabo-webの「接続の確認」を開き、「つながっているもの」に`smabo-ros-bridge`が表示されればOKです。
 
-![smabo-webの「接続の確認」の「外部端末」に、smabo-ros-bridgeが表示された状態](/images/smabo/web_ext_connected_v2.png)
+![smabo-webの「接続の確認」の「つながっているもの」に、smabo-ros-bridgeが表示された状態](/images/smabo/web_ext_connected_v3.png)
 <br>
 
 各種プログラムの起動、通信が確認できればOKです。

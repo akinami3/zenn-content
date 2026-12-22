@@ -19,7 +19,7 @@ SITE = "https://smabo-smartphone-robot.github.io"
 BOOK = "smabo-robot-guide"
 # chapter order: the site's sidebar. The startup procedure, a popup on the site, is written out in each chapter.
 PAGES = ["smabo-app", "smabo-web", "smabo_face", "smabo_sensors", "audioproc", "imgproc",
-         "base", "smabo-esp32", "hand", "neck", "mobile", "arm", "encmobile", "smabo-ros", "nav", "plan"]
+         "base", "smabo-mcu", "hand", "neck", "mobile", "arm", "encmobile", "smabo-ros", "nav", "plan"]
 
 astro, shots = sys.argv[1], sys.argv[2]
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -68,10 +68,10 @@ def startup_steps(ids):
 
 # images the site changed under the same name: the book copy gets a new name, since Zenn may keep
 # serving the old image (see SMABO_SYNC.md 5). Bump the suffix when the site changes one again.
-REVISED = {"/fritzing/png/arm.png": "_v2", "/fritzing/png/esp32_battery_box.png": "_v2",
+REVISED = {"/fritzing/png/arm.png": "_v2", "/fritzing/png/mcu_battery_box.png": "_v2",
            "/fritzing/png/hand.png": "_v2", "/fritzing/png/neck.png": "_v2",
-           "/fritzing/png/tt_motor.png": "_v2", "/images/esp32_breadboard_power_rails.png": "_v2",
-           "/images/esp32_web_rest_ping.png": "_v2", "/images/esp32_web_ws_ping.png": "_v2",
+           "/fritzing/png/tt_motor.png": "_v2", "/images/mcu_breadboard_power_rails.png": "_v2",
+           "/images/mcu_web_rest_ping.png": "_v2", "/images/mcu_web_ws_ping.png": "_v2",
            "/images/web_ros_connected.png": "_v2",
            # smabo-app 0.3.2: the send settings are shown from smabo-web's Config tab
            "/images/app_settings_speech_text.png": "_v2", "/images/app_settings_vision_results.png": "_v2",
@@ -81,7 +81,7 @@ REVISED = {"/fritzing/png/arm.png": "_v2", "/fritzing/png/esp32_battery_box.png"
            "/images/nav_slam_save.png": "_v4", "/images/nav_nav_start.png": "_v4",
            "/images/nav_goal_button.png": "_v4", "/images/plan_start.png": "_v4",
            "/images/plan_group_arm.png": "_v4", "/images/plan_goal_joints.png": "_v4",
-           "/images/plan_servo_settings.png": "_v2", "/images/web_ext_connected.png": "_v2"}
+           "/images/plan_servo_settings.png": "_v2", "/images/web_ext_connected.png": "_v3"}
 
 
 # the rendered diagrams (tools/render.py) get this suffix in the book: the site redrew them (protocol 2,
@@ -89,13 +89,14 @@ REVISED = {"/fritzing/png/arm.png": "_v2", "/fritzing/png/esp32_battery_box.png"
 # when the site's diagrams change again.
 DIAGRAM_REV = "_v3"
 # diagrams redrawn since, with their own suffix (the others are unchanged; re-rendering only moves the
-# dashed lines' animation). smabo-ros-sys-2: odom_node's label (smabo-app computes the odometry), then robot_manager in place of mode_manager (_v6).
-DIAGRAM_REVISED = {"smabo-ros-sys-2.png": "_v6"}
+# dashed lines' animation). smabo-ros-sys-2: odom_node's label (smabo-app computes the odometry), then robot_manager in place of mode_manager (_v6), then smabo-mcu in place of smabo-esp32 (_v7).
+DIAGRAM_REVISED = {"smabo-ros-sys-2.png": "_v7"}
 # the system diagram on each page (<page>-sys-<n>, all but smabo-ros's inside view above): redrawn with
-# smabo-ros as an extension joined to the smabo body frame
-SYSMAP_REV = "_v5"
-# the roadmaps (<page>-rmap-<n>, roadmap-all): split into 基礎 / 変形 / 機能拡張, smabo-ros moved down
-RMAP_REV = "_v4"
+# smabo-ros as an extension joined to the smabo body frame; _v6: smabo-esp32 renamed smabo-mcu
+SYSMAP_REV = "_v6"
+# the roadmaps (<page>-rmap-<n>, roadmap-all): split into 基礎 / 変形 / 機能拡張, smabo-ros moved down;
+# _v5: smabo-esp32 renamed smabo-mcu (スマホ+マイコン)
+RMAP_REV = "_v5"
 
 
 def diagram(name):
@@ -245,7 +246,7 @@ def introduction():
     org = "https://github.com/smabo-smartphone-robot"
     repos = [("smabo-app", "スマホアプリ（サーバー・顔・センサー・音声・画像処理）"),
              ("smabo-web", "操作・可視化 web アプリ"),
-             ("smabo-esp32", "ESP32 ファームウェア"),
+             ("smabo-mcu", "マイコンのファームウェア（既定はESP32）"),
              ("smabo-hardware", "3Dモデルと組み立て手順"),
              ("smabo-ros", "ROS 2 版（ナビゲーション・動作計画）"),
              ("smabo-sim", "シミュレータ"),

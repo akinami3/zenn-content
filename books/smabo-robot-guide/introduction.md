@@ -35,7 +35,7 @@ smabo（スマボ）は、手のひらサイズのスマホロボット（スマ
 この本は、以下のロードマップの順番に、smabo の作り方を解説します。
 上から順に進めていき、下の段の機能は、つながっている上の段の章を終えてから進めてください。
 
-![smabo 製作ガイドのロードマップ図](/images/smabo/roadmap-all_v4.png =400x)
+![smabo 製作ガイドのロードマップ図](/images/smabo/roadmap-all_v5.png =400x)
 
 ## リポジトリ
 
@@ -45,7 +45,7 @@ smabo のソースコードと3Dモデルは、GitHub の [smabo-smartphone-robo
 |---|---|
 | [smabo-app](https://github.com/smabo-smartphone-robot/smabo-app) | スマホアプリ（サーバー・顔・センサー・音声・画像処理） |
 | [smabo-web](https://github.com/smabo-smartphone-robot/smabo-web) | 操作・可視化 web アプリ |
-| [smabo-esp32](https://github.com/smabo-smartphone-robot/smabo-esp32) | ESP32 ファームウェア |
+| [smabo-mcu](https://github.com/smabo-smartphone-robot/smabo-mcu) | マイコンのファームウェア（既定はESP32） |
 | [smabo-hardware](https://github.com/smabo-smartphone-robot/smabo-hardware) | 3Dモデルと組み立て手順 |
 | [smabo-ros](https://github.com/smabo-smartphone-robot/smabo-ros) | ROS 2 版（ナビゲーション・動作計画） |
 | [smabo-sim](https://github.com/smabo-smartphone-robot/smabo-sim) | シミュレータ |

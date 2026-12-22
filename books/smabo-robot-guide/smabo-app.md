@@ -14,7 +14,7 @@ smabo-appはsmaboの中で
 
 の役割を担います。
 
-![smabo システム構成図（smabo-app をハイライト）](/images/smabo/smabo-app-sys-1_v5.png)
+![smabo システム構成図（smabo-app をハイライト）](/images/smabo/smabo-app-sys-1_v6.png)
 
 ## 必要パーツ
 
