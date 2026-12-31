@@ -11,7 +11,7 @@ with sync_playwright() as p:
     ctx = b.new_context(viewport={"width": 1100, "height": 900}, color_scheme="light", device_scale_factor=2)
     pg = ctx.new_page()
     for f in PAGES:
-        pg.goto(f"{SITE}/guides/{f}/")
+        pg.goto(f"{SITE}/ja/guides/{f}/")  # the Japanese pages (English is at /guides/)
         pg.evaluate("() => { document.documentElement.dataset.theme = 'light'; const s = document.createElement('style'); s.textContent = 'astro-dev-toolbar{display:none!important}'; document.head.appendChild(s); }")
         pg.wait_for_timeout(2500)
         els = pg.locator("main .rmap-wrap, main .sys-wrap, main iframe")

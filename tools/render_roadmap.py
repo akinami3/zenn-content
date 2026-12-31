@@ -10,8 +10,8 @@ with sync_playwright() as p:
     def strip_active(route):
         r = route.fetch()
         route.fulfill(response=r, body=r.text().replace('data-active="app"', 'data-active=""', 1))
-    pg.route("**/guides/smabo-app/", strip_active)
-    pg.goto(f"{SITE}/guides/smabo-app/")
+    pg.route("**/ja/guides/smabo-app/", strip_active)
+    pg.goto(f"{SITE}/ja/guides/smabo-app/")  # the Japanese page
     pg.evaluate("() => { document.documentElement.dataset.theme = 'light'; const s = document.createElement('style'); s.textContent = 'astro-dev-toolbar{display:none!important}'; document.head.appendChild(s); }")
     pg.wait_for_timeout(2500)
     pg.locator("main .rmap-wrap").first.screenshot(path=out)

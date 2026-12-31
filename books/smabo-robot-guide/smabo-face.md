@@ -1,5 +1,5 @@
 ---
-title: "smaboの顔', smaboの顔"
+title: "smaboの顔"
 ---
 
 ## 概要

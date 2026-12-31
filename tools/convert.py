@@ -1,4 +1,4 @@
-"""Make the Zenn book from the smabo site's Japanese guides.
+"""Make the Zenn book from the smabo site's Japanese guides (docs/ja/).
 
     python3 tools/convert.py <site astro dir> <rendered diagrams dir>
 
@@ -33,6 +33,13 @@ EMOJI = {m.group(2): m.group(1) for m in re.finditer(
     r"label: '(\S+)\s[^']*'.*?slug: 'guides/([\w-]+)'", open(os.path.join(astro, "astro.config.mjs")).read())}
 
 
+def read_ja(rel):
+    """a Japanese page of the site (under docs/ja/ since 2026-12-31, when English became the default),
+    with its /ja/ links made plain site paths again (link() puts /ja back for links to the site)"""
+    text = open(os.path.join(astro, "src/content/docs/ja", rel)).read()
+    return re.sub(r'(["(])/ja/', r"\1/", text)
+
+
 def slug(page):
     return page.replace("_", "-")
 
@@ -42,7 +49,10 @@ def link(path):
     m = re.fullmatch(r"/guides/([\w-]+)/?(?:#.*)?", path)
     if m and m.group(1) in PAGES:
         return "./" + slug(m.group(1))
-    return SITE + path
+    # a page is under /ja/ on the site; a file (an image, a PDF, an STL...) is not
+    if re.search(r"\.\w+(?:[?#].*)?$", path.split("/")[-1]):
+        return SITE + path
+    return SITE + "/ja" + path
 
 
 def heading_id(text):
@@ -52,7 +62,7 @@ def heading_id(text):
 
 def startup_steps(ids):
     """the startup page's lead line and the sections listed in a data-steps attribute, one level down (####)"""
-    text = open(os.path.join(astro, "src/content/docs/guides/startup.md")).read()
+    text = read_ja("guides/startup.md")
     body = re.match(r"---\n.*?\n---\n(.*)", text, re.S).group(1)
     parts = re.split(r"^## (.+)$", body, flags=re.M)
     lead, sections = parts[0].strip(), dict(zip(parts[1::2], parts[2::2]))
@@ -116,10 +126,10 @@ def copy_image(src_rel, name=None):
 
 
 def convert(page):
-    text = open(os.path.join(astro, "src/content/docs/guides", page + ".md")).read()
+    text = read_ja(f"guides/{page}.md")
     fm, body = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S).groups()
     title = re.search(r'^title:\s*"?(.*?)"?$', fm, re.M).group(1)
-    site_url = f"{SITE}/guides/{page}/"
+    site_url = f"{SITE}/ja/guides/{page}/"
 
     # the startup popup link -> the listed startup steps, written out under the chapter's 起動手順 heading
     body = re.sub(r'「<a href="/guides/startup/" data-steps="([^"]*)">[^<]*</a>」の内容を実行してください。',
@@ -221,7 +231,7 @@ def hero_clip(slides):
 
 def introduction():
     """the first chapter: the site's top page (hero image, features) and the whole roadmap"""
-    text = open(os.path.join(astro, "src/content/docs/index.md")).read()
+    text = read_ja("index.md")
     hero = re.search(r'src=\\"(/images/[^\\]+)\\" alt=\\"([^\\]+)\\"', text)
     # since 2026-12-31 the top shows clips (hero-slides): the book has the first one as a GIF
     slides = re.search(r'data-dir=\\"/video/([^\\]+)/\\" data-clips=\\"([^,\\]+).*?aria-label=\\"([^\\]+)\\"', text)
