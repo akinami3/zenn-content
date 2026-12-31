@@ -1,5 +1,5 @@
 ---
-title: "🧩 ベースパーツの作成"
+title: "ベースパーツの作成"
 ---
 
 ## 概要
@@ -13,10 +13,10 @@ title: "🧩 ベースパーツの作成"
 具体的には、以下の内容を実施します。
 
 - 自分のスマホのサイズに合わせた3Dモデルの修正
-![Fusionでスマホ長手方向の内側面をExtrudeしてサイズを合わせる](/images/smabo/base_long_inner_extrude.jpg)
+![Fusionでスマホ長手方向の内側面をExtrudeしてサイズを合わせる](/images/smabo/base-long-inner-extrude.jpg)
 
 - ベースパーツの3Dプリンタによる印刷
-![3Dプリンタで印刷したsmaboのベースパーツ](/images/smabo/base_print_base.jpg)
+![3Dプリンタで印刷したsmaboのベースパーツ](/images/smabo/base-print-base.jpg)
 
 ## 必要パーツ
 
@@ -87,33 +87,33 @@ smaboでは、スマートフォンを固定することができますが、ス
 **fusion360の場合の具体的な手順**
 
 左側タブの「Upload」をクリックします。
-![Fusionの左側タブの「Upload」ボタン](/images/smabo/base_fusion_upload.jpg)
+![Fusionの左側タブの「Upload」ボタン](/images/smabo/base-fusion-upload.jpg)
 <br>
 
 「Select Files」をクリックします。
-![Fusionのアップロード画面の「Select Files」](/images/smabo/base_fusion_select_files.jpg)
+![Fusionのアップロード画面の「Select Files」](/images/smabo/base-fusion-select-files.jpg)
 <br>
 
 「smartphone_long_width_75_height_11.step」を選択します。
-![smartphone_long_width_75_height_11.stepを選択する画面](/images/smabo/base_fusion_select_long_step.jpg)
+![smartphone_long_width_75_height_11.stepを選択する画面](/images/smabo/base-fusion-select-long-step.jpg)
 <br>
 
 インポートが完了したら、smartphone_long_width_75_height_11を開きます。
 
 外側面を選択した状態で「Extrude」をクリックします。
-![Fusionでスマホ長手方向の外側面を選択してExtrude](/images/smabo/base_long_outer_extrude.jpg)
+![Fusionでスマホ長手方向の外側面を選択してExtrude](/images/smabo/base-long-outer-extrude.jpg)
 <br>
 
 長さを「スマホの長手方向/2」 + 3 + 1 に設定します。
-![外側面のExtrude長さを「スマホの長手方向/2 + 3 + 1」に設定](/images/smabo/base_long_outer_length.jpg)
+![外側面のExtrude長さを「スマホの長手方向/2 + 3 + 1」に設定](/images/smabo/base-long-outer-length.jpg)
 <br>
 
 同様に内側面を選択した状態で「Extrude」をクリックします。
-![Fusionでスマホ長手方向の内側面をExtrudeしてサイズを合わせる](/images/smabo/base_long_inner_extrude.jpg)
+![Fusionでスマホ長手方向の内側面をExtrudeしてサイズを合わせる](/images/smabo/base-long-inner-extrude.jpg)
 <br>
 
 長さを「スマホの長手方向/2」 +  1 に設定します。
-![内側面のExtrude長さを「スマホの長手方向/2 + 1」に設定](/images/smabo/base_long_inner_length.jpg)
+![内側面のExtrude長さを「スマホの長手方向/2 + 1」に設定](/images/smabo/base-long-inner-length.jpg)
 :::
 
 また、「固定部の上側面〜下側面」までの長さは
@@ -125,19 +125,19 @@ smaboでは、スマートフォンを固定することができますが、ス
 **fusion360の場合の具体的な手順**
 
 上面を選択し、「Extrude」をクリックします。
-![Fusionで上面を選択してExtrude](/images/smabo/base_long_top_extrude.jpg)
+![Fusionで上面を選択してExtrude](/images/smabo/base-long-top-extrude.jpg)
 <br>
 
 長さを「スマホの厚さ」+ 1 + 3 に設定します。
-![上面のExtrude長さを「スマホの厚さ + 1 + 3」に設定](/images/smabo/base_long_top_length.jpg)
+![上面のExtrude長さを「スマホの厚さ + 1 + 3」に設定](/images/smabo/base-long-top-length.jpg)
 <br>
 
 下面を選択し、「Extrude」をクリックします。
-![Fusionで下面を選択してExtrude](/images/smabo/base_long_bottom_extrude.jpg)
+![Fusionで下面を選択してExtrude](/images/smabo/base-long-bottom-extrude.jpg)
 <br>
 
 長さを「スマホの厚さ」+ 1 に設定します。
-![下面のExtrude長さを「スマホの厚さ + 1」に設定](/images/smabo/base_long_bottom_length.jpg)
+![下面のExtrude長さを「スマホの厚さ + 1」に設定](/images/smabo/base-long-bottom-length.jpg)
 :::
 
 #### 上下固定用パーツ
@@ -172,7 +172,7 @@ smaboでは、スマートフォンを固定することができますが、ス
 **fusion360の場合の具体的な手順**
 
 左上から「File」->「Export」を選択します。
-![Fusionの「File」→「Export」メニュー](/images/smabo/base_fusion_export_menu.jpg)
+![Fusionの「File」→「Export」メニュー](/images/smabo/base-fusion-export-menu.jpg)
 <br>
 
 それぞれ、以下のように設定し「Export」を選択し、ファイルをエクスポートします。
@@ -180,7 +180,7 @@ smaboでは、スマートフォンを固定することができますが、ス
 - Type：stl
 - Location：任意の場所
 
-![FusionのExport設定（Typeをstlに指定）](/images/smabo/base_fusion_export_settings.jpg)
+![FusionのExport設定（Typeをstlに指定）](/images/smabo/base-fusion-export-settings.jpg)
 :::
 
 ## パーツの印刷
@@ -198,22 +198,26 @@ smaboでは、スマートフォンを固定することができますが、ス
 - サポート材は必ずONにした状態で印刷
 :::
 
-- smabo-hardware/stl/base/base.stl
-    ![3Dプリンタで印刷したsmaboのベースパーツ](/images/smabo/base_print_base.jpg)
+- smabo-hardware/stl/base/base.stl × 4
+    ![3Dプリンタで印刷したsmaboのベースパーツ](/images/smabo/base-print-base.jpg)
 
 - smabo-hardware/stl/base/cover_back_bread_board.stl
-    ![3Dプリントしたcover_back_bread_board（背面カバー）](/images/smabo/base_print_cover_back_bread_board.jpg)
+    ![3Dプリントしたcover_back_bread_board（背面カバー）](/images/smabo/base-print-cover-back-bread-board.jpg)
 
 - smabo-hardware/stl/smart_phone/cover_smartphone_base.stl
-    ![3Dプリントしたcover_smartphone_base](/images/smabo/base_print_cover_smartphone_base.jpg)
+    ![3Dプリントしたcover_smartphone_base](/images/smabo/base-print-cover-smartphone-base.jpg)
 
 - smabo-hardware/stl/smart_phone/smartphone_long_width_75_height_11.stl（元サイズからお持ちのスマホ用に調整したもの） × 2
   - 左右で同じパーツを使用するため2つ印刷します
-    ![3Dプリントしたsmartphone_long（スマホ固定パーツ・長辺用）](/images/smabo/base_print_smartphone_long.jpg)
+    ![3Dプリントしたsmartphone_long（スマホ固定パーツ・長辺用）](/images/smabo/base-print-smartphone-long.jpg)
 
 - smabo-hardware/stl/smart_phone/smartphone_short_width_37_height_11.stl（元サイズからお持ちのスマホ用に調整したもの）× 2
   - 上下で同じパーツを使用するため2つ印刷します
-    ![3Dプリントしたsmartphone_short（スマホ固定パーツ・短辺用）](/images/smabo/base_print_smartphone_short.jpg)
+    ![3Dプリントしたsmartphone_short（スマホ固定パーツ・短辺用）](/images/smabo/base-print-smartphone-short.jpg)
+
+- smabo-hardware/stl/base/half_wall_plate.stl × 6
+  - 1つの穴を2枚でふさぐため6つ印刷します
+    ![3Dプリントしたhalf_wall_plate](/images/smabo/base-print-half-wall-plate.jpg)
 
 ## 組み立て手順
 
@@ -221,7 +225,7 @@ smaboでは、スマートフォンを固定することができますが、ス
 
 ※ 動画には、前回までに印刷したパーツも含まれます
 
-![ベースパーツ 組み立て手順](/images/smabo/asm_base_v2.gif)
+![ベースパーツ 組み立て手順](/images/smabo/asm_base_v3.gif)
 
 :::message
 **組み立ての際のポイント**
@@ -240,11 +244,6 @@ smaboでは、スマートフォンを固定することができますが、ス
 ## 配線
 
 今回、配線はありません。
-
-## 完成形
-
-今回作成したロボットの完成形は下図のようになります。
-![ベースパーツを組み立てたsmaboの完成形](/images/smabo/base_complete.jpg)
 
 ## 動作手順
 

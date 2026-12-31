@@ -1,5 +1,5 @@
 ---
-title: "🦾 ロボットアーム"
+title: "ロボットアーム"
 ---
 
 ## 概要
@@ -12,7 +12,7 @@ title: "🦾 ロボットアーム"
 
 具体的には、以下の内容を実施します。
 - ロボットアームのコントローラー制御
-    ![](/images/smabo/smabo_arm_manual.gif)
+    ![](/images/smabo/smabo-arm-manual.gif)
 
 ## 必要パーツ
 
@@ -38,43 +38,43 @@ title: "🦾 ロボットアーム"
 :::
 
 - smabo-hardware/stl/arm/sg90/sg90_1_L.stl
-    ![alt text](/images/smabo/arm_print_sg90_1_l.png)
+    ![alt text](/images/smabo/arm-print-sg90-1-l.png)
 
 - smabo-hardware/stl/arm/sg90/sg90_1_R.stl
-    ![alt text](/images/smabo/arm_print_sg90_1_r.png)
+    ![alt text](/images/smabo/arm-print-sg90-1-r.png)
 
 - smabo-hardware/stl/arm/sg90/sg90_2.stl
-    ![alt text](/images/smabo/arm_print_sg90_2.png)
+    ![alt text](/images/smabo/arm-print-sg90-2.png)
 
 - smabo-hardware/stl/arm/sg90/sg90_3_concave.stl
-  ![alt text](/images/smabo/arm_print_sg90_3_concave.png)
+  ![alt text](/images/smabo/arm-print-sg90-3-concave.png)
 
 - smabo-hardware/stl/arm/sg90/sg90_3_convex.stl
-    ![alt text](/images/smabo/arm_print_sg90_3_convex.png)
+    ![alt text](/images/smabo/arm-print-sg90-3-convex.png)
 
 - smabo-hardware/stl/arm/sg90/sg90_4_concave.stl
-    ![alt text](/images/smabo/arm_print_sg90_4_concave.png)
+    ![alt text](/images/smabo/arm-print-sg90-4-concave.png)
 
 - smabo-hardware/stl/arm/sg90/sg90_4_convex.stl
-    ![alt text](/images/smabo/arm_print_sg90_4_convex.png)
+    ![alt text](/images/smabo/arm-print-sg90-4-convex.png)
 
 - smabo-hardware/stl/arm/sg90/sg90_5_concave.stl
-    ![alt text](/images/smabo/arm_print_sg90_5_concave.png)
+    ![alt text](/images/smabo/arm-print-sg90-5-concave.png)
 
 - smabo-hardware/stl/arm/sg90/sg90_5_convex.stl
-    ![alt text](/images/smabo/arm_print_sg90_5_convex.png)
+    ![alt text](/images/smabo/arm-print-sg90-5-convex.png)
 
 - smabo-hardware/stl/arm/sg90/sg90_5_hand.stl
-    ![alt text](/images/smabo/arm_print_sg90_5_hand.png)
+    ![alt text](/images/smabo/arm-print-sg90-5-hand.png)
 
 - smabo-hardware/stl/base/pca9685_stopper_l.stl
   - 背面でpca9685を固定していた時と同じパーツを使用します。
-    ![](/images/smabo/mcu_print_pca9685_stopper_l.png)
+    ![](/images/smabo/mcu-print-pca9685-stopper-l.png)
 
 - smabo-hardware/stl/base/pca9685_stopper_r_top.stl × 2
   - 背面でpca9685を固定していた時と同じパーツを使用します。
   - 左右で同じパーツを使用するため、2つ印刷します
-    ![](/images/smabo/mcu_print_pca9685_stopper_r_top.png)
+    ![](/images/smabo/mcu-print-pca9685-stopper-r-top.png)
 
 ## 組み立て手順
 
@@ -82,7 +82,7 @@ title: "🦾 ロボットアーム"
 
 ※ 動画には、前回までに印刷したパーツも含まれます
 
-![ロボットアーム 組み立て手順](/images/smabo/asm_smabo_arm_v2.gif)
+![ロボットアーム 組み立て手順](/images/smabo/asm_smabo_arm_v3.gif)
 
 :::message
 **組み立ての際のポイント**
@@ -90,42 +90,42 @@ title: "🦾 ロボットアーム"
 組み立て動画では、SG90、pca9685の取り付け手順は分からないため、以下に記載します。
 
 なお、各関節の可動範囲は下動画のようになるため、参考にしながら組み立ててください。
-![ロボットアーム 可動範囲](/images/smabo/asm_arm_joint_range.gif)
+![ロボットアーム 可動範囲](/images/smabo/asm_arm_joint_range_v3.gif)
 <br>
 
 下図のように「sg90_1_L」と「sg90_1_R」でsg90を固定し、ボディに取り付けます。
 （凹んでいる部分に、ケーブルが通るように取り付けてください）
 
-![alt text](/images/smabo/arm_assemble_sg90_1.webp)
-![alt text](/images/smabo/arm_assemble_sg90_1_body.webp)
+![alt text](/images/smabo/arm-assemble-sg90-1.webp)
+![alt text](/images/smabo/arm-assemble-sg90-1-body.webp)
 <br>
 
 smaboの背面に設置されていたpca9685のサーボモータドライバを、「pca9685_stopper_l.stl」「pca9685_stopper_r_top.stl × 2」でsmaboの上部に付け替えます（ケーブルの長さが足りないため）。
 
-![alt text](/images/smabo/arm_assemble_pca9685_top.webp)
+![alt text](/images/smabo/arm-assemble-pca9685-top.webp)
 <br>
 
 「sg90_2」を上から被せてホーンをはめ込みます（工具不要でも組み立て可能ですが、SG90に付属のネジでホーンとサーボを固定してもOKです）。
 
-![alt text](/images/smabo/arm_assemble_sg90_2.webp)
+![alt text](/images/smabo/arm-assemble-sg90-2.webp)
 <br>
 
 アームの本体部分を組み立てます。
 「sg90_3_concave」と「sg90_3_convex」、「sg90_4_concave」と「sg90_4_convex」、「sg90_5_concave」と「sg90_5_convex」をそれぞれ組み合わせて、アームの本体部分を作ります。
 
-![alt text](/images/smabo/arm_assemble_sg90_3.webp)
-![alt text](/images/smabo/arm_assemble_sg90_4.webp)
-![alt text](/images/smabo/arm_assemble_sg90_5.webp)
+![alt text](/images/smabo/arm-assemble-sg90-3.webp)
+![alt text](/images/smabo/arm-assemble-sg90-4.webp)
+![alt text](/images/smabo/arm-assemble-sg90-5.webp)
 <br>
 
 ハンドを取り付けます。
 「sg90_5_hand」を取り付けます。
 
-![alt text](/images/smabo/arm_assemble_hand.webp)
+![alt text](/images/smabo/arm-assemble-hand.webp)
 <br>
 
 最後に、ボディにアームを取り付けます。
-![alt text](/images/smabo/arm_complete.webp)
+![alt text](/images/smabo/arm-complete.webp)
 
 :::
 
@@ -163,22 +163,22 @@ smaboの背面に設置されていたpca9685のサーボモータドライバ�
 
 | 接続先1 | 接続先2 | 補足 |
 | --- | --- | --- |
-| SG90（アームの関節1）のコネクタ | PCA9685のchannel 3 | - |
-| SG90（アームの関節2）のコネクタ | PCA9685のchannel 4 | - |
-| SG90（アームの関節3）のコネクタ | PCA9685のchannel 5 | - |
-| SG90（アームの関節4）のコネクタ | PCA9685のchannel 6 | - |
+| SG90（アームの関節1）のコネクタ | PCA9685のchannel 4 | - |
+| SG90（アームの関節2）のコネクタ | PCA9685のchannel 5 | - |
+| SG90（アームの関節3）のコネクタ | PCA9685のchannel 6 | - |
+| SG90（アームの関節4）のコネクタ | PCA9685のchannel 7 | - |
 
 ESP32-DevKitC（config.esp32-classic.jsonに記載のデフォルト設定の場合）の配線図は、以下になります。
 
-※ デフォルト設定の場合、アームの根本の関節からchannel=3, channel=4, channel=5, channel=6に接続してください。
+※ デフォルト設定の場合、アームの根本の関節からchannel=4, channel=5, channel=6, channel=7に接続してください。
 
-![アーム用サーボ4個とPCA9685・ESP32の配線図](/images/smabo/fritzing_arm_v2.png)
+![アーム用サーボ4個とPCA9685・ESP32の配線図](/images/smabo/fritzing_arm_v3.png)
 
 ## 完成形
 
 今回作成したロボットの完成形は下図のようになります。
 
-![alt text](/images/smabo/arm_complete.webp)
+![alt text](/images/smabo/arm-complete.webp)
 
 ## 動作手順
 
@@ -204,7 +204,7 @@ http://smabo-app.local:9090/
 
 smabo-webは、smabo-appの「smabo-webを開く」ボタンからも開くことが可能です。
 
-![smabo-appの設定画面の「smabo-webを開く」ボタン](/images/smabo/app_open_web.png)
+![smabo-appの設定画面の「smabo-webを開く」ボタン](/images/smabo/app-open-web.png)
 
 :::message
 smabo-appは、バックグラウンド動作に対応していませんが、「smabo-webを開く」ボタン経由で開いた場合は、smabo-app上でsmabo-webを開くことになるため、通信状態は維持されます。
@@ -214,43 +214,43 @@ smabo-appは、バックグラウンド動作に対応していませんが、�
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-![smabo-web右下の接続表示](/images/smabo/web_app_connected.png)
+![smabo-web右下の接続表示](/images/smabo/web-app-connected.png)
 
 #### smabo-app <-> smabo-mcuの接続確認
 
 smabo-appの画面上部の「smabo-mcu」の枠で、「WebSocket」のランプが緑になればOKです。
 
-![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](/images/smabo/app_mcu_connected.png)
+![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](/images/smabo/app-mcu-connected.png)
 
 #### smabo-web <-> smabo-mcuの接続確認
 
-「設定（Config）」タブの「マイコン (smabo-mcu)」→「マイコンの接続確認」で、「REST (web↔smabo-mcu)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
+「設定」タブの「マイコン (smabo-mcu)」→「マイコンの接続確認」で、「REST (web↔smabo-mcu)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-![smabo-webからマイコンへのREST疎通確認（OK表示）](/images/smabo/mcu_web_rest_ping_v2.png)
+![smabo-webからマイコンへのREST疎通確認（OK表示）](/images/smabo/mcu-web-rest-ping.png)
 
 ### サーボ設定
 
-smabo-webの「設定（Config）」タブの「モード（Modes）/サーボ（servos）」にて、各サーボの設定を変更可能です。
+smabo-webの「設定」タブの「モード/サーボ」にて、各サーボの設定を変更可能です。
 
 - 「arm_joint_1」「arm_joint_2」「arm_joint_3」「arm_joint_4」を有効化
 
 します。
 
-![alt text](/images/smabo/arm_servo_enable.webp)
+![alt text](/images/smabo/arm-servo-enable.webp)
 
 ### コントローラー制御
 
 コントローラー制御の手順を説明します。
 
-「設定（Config）」タブの「モード（Modes）/サーボ（servos）」にて、arm_joint_1～4の
+「設定」タブの「モード/サーボ」にて、arm_joint_1～4の
 
-- 「mode」を「manual」
+- 「モード」を「手動」
 
-に設定し、「保存（Save）」をクリックしてください。
+に設定し、「保存」をクリックしてください。
 
-![alt text](/images/smabo/arm_servo_mode_manual.webp)
+![alt text](/images/smabo/arm-servo-mode-manual.webp)
 <br>
 
-「サーボ（Servo）」タブで各サーボの角度を変更すると、それに合わせてアームが動作します。
+「サーボ」タブで各サーボの角度を変更すると、それに合わせてアームが動作します。
 
-![](/images/smabo/smabo_arm_manual.gif)
+![](/images/smabo/smabo-arm-manual.gif)

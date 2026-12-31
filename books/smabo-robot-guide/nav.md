@@ -1,5 +1,5 @@
 ---
-title: "🗺️ ナビゲーション"
+title: "ナビゲーション"
 ---
 
 ## 概要
@@ -13,9 +13,9 @@ title: "🗺️ ナビゲーション"
 具体的には、以下の内容を実施します。
 
 - SLAMの実施
-    ![](/images/smabo/nav_slam_real.gif)
+    ![](/images/smabo/nav-slam-real.gif)
 - ナビゲーションの実施
-    ![](/images/smabo/nav_goal_real.gif)
+    ![](/images/smabo/nav-goal-real.gif)
 
 ## 必要パーツ
 
@@ -42,13 +42,13 @@ title: "🗺️ ナビゲーション"
 :::
 
 - smabo-hardware/stl/lidar/ld19/ld19_base.stl
-    ![3DプリントしたLD19の土台パーツld19_base](/images/smabo/nav_print_ld19_base.png)
+    ![3DプリントしたLD19の土台パーツld19_base](/images/smabo/nav-print-ld19-base.png)
 
 - smabo-hardware/stl/lidar/ld19/ld19_stopper1.stl
-    ![3DプリントしたLD19固定パーツld19_stopper1](/images/smabo/nav_print_ld19_stopper1.png)
+    ![3DプリントしたLD19固定パーツld19_stopper1](/images/smabo/nav-print-ld19-stopper1.png)
 
 - smabo-hardware/stl/lidar/ld19/ld19_stopper2.stl
-    ![3DプリントしたLD19固定パーツld19_stopper2](/images/smabo/nav_print_ld19_stopper2.png)
+    ![3DプリントしたLD19固定パーツld19_stopper2](/images/smabo/nav-print-ld19-stopper2.png)
 
 ## 組み立て手順
 
@@ -56,7 +56,7 @@ title: "🗺️ ナビゲーション"
 
 ※ 動画には、前回までに印刷したパーツも含まれます
 
-![ナビゲーション 組み立て手順](/images/smabo/asm_smabo_DG01D-E_ld19.gif)
+![ナビゲーション 組み立て手順](/images/smabo/asm_smabo_DG01D-E_ld19_v3.gif)
 
 ## 配線
 
@@ -65,7 +65,7 @@ title: "🗺️ ナビゲーション"
 
 SAD101購入時についていた、**+極のジャンプワイヤーは必ず外してください**。
 ついたままだと、**ESP32, アクチュエータが破損する**可能性があります。
-![ブレッドボード中央のジャンプワイヤーを外す](/images/smabo/mcu_breadboard_remove_jumper.png)
+![ブレッドボード中央のジャンプワイヤーを外す](/images/smabo/mcu-breadboard-remove-jumper.png)
 :::
 
 下記表の内容に従って、配線します。
@@ -129,13 +129,13 @@ SAD101購入時についていた、**+極のジャンプワイヤーは必ず�
 
 ESP32-DevKitC（config.esp32-classic.jsonに記載のデフォルト設定の場合）の配線図は、以下になります。
 
-![LiDAR LD19・エンコーダ付きモーターDG01D-EとESP32の配線図](/images/smabo/fritzing_nav.png)
+![LiDAR LD19・エンコーダ付きモーターDG01D-EとESP32の配線図](/images/smabo/fritzing_nav_v2.png)
 
 ## 完成形
 
 今回作成したロボットの完成形は下図のようになります。
 
-![LiDAR LD19を載せたナビゲーションロボットの完成形](/images/smabo/nav_complete.jpg)
+![LiDAR LD19を載せたナビゲーションロボットの完成形](/images/smabo/nav-complete.jpg)
 
 ## 動作手順
 
@@ -163,7 +163,7 @@ http://smabo-app.local:9090/
 
 smabo-webは、smabo-appの「smabo-webを開く」ボタンからも開くことが可能です。
 
-![smabo-appの設定画面の「smabo-webを開く」ボタン](/images/smabo/app_open_web.png)
+![smabo-appの設定画面の「smabo-webを開く」ボタン](/images/smabo/app-open-web.png)
 
 :::message
 smabo-appは、バックグラウンド動作に対応していませんが、「smabo-webを開く」ボタン経由で開いた場合は、smabo-app上でsmabo-webを開くことになるため、通信状態は維持されます。
@@ -173,19 +173,19 @@ smabo-appは、バックグラウンド動作に対応していませんが、�
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-![smabo-web右下の接続表示](/images/smabo/web_app_connected.png)
+![smabo-web右下の接続表示](/images/smabo/web-app-connected.png)
 
 #### smabo-app <-> smabo-mcuの接続確認
 
 smabo-appの画面上部の「smabo-mcu」の枠で、「WebSocket」のランプが緑になればOKです。
 
-![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](/images/smabo/app_mcu_connected.png)
+![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](/images/smabo/app-mcu-connected.png)
 
 #### smabo-web <-> smabo-mcuの接続確認
 
-「設定（Config）」タブの「マイコン (smabo-mcu)」→「マイコンの接続確認」で、「REST (web↔smabo-mcu)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
+「設定」タブの「マイコン (smabo-mcu)」→「マイコンの接続確認」で、「REST (web↔smabo-mcu)」の右の「Ping」ボタンをクリックし、OKと表示されれば良いです。
 
-![smabo-webからマイコンへのREST疎通確認（OK表示）](/images/smabo/mcu_web_rest_ping_v2.png)
+![smabo-webからマイコンへのREST疎通確認（OK表示）](/images/smabo/mcu-web-rest-ping.png)
 
 #### smabo-rosの起動
 
@@ -213,10 +213,10 @@ http://localhost:9091/
 
 smabo-webの「接続の確認」を開き、「つながっているもの」に`smabo-ros-bridge`が表示されればOKです。
 
-![smabo-webの「接続の確認」の「つながっているもの」に、smabo-ros-bridgeが表示された状態](/images/smabo/web_ext_connected_v3.png)
+![smabo-webの「接続の確認」の「つながっているもの」に、smabo-ros-bridgeが表示された状態](/images/smabo/web-ext-connected.png)
 <br>
 
-次に、smabo-webの「設定（Config）」タブにて
+次に、smabo-webの「設定」タブにて
 
 - 「dc_drive」と、その中の「encoder」
 - 「lidar」
@@ -227,47 +227,47 @@ smabo-webの「接続の確認」を開き、「つながっているもの」�
 
 SLAMの手順を説明します。
 
-smabo-rosの操作画面の「ナビゲーション（Navigation）」タブで、「Nav2 を開始（Start Nav2）」をクリックし、「Nav2 実行中、地図なし（Nav2 running, no map）」と表示されるまで待ちます。
+smabo-rosの操作画面の「ナビゲーション」タブで、「Nav2 を開始」をクリックし、「Nav2 実行中、地図なし」と表示されるまで待ちます。
 
-smabo-rosの操作画面の「ナビゲーション（Navigation）」タブの「SLAM」にて、「SLAM を開始（Start SLAM）」をクリックします。
+smabo-rosの操作画面の「ナビゲーション」タブの「SLAM」にて、「SLAM を開始」をクリックします。
 
-![smabo-rosの操作画面のNavigation/SLAMタブ。「Start SLAM」ボタンを赤枠で囲んだ画面](/images/smabo/nav_slam_start_v4.png)
+![smabo-rosの操作画面のNavigation/SLAMタブ。「Start SLAM」ボタンを赤枠で囲んだ画面](/images/smabo/nav-slam-start.png)
 <br>
 
-smabo-webの「走行（Drive）」タブにて、コントローラーでsmaboを操作して、地図を作成します。
-  - smabo-web（「走行（Drive）」タブ）とsmabo-rosの操作画面（「ナビゲーション（Navigation）」タブ）をブラウザで左右に並べると、smaboを操作しながら、地図の作成状況を確認できます。
+smabo-webの「走行」タブにて、コントローラーでsmaboを操作して、地図を作成します。
+  - smabo-web（「走行」タブ）とsmabo-rosの操作画面（「ナビゲーション」タブ）をブラウザで左右に並べると、smaboを操作しながら、地図の作成状況を確認できます。
 
-![左側にsmabo-webの「Drive」タブ、右側にsmabo-rosの操作画面の「Navigation」タブを並べ、Viewに作成途中の地図が表示されている画面](/images/smabo/nav_slam_drive_split_v4.png)
+![左側にsmabo-webの「走行」タブ、右側にsmabo-rosの操作画面の「ナビゲーション」タブを並べ、「表示」に作成途中の地図が表示されている画面](/images/smabo/nav-slam-drive-split.png)
 <br>
 
-地図が完成したら、任意の地図名を入力して「保存（Save）」をクリックします。
+地図が完成したら、任意の地図名を入力して「保存」をクリックします。
 
-![smabo-rosの操作画面のNavigation/SLAMタブ。地図名の入力欄と「Save」ボタンを赤枠で囲んだ画面](/images/smabo/nav_slam_save_v4.png)
+![smabo-rosの操作画面のナビゲーション/SLAMタブ。地図名の入力欄と「保存」ボタンを赤枠で囲んだ画面](/images/smabo/nav-slam-save.png)
 
-![](/images/smabo/nav_slam_real.gif)
+![](/images/smabo/nav-slam-real.gif)
 
 ### ナビゲーション
 
-smabo-rosの操作画面の「ナビゲーション（Navigation）」タブの「ナビゲーション（Navigation）」にて、先ほど作成したマップを選択し、「ナビゲーションを開始（Start Navigation）」をクリックします。
+smabo-rosの操作画面の「ナビゲーション」タブの「ナビゲーション」にて、先ほど作成したマップを選択し、「ナビゲーションを開始」をクリックします。
 
-![smabo-rosの操作画面のNavigation/Navigationタブ。マップ名の選択欄と「Start Navigation」ボタンを赤枠で囲んだ画面](/images/smabo/nav_nav_start_v4.png)
+![smabo-rosの操作画面のナビゲーション/ナビゲーションタブ。マップ名の選択欄と「ナビゲーションを開始」ボタンを赤枠で囲んだ画面](/images/smabo/nav-nav-start.png)
 <br>
 
-「表示（View）」の「Nav2 のゴール（Nav2 Goal）」ボタンをクリックします。
+「表示」の「Nav2 のゴール」ボタンをクリックします。
 
-![smabo-rosの操作画面のNavigationタブ。Viewの「Nav2 Goal」ボタンを赤枠で囲んだ画面](/images/smabo/nav_goal_button_v4.png)
+![smabo-rosの操作画面のナビゲーションタブ。「表示」の「Nav2 のゴール」ボタンを赤枠で囲んだ画面](/images/smabo/nav-goal-button.png)
 <br>
 
 地図上の任意の位置を指定すると、そこに向かってsmaboが走行を開始します。
   - 矢印の位置：ゴール位置
   - 矢印の向き：ゴールした後にsmaboのむく方向
 
-![](/images/smabo/nav_goal_web.gif)
+![](/images/smabo/nav-goal-web.gif)
 
 :::message
-地図上のsmaboの自己位置がずれた場合は「位置の推定（Pose Estimate）」にて、自己位置を補正できます。
+地図上のsmaboの自己位置がずれた場合は「位置の推定」にて、自己位置を補正できます。
 
-![](/images/smabo/nav_pose_estimate_web.gif)
+![](/images/smabo/nav-pose-estimate-web.gif)
 :::
 
-![](/images/smabo/nav_goal_real.gif)
+![](/images/smabo/nav-goal-real.gif)

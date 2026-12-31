@@ -1,5 +1,5 @@
 ---
-title: "🤖 smabo-ros（セットアップ・概要）"
+title: "smabo-ros（セットアップ・概要）"
 ---
 
 ## 概要
@@ -22,9 +22,9 @@ ROS 2通信を使うことで、以降のガイドで登場する「ナビゲー
 
 smabo-rosの中は、下図のようになっています。
 
-![smabo-ros の内部（smabo-app・smabo-mcu から来るデータを ROS 2 に変換し、ROS 2 ノードと Nav2・MoveIt2 などの ROS 2 のツールが ROS 2 で通信する）](/images/smabo/smabo-ros-sys-2_v7.png)
+![smabo-ros の内部（smabo-app・smabo-mcu から来るデータを ROS 2 に変換し、ROS 2 ノードと Nav2・MoveIt2 などの ROS 2 のツールが ROS 2 で通信する）](/images/smabo/smabo-ros-sys-2_v8.png)
 
-![smabo システム構成図（smabo-ros は smabo-app のサーバーにつなぐ外部のプログラムの 1 つ）](/images/smabo/smabo-ros-sys-1_v6.png)
+![smabo システム構成図（smabo-ros は smabo-app のサーバーにつなぐ外部のプログラムの 1 つ）](/images/smabo/smabo-ros-sys-1_v7.png)
 
 ## 必要パーツ
 
@@ -127,7 +127,7 @@ http://smabo-app.local:9090/
 
 smabo-webは、smabo-appの「smabo-webを開く」ボタンからも開くことが可能です。
 
-![smabo-appの設定画面の「smabo-webを開く」ボタン](/images/smabo/app_open_web.png)
+![smabo-appの設定画面の「smabo-webを開く」ボタン](/images/smabo/app-open-web.png)
 
 :::message
 smabo-appは、バックグラウンド動作に対応していませんが、「smabo-webを開く」ボタン経由で開いた場合は、smabo-app上でsmabo-webを開くことになるため、通信状態は維持されます。
@@ -137,13 +137,13 @@ smabo-appは、バックグラウンド動作に対応していませんが、�
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-![smabo-web右下の接続表示](/images/smabo/web_app_connected.png)
+![smabo-web右下の接続表示](/images/smabo/web-app-connected.png)
 
 #### smabo-app <-> smabo-mcuの接続確認
 
 smabo-appの画面上部の「smabo-mcu」の枠で、「WebSocket」のランプが緑になればOKです。
 
-![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](/images/smabo/app_mcu_connected.png)
+![smabo-appの画面上部の「smabo-mcu」の枠で、WebSocketのランプが緑になった状態](/images/smabo/app-mcu-connected.png)
 
 #### smabo-rosの起動
 
@@ -171,7 +171,7 @@ http://localhost:9091/
 
 smabo-webの「接続の確認」を開き、「つながっているもの」に`smabo-ros-bridge`が表示されればOKです。
 
-![smabo-webの「接続の確認」の「つながっているもの」に、smabo-ros-bridgeが表示された状態](/images/smabo/web_ext_connected_v3.png)
+![smabo-webの「接続の確認」の「つながっているもの」に、smabo-ros-bridgeが表示された状態](/images/smabo/web-ext-connected.png)
 <br>
 
 各種プログラムの起動、通信が確認できればOKです。
