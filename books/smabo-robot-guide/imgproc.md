@@ -1,5 +1,5 @@
 ---
-title: "👁️ 画像処理"
+title: "画像処理"
 ---
 
 ## 概要
@@ -14,8 +14,8 @@ title: "👁️ 画像処理"
 - カメラから取得した画像をもとに、対象物体を識別
   - 識別結果をsmabo-webで可視化
   - 識別結果をもとにsmaboの目を制御
-![](/images/smabo/img_proc_smabo_web.gif)
-![](/images/smabo/eye_control_img_proc.gif)
+![](/images/smabo/img-proc-smabo-web.gif)
+![](/images/smabo/eye-control-img-proc.gif)
 
 ## 必要パーツ
 
@@ -61,7 +61,7 @@ http://smabo-app.local:9090/
 
 smabo-webは、smabo-appの「smabo-webを開く」ボタンからも開くことが可能です。
 
-![smabo-appの設定画面の「smabo-webを開く」ボタン](/images/smabo/app_open_web.png)
+![smabo-appの設定画面の「smabo-webを開く」ボタン](/images/smabo/app-open-web.png)
 
 :::message
 smabo-appは、バックグラウンド動作に対応していませんが、「smabo-webを開く」ボタン経由で開いた場合は、smabo-app上でsmabo-webを開くことになるため、通信状態は維持されます。
@@ -71,24 +71,24 @@ smabo-appは、バックグラウンド動作に対応していませんが、�
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-![smabo-web右下の接続表示](/images/smabo/web_app_connected.png)
+![smabo-web右下の接続表示](/images/smabo/web-app-connected.png)
 <br>
 
-その後、smabo-webの「画像処理（Vision）」タブを開いてください。
+その後、smabo-webの「画像処理」タブを開いてください。
 
 ### smabo-appの設定
 
-smabo-appの画面下にある「カメラ（Camera）」ボタンをONにしてください。
+smabo-appの画面下にある「カメラ」ボタンをONにしてください。
 
-![smabo-appの画面下の「カメラ」ボタン](/images/smabo/app_camera_button.png)
+![smabo-appの画面下の「カメラ」ボタン](/images/smabo/app-camera-button.png)
 <br>
 
-今回はスマホ内部で画像処理した結果を送信するため、smabo-webの「設定（Config）」タブの「スマホ (smabo-app)」→「カメラ」で
+今回はスマホ内部で画像処理した結果を送信するため、smabo-webの「設定」タブの「スマホ (smabo-app)」→「カメラ」で
 - 画像処理の結果 (/vision/\*)
 
 をONにしてください（初期設定ではONになっています）。
 
-![smabo-webの設定タブの「スマホ (smabo-app)」→「カメラ」→「送信するデータ」](/images/smabo/app_settings_vision_results_v2.png)
+![smabo-webの設定タブの「スマホ (smabo-app)」→「カメラ」→「送信するデータ」](/images/smabo/app-settings-vision-results.png)
 
 :::message
 「映像 (WebRTC)」をONにすると、映像を外部（PCなど）に送信して、そちらで画像処理することもできます。
@@ -96,18 +96,18 @@ smabo-appの画面下にある「カメラ（Camera）」ボタンをONにして
 
 ### 画像認識
 
-smabo-webの「画像処理（Vision）」タブにて画像認識に関する設定が可能で、「検出（Detection）」の「有効（Enabled）」を有効化することで、画像認識機能を有効化できます。
+smabo-webの「画像処理」タブにて画像認識に関する設定が可能で、「検出」の「有効」を有効化することで、画像認識機能を有効化できます。
 
-![smabo-webのVisionタブで画像認識を有効化](/images/smabo/web_vision_detection.png)
+![smabo-webの画像処理タブで画像認識を有効化](/images/smabo/web-vision-detection.png)
 <br>
 
-画像認識はいくつかの種類が用意してあり、「モード（Mode）」を変更することで、以下の物体を認識可能です。
+画像認識はいくつかの種類が用意してあり、「モード」を変更することで、以下の物体を認識可能です。
 - ARマーカー
 - 指定した色の物体
 - 顔認識
 - QRコード
 
-![画像認識モードの選択（ARマーカー・色・顔・QRコード）](/images/smabo/web_vision_mode.png)
+![画像認識モードの選択（ARマーカー・色・顔・QRコード）](/images/smabo/web-vision-mode.png)
 <br>
 
 なお、Min sizeを設定することで
@@ -115,18 +115,18 @@ smabo-webの「画像処理（Vision）」タブにて画像認識に関する�
 
 を設定可能です（プレビューを有効化すると、右下に最小サイズの枠が表示されます）。
 
-![画像認識の最小サイズ設定とプレビューの枠](/images/smabo/web_vision_min_size.png)
+![画像認識の最小サイズ設定とプレビューの枠](/images/smabo/web-vision-min-size.png)
  
 ### 物体認識をもとに制御
 
-「動作（Behaviors）」にて、認識結果をもとにした制御も可能です。
+「動作」にて、認識結果をもとにした制御も可能です。
 
 具体的には、
 - 認識した中で、「一番大きい物体」の座標や画像サイズをもとに制御
 
 します。
 
-![認識した物体の座標をもとに制御するBehaviors設定](/images/smabo/web_vision_behaviors.png)
+![認識した物体の座標をもとに制御する動作の設定](/images/smabo/web-vision-behaviors.png)
 <br>
 
 制御の種類としては、以下になります。
@@ -142,13 +142,13 @@ smabo-webの「画像処理（Vision）」タブにて画像認識に関する�
   - 詳細は、「[移動ロボット](./mobile)」にて解説
 
 例えば、「目の制御」の場合、
-- smabo-appの顔のモードを「追従（Follow）」に
+- smabo-appの顔のモードを「追従」に
 
-![smabo-appの顔のモードを「追従（Follow）」に設定](/images/smabo/app_eye_follow_mode.png)
+![smabo-appの顔のモードを「追従」に設定](/images/smabo/app-eye-follow-mode.png)
 <br>
 
 設定します。
 
 この状態で、認識対象の物体をカメラの前に持ってくると、smaboの目が追従することが確認できます。
 
-![](/images/smabo/eye_control_img_proc.gif)
+![](/images/smabo/eye-control-img-proc.gif)

@@ -68,20 +68,10 @@ def startup_steps(ids):
 
 # images the site changed under the same name: the book copy gets a new name, since Zenn may keep
 # serving the old image (see SMABO_SYNC.md 5). Bump the suffix when the site changes one again.
-REVISED = {"/fritzing/png/arm.png": "_v2", "/fritzing/png/mcu_battery_box.png": "_v2",
-           "/fritzing/png/hand.png": "_v2", "/fritzing/png/neck.png": "_v2",
-           "/fritzing/png/tt_motor.png": "_v2", "/images/mcu_breadboard_power_rails.png": "_v2",
-           "/images/mcu_web_rest_ping.png": "_v2", "/images/mcu_web_ws_ping.png": "_v2",
-           "/images/web_ros_connected.png": "_v2",
-           # smabo-app 0.3.2: the send settings are shown from smabo-web's Config tab
-           "/images/app_settings_speech_text.png": "_v2", "/images/app_settings_vision_results.png": "_v2",
-           # smabo-ros's control screen: retaken in the simulator, and the outside-device list.
-           # _v4: the model choice with the "Add a robot model" button next to it
-           "/images/nav_slam_start.png": "_v4", "/images/nav_slam_drive_split.png": "_v4",
-           "/images/nav_slam_save.png": "_v4", "/images/nav_nav_start.png": "_v4",
-           "/images/nav_goal_button.png": "_v4", "/images/plan_start.png": "_v4",
-           "/images/plan_group_arm.png": "_v4", "/images/plan_goal_joints.png": "_v4",
-           "/images/plan_servo_settings.png": "_v2", "/images/web_ext_connected.png": "_v3"}
+REVISED = {"/fritzing/png/arm.png": "_v3", "/fritzing/png/hand.png": "_v3", "/fritzing/png/neck.png": "_v3",
+           # 2026-12-31: the wiring redrawn (SCL / SDA turn in an L, 3.3V the short way)
+           "/fritzing/png/encmobile.png": "_v2", "/fritzing/png/nav.png": "_v2"}
+# (the site's other images were renamed with hyphens on 2026-12-31, so they come in under new names)
 
 
 # the rendered diagrams (tools/render.py) get this suffix in the book: the site redrew them (protocol 2,
@@ -89,14 +79,14 @@ REVISED = {"/fritzing/png/arm.png": "_v2", "/fritzing/png/mcu_battery_box.png": 
 # when the site's diagrams change again.
 DIAGRAM_REV = "_v3"
 # diagrams redrawn since, with their own suffix (the others are unchanged; re-rendering only moves the
-# dashed lines' animation). smabo-ros-sys-2: odom_node's label (smabo-app computes the odometry), then robot_manager in place of mode_manager (_v6), then smabo-mcu in place of smabo-esp32 (_v7).
-DIAGRAM_REVISED = {"smabo-ros-sys-2.png": "_v7"}
+# dashed lines' animation). smabo-ros-sys-2: odom_node's label (smabo-app computes the odometry), then robot_manager in place of mode_manager (_v6), then smabo-mcu in place of smabo-esp32 (_v7), then redrawn with icons (_v8).
+DIAGRAM_REVISED = {"smabo-ros-sys-2.png": "_v8"}
 # the system diagram on each page (<page>-sys-<n>, all but smabo-ros's inside view above): redrawn with
-# smabo-ros as an extension joined to the smabo body frame; _v6: smabo-esp32 renamed smabo-mcu
-SYSMAP_REV = "_v6"
+# smabo-ros as an extension joined to the smabo body frame; _v6: smabo-esp32 renamed smabo-mcu; _v7: icons
+SYSMAP_REV = "_v7"
 # the roadmaps (<page>-rmap-<n>, roadmap-all): split into 基礎 / 変形 / 機能拡張, smabo-ros moved down;
-# _v5: smabo-esp32 renamed smabo-mcu (スマホ+マイコン)
-RMAP_REV = "_v5"
+# _v5: smabo-esp32 renamed smabo-mcu (スマホ+マイコン); _v6: redrawn (2026-12-31)
+RMAP_REV = "_v6"
 
 
 def diagram(name):
@@ -145,8 +135,9 @@ def convert(page):
         if "<iframe" in src:                    # the recorded GIF (tools/record_assembly.py)
             alt = re.search(r'title="([^"]*)"', src).group(1)
             name = re.search(r'/assembly_movie/([\w-]+)\.html', src).group(1)
-            # _v2: re-recorded with the camera turning to each part. A new name, so Zenn deploys the new GIF.
-            gif = next((g for g in (f"asm_{name}_v2.gif", f"asm_{name}.gif")
+            # _v2: re-recorded with the camera turning to each part; _v3: the parts snap into place (2026-12-31).
+            # A new name, so Zenn deploys the new GIF.
+            gif = next((g for g in (f"asm_{name}_v3.gif", f"asm_{name}_v2.gif", f"asm_{name}.gif")
                         if os.path.exists(os.path.join(img_dir, g))), f"asm_{name}.gif")
             if not os.path.exists(os.path.join(img_dir, gif)):
                 raise SystemExit(f"{page}: no GIF {gif}")
@@ -218,20 +209,32 @@ def convert(page):
     open(os.path.join(book_dir, slug(page) + ".md"), "w").write(head + body)
 
 
+def hero_clip(slides):
+    """the top page's first clip (hero-slides), as its GIF (tools/to_gif.py, images/smabo/<clip>.gif)"""
+    if not slides:
+        raise SystemExit("introduction: no hero image or clips")
+    _, clip, alt = slides.groups()
+    if not os.path.exists(os.path.join(img_dir, clip + ".gif")):
+        raise SystemExit(f"introduction: no GIF for {clip}")
+    return f"![{alt}](/images/smabo/{clip}.gif)\n"
+
+
 def introduction():
     """the first chapter: the site's top page (hero image, features) and the whole roadmap"""
     text = open(os.path.join(astro, "src/content/docs/index.md")).read()
     hero = re.search(r'src=\\"(/images/[^\\]+)\\" alt=\\"([^\\]+)\\"', text)
+    # since 2026-12-31 the top shows clips (hero-slides): the book has the first one as a GIF
+    slides = re.search(r'data-dir=\\"/video/([^\\]+)/\\" data-clips=\\"([^,\\]+).*?aria-label=\\"([^\\]+)\\"', text)
     out = ['---\ntitle: "smabo とは"\n---\n',
            # the book does not include the site's design documents, so they are left out of the first sentence
            re.search(r'^description:\s*"(.*)"$', text, re.M).group(1).replace("製作ガイドと設計書", "製作ガイド") + "\n",
-           f"![{hero.group(2)}]({copy_image(hero.group(1))})\n"]
+           f"![{hero.group(2)}]({copy_image(hero.group(1))})\n" if hero else hero_clip(slides)]
     for sec in re.findall(r"<h2>(.*?)</h2>(.*?)</div>\s*</div>|<h2>(.*?)</h2>\s*(.*?)\s*</div>", text, re.S):
         h, body, h2, plain = sec
         out.append(f"## {h or h2}\n")
         if h:
             name = re.search(r"/video/([^\"]+)\.mp4", body).group(1)
-            cap = re.search(r"<p>(.*?)</p>", body).group(1)
+            cap = re.sub(r"</?small>", "", re.search(r"<p>(.*?)</p>", body).group(1))
             if not os.path.exists(os.path.join(img_dir, name + ".gif")):
                 raise SystemExit(f"introduction: no GIF for {name}")
             out.append(f"{cap}\n\n![](/images/smabo/{name}.gif)\n")

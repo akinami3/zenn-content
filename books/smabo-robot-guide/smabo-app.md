@@ -1,5 +1,5 @@
 ---
-title: "📱 smabo-app"
+title: "smabo-app"
 ---
 
 ## 概要
@@ -14,7 +14,7 @@ smabo-appはsmaboの中で
 
 の役割を担います。
 
-![smabo システム構成図（smabo-app をハイライト）](/images/smabo/smabo-app-sys-1_v6.png)
+![smabo システム構成図（smabo-app をハイライト）](/images/smabo/smabo-app-sys-1_v7.png)
 
 ## 必要パーツ
 
@@ -82,7 +82,7 @@ http://smabo-app.local:9090/
 
 smabo-webは、smabo-appの「smabo-webを開く」ボタンからも開くことが可能です。
 
-![smabo-appの設定画面の「smabo-webを開く」ボタン](/images/smabo/app_open_web.png)
+![smabo-appの設定画面の「smabo-webを開く」ボタン](/images/smabo/app-open-web.png)
 
 :::message
 smabo-appは、バックグラウンド動作に対応していませんが、「smabo-webを開く」ボタン経由で開いた場合は、smabo-app上でsmabo-webを開くことになるため、通信状態は維持されます。
@@ -92,7 +92,7 @@ smabo-appは、バックグラウンド動作に対応していませんが、�
 
 smabo-webアクセス時に、右下に「smabo-app に接続中」と表示されればOKです。
 
-![smabo-web右下の接続表示](/images/smabo/web_app_connected.png)
+![smabo-web右下の接続表示](/images/smabo/web-app-connected.png)
 <br>
 
 各種プログラムの起動、通信が確認できればOKです。

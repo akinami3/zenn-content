@@ -13,6 +13,9 @@ Prints "<name> <start s> <end s> <webm>" for cutting with ffmpeg.
 import os, sys, time, urllib.request
 from playwright.sync_api import sync_playwright
 
+# the site's dev server (SITE=http://localhost:4322 to use another one), as in render.py
+SITE = os.environ.get("SITE", "http://localhost:4321")
+
 # the viewer's variables, as written in the template and in the bundled (minified) pages
 HOOKS = [("\nanimate();\n",
           "\nwindow.__asm={controls,parts,root,jumpTo,N,get playhead(){return playhead}};\nanimate();\n"),
@@ -97,7 +100,7 @@ with sync_playwright() as p:
         pg = ctx.new_page()
         if not name.endswith("_joint_range"):
             pg.route(f"**/assembly_movie/{name}.html", hooked)
-        pg.goto(f"http://localhost:4321/assembly_movie/{name}.html")
+        pg.goto(f"{SITE}/assembly_movie/{name}.html")
         pg.wait_for_timeout(4000)                       # models load
         if name.endswith("_joint_range"):
             start = time.time() - t0
